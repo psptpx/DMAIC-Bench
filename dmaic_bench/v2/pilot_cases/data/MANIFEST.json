@@ -1,0 +1,90 @@
+{
+  "_purpose": "Provenance for the real, publicly available meta-analysis datasets used by adb_c47 (dmaic_bench/v2/pilot_cases/meta_analysis_evidence.py). Per the X7 builder-spec amendment of 2026-11-08 (REAL PUBLIC DATA ONLY), every number in these files comes from a published trial report as compiled in the metadat R package; nothing is simulated, perturbed or re-weighted. Retrieved 2026-11-08 by installing `metadat` 1.6-0 and `metafor` 5.2-1 from CRAN (https://cloud.r-project.org) with R 4.6.1 and re-exporting each data.frame's own columns to JSON verbatim (only unit-free relabelling of column names; see each entry's \"preprocessing\" field for the one arithmetic step applied, if any).",
+  "package": {
+    "name": "metadat",
+    "version": "1.6-0",
+    "cran_url": "https://cran.r-project.org/package=metadat",
+    "repo_url": "https://github.com/wviechtb/metadat",
+    "pkgdown_url": "https://wviechtb.github.io/metadat/",
+    "license": "GPL (>= 2)",
+    "license_note": "Package DESCRIPTION (installed 2026-11-08): 'License: GPL (>= 2)'. GPL>=2 permits redistribution with attribution, satisfying the builder-spec amendment's licence requirement ('data shipped in R/Python packages under GPL/BSD with attribution').",
+    "maintainer": "Wolfgang Viechtbauer <wvb@metafor-project.org>",
+    "package_citation": "Viechtbauer W (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1-48. doi:10.18637/jss.v036.i03"
+  },
+  "retrieval_date": "2026-11-08",
+  "memorisation_caveat": "dat.bcg (BCG vaccine, Colditz et al. 1994) and dat.egger2001 (IV magnesium, the Egger/Davey Smith textbook example) are extremely well known in the meta-analysis teaching literature and may appear verbatim in a model's training data; a model could in principle recite their standard heterogeneity/Egger-test verdicts from memory rather than computing them on the released batch. The other six datasets (hahn2001, hackshaw1998, hine1989, normand1999, cannon2006 endpoint 4, and especially anker2025, a 2025 compilation of five 2020s heart-failure trials) are comparatively obscure and/or postdate common training cutoffs, which is why six of the eight seeds were deliberately chosen from this less-famous set. Reported here before any model is run, per the amendment's instruction to note this caveat in the pre-registration.",
+  "datasets": {
+    "meta_hahn2001.json": {
+      "metadat_object": "dat.hahn2001",
+      "source_url": "https://wviechtb.github.io/metadat/reference/dat.hahn2001.html",
+      "citation": "Hahn S, Kim Y, Garner P (2001). Reduced osmolarity oral rehydration solution for treating dehydration due to diarrhoea in children: systematic review. BMJ 323(7304):81-85. doi:10.1136/bmj.323.7304.81",
+      "topic": "12 RCTs: reduced-osmolarity vs standard WHO oral rehydration solution in children with diarrhoea; outcome = unscheduled intravenous infusion",
+      "k": 12,
+      "preprocessing": "none; raw per-trial event/sample-size columns (ai, n1i, ci, n2i) copied verbatim",
+      "sha256": "cc1e0d7a79370c626c5e664573c9c1085946342379747438a8468722418e229e"
+    },
+    "meta_bcg.json": {
+      "metadat_object": "dat.bcg",
+      "source_url": "https://wviechtb.github.io/metadat/reference/dat.bcg.html",
+      "citation": "Colditz GA, Brewer TF, Berkey CS, Wilson ME, Burdick E, Fineberg HV, Mosteller F (1994). Efficacy of BCG vaccine in the prevention of tuberculosis: meta-analysis of the published literature. JAMA 271(9):698-702. doi:10.1001/jama.1994.03510330076038",
+      "topic": "13 studies: BCG vaccine vs no vaccine; outcome = tuberculosis cases",
+      "k": 13,
+      "preprocessing": "none; tpos/tneg/cpos/cneg 2x2 columns copied verbatim and relabelled events_t/n_t/events_c/n_c (n = pos+neg, an addition, not a transformation of any single reported count)",
+      "sha256": "539cafb7cdf9178edf7718d6ae884771eb081702131645d4c22bf929fba00e99"
+    },
+    "meta_hackshaw1998.json": {
+      "metadat_object": "dat.hackshaw1998",
+      "source_url": "https://wviechtb.github.io/metadat/reference/dat.hackshaw1998.html",
+      "citation": "Hackshaw AK, Law MR, Wald NJ (1997). The accumulated evidence on lung cancer and environmental tobacco smoke. BMJ 315(7114):980-988. doi:10.1136/bmj.315.7114.980",
+      "topic": "37 studies (4 cohort, 33 case-control): lung cancer risk in lifelong-nonsmoking women exposed to a smoking spouse's environmental tobacco smoke, vs unexposed",
+      "k": 37,
+      "preprocessing": "none; log(OR) and its sampling variance are metadat's own back-calculation from each study's reported OR and 95% CI (documented in the dataset's own help page), copied verbatim as yi/vi -> logOR/varLogOR",
+      "sha256": "01ec706bad1d33983fdf962f77d16541086d2567c4c31f9af0b3fcbf3839163d"
+    },
+    "meta_egger2001.json": {
+      "metadat_object": "dat.egger2001",
+      "source_url": "https://wviechtb.github.io/metadat/reference/dat.egger2001.html",
+      "citation": "Egger M, Davey Smith G, Altman DG, eds (2001). Systematic Reviews in Health Care: Meta-Analysis in Context, 2nd ed. London: BMJ Books (Table 18.2)",
+      "topic": "16 RCTs: intravenous magnesium vs control in suspected acute myocardial infarction; outcome = death. The textbook example of a small-study (publication-bias) effect: Teo et al. 1991 and Yusuf et al. 1993 found a large protective effect pooling smaller trials; the later ISIS-4 mega-trial found none.",
+      "k": 16,
+      "preprocessing": "none; raw per-trial event/sample-size columns (ai, n1i, ci, n2i) copied verbatim",
+      "sha256": "d0b7b6bbdb5589d155996b3eeafd958bf8ce8a8ba876b4798ceb0928eb4ca2c0"
+    },
+    "meta_hine1989.json": {
+      "metadat_object": "dat.hine1989",
+      "source_url": "https://wviechtb.github.io/metadat/reference/dat.hine1989.html",
+      "citation": "Hine LK, Laird N, Hewitt P, Chalmers TC (1989). Meta-analytic evidence against prophylactic use of lidocaine in acute myocardial infarction. Archives of Internal Medicine 149(12):2694-2698. doi:10.1001/archinte.1989.00390120056011",
+      "topic": "6 RCTs: prophylactic intravenous lidocaine vs control in acute myocardial infarction; outcome = death",
+      "k": 6,
+      "preprocessing": "none; raw per-trial event/sample-size columns (ai, n1i, ci, n2i) copied verbatim",
+      "sha256": "6dd3c1c0b0fea1a60c8ecc987bbd7f0494b68e71d0523f8b9eb3ce3617e3c35c"
+    },
+    "meta_normand1999.json": {
+      "metadat_object": "dat.normand1999",
+      "source_url": "https://wviechtb.github.io/metadat/reference/dat.normand1999.html",
+      "citation": "Normand ST (1999). Meta-analysis: formulating, evaluating, combining, and reporting. Statistics in Medicine 18(3):321-359. doi:10.1002/(sici)1097-0258(19990215)18:3<321::aid-sim28>3.0.co;2-p (data from the Stroke Unit Trialists' Collaboration)",
+      "topic": "9 RCTs: specialized stroke-unit care vs routine care; outcome = length of hospital stay in days",
+      "k": 9,
+      "preprocessing": "none; raw per-trial n/mean/SD columns (n1i, m1i, sd1i, n2i, m2i, sd2i) copied verbatim",
+      "sha256": "a828e571399af0d6af130406e5f9a7e91583f919d713ceccddced092bf8a253e"
+    },
+    "meta_cannon2006_ep4.json": {
+      "metadat_object": "dat.cannon2006 (pre-specified endpoint 4 of 6, columns ep4t/ep4c)",
+      "source_url": "https://wviechtb.github.io/metadat/reference/dat.cannon2006.html",
+      "citation": "Cannon CP, Steinberg BA, Murphy SA, Mega JL, Braunwald E (2006). Meta-analysis of cardiovascular outcomes trials comparing intensive versus moderate statin therapy. Journal of the American College of Cardiology 48(3):438-445. doi:10.1016/j.jacc.2006.04.070",
+      "topic": "4 RCTs (PROVE IT-TIMI 22, A to Z, TNT, IDEAL): intensive (high-dose) vs moderate (standard-dose) statin therapy; the source article's own pre-specified endpoint 4 (Figure 5) = non-cardiovascular death",
+      "k": 4,
+      "preprocessing": "none beyond selecting the source article's own pre-specified endpoint 4 columns (ep4t, ep4c, nt, nc) out of the dataset's six pre-specified endpoints -- not a post-hoc subset invented for this case",
+      "sha256": "3126cd745de318382acf56798cfe1cab52194d577ca974a0de00f2d2c619ccdf"
+    },
+    "meta_anker2025.json": {
+      "metadat_object": "dat.anker2025 (total-population columns: total.n, total.logrr, total.se)",
+      "source_url": "https://wviechtb.github.io/metadat/reference/dat.anker2025.html",
+      "citation": "As compiled in the metadat R package (dat.anker2025), from the published results of six 2009-2025 randomized trials of intravenous iron vs placebo/standard care in heart failure with iron deficiency (FAIR-HF, CONFIRM-HF, AFFIRM-AHF, IRONMAN, HEART-FID, FAIR-HF2).",
+      "topic": "6 RCTs: intravenous iron vs placebo/standard-care in heart failure with iron deficiency; total-population composite-outcome log rate ratio",
+      "k": 6,
+      "preprocessing": "none; the dataset's own total.logrr/total.se columns (the pre-specified primary, whole-population analysis, not a subgroup chosen for this case) copied verbatim",
+      "sha256": "05d499738cb62153f733164fe1189a3c6404e7c0503f48033693a834618e5642"
+    }
+  }
+}

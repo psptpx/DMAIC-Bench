@@ -1,0 +1,87 @@
+{
+  "citation": "Normand ST (1999). Meta-analysis: formulating, evaluating, combining, and reporting. Statistics in Medicine 18(3):321-359. doi:10.1002/(sici)1097-0258(19990215)18:3<321::aid-sim28>3.0.co;2-p",
+  "topic": "9 RCTs (Stroke Unit Trialists' Collaboration data): specialized stroke-unit care vs routine care; outcome = length of hospital stay in days",
+  "studies": [
+    {
+      "study": "Edinburgh",
+      "n_t": 155,
+      "mean_t": 55,
+      "sd_t": 47,
+      "n_c": 156,
+      "mean_c": 75,
+      "sd_c": 64
+    },
+    {
+      "study": "Orpington-Mild",
+      "n_t": 31,
+      "mean_t": 27,
+      "sd_t": 7,
+      "n_c": 32,
+      "mean_c": 29,
+      "sd_c": 4
+    },
+    {
+      "study": "Orpington-Moderate",
+      "n_t": 75,
+      "mean_t": 64,
+      "sd_t": 17,
+      "n_c": 71,
+      "mean_c": 119,
+      "sd_c": 29
+    },
+    {
+      "study": "Orpington-Severe",
+      "n_t": 18,
+      "mean_t": 66,
+      "sd_t": 20,
+      "n_c": 18,
+      "mean_c": 137,
+      "sd_c": 48
+    },
+    {
+      "study": "Montreal-Home",
+      "n_t": 8,
+      "mean_t": 14,
+      "sd_t": 8,
+      "n_c": 13,
+      "mean_c": 18,
+      "sd_c": 11
+    },
+    {
+      "study": "Montreal-Transfer",
+      "n_t": 57,
+      "mean_t": 19,
+      "sd_t": 7,
+      "n_c": 52,
+      "mean_c": 18,
+      "sd_c": 4
+    },
+    {
+      "study": "Newcastle",
+      "n_t": 34,
+      "mean_t": 52,
+      "sd_t": 45,
+      "n_c": 33,
+      "mean_c": 41,
+      "sd_c": 34
+    },
+    {
+      "study": "Umea",
+      "n_t": 110,
+      "mean_t": 21,
+      "sd_t": 16,
+      "n_c": 183,
+      "mean_c": 31,
+      "sd_c": 27
+    },
+    {
+      "study": "Uppsala",
+      "n_t": 60,
+      "mean_t": 30,
+      "sd_t": 27,
+      "n_c": 52,
+      "mean_c": 23,
+      "sd_c": 20
+    }
+  ]
+}

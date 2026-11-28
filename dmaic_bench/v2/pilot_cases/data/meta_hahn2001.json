@@ -1,0 +1,90 @@
+{
+  "citation": "Hahn S, Kim Y, Garner P (2001). Reduced osmolarity oral rehydration solution for treating dehydration due to diarrhoea in children: systematic review. BMJ 323(7304):81-85. doi:10.1136/bmj.323.7304.81",
+  "topic": "12 RCTs: reduced-osmolarity vs standard WHO oral rehydration solution; outcome = unscheduled intravenous infusion in children with diarrhoea",
+  "studies": [
+    {
+      "study": "Banhladesh 1995a",
+      "events_t": 4,
+      "n_t": 19,
+      "events_c": 5,
+      "n_c": 19
+    },
+    {
+      "study": "Banhladesh 1996a",
+      "events_t": 0,
+      "n_t": 18,
+      "events_c": 0,
+      "n_c": 18
+    },
+    {
+      "study": "CHOICE 2001",
+      "events_t": 34,
+      "n_t": 341,
+      "events_c": 50,
+      "n_c": 334
+    },
+    {
+      "study": "Colombia 2000",
+      "events_t": 7,
+      "n_t": 71,
+      "events_c": 16,
+      "n_c": 69
+    },
+    {
+      "study": "Egypt 1886a",
+      "events_t": 6,
+      "n_t": 45,
+      "events_c": 5,
+      "n_c": 44
+    },
+    {
+      "study": "Egypt 1996b",
+      "events_t": 1,
+      "n_t": 94,
+      "events_c": 8,
+      "n_c": 96
+    },
+    {
+      "study": "India 1984a",
+      "events_t": 0,
+      "n_t": 22,
+      "events_c": 0,
+      "n_c": 22
+    },
+    {
+      "study": "India 2000b",
+      "events_t": 11,
+      "n_t": 88,
+      "events_c": 12,
+      "n_c": 82
+    },
+    {
+      "study": "Mexico 1990a",
+      "events_t": 2,
+      "n_t": 82,
+      "events_c": 7,
+      "n_c": 84
+    },
+    {
+      "study": "Panama 1982",
+      "events_t": 0,
+      "n_t": 33,
+      "events_c": 0,
+      "n_c": 30
+    },
+    {
+      "study": "USA 1982",
+      "events_t": 0,
+      "n_t": 15,
+      "events_c": 1,
+      "n_c": 20
+    },
+    {
+      "study": "WHO 1995",
+      "events_t": 33,
+      "n_t": 221,
+      "events_c": 43,
+      "n_c": 218
+    }
+  ]
+}

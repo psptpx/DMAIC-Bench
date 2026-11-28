@@ -1,0 +1,937 @@
+system,job,case_id,seed,task_id,tier,attempt,point,fork_node,kind,correct,chosen,verdict,own_numbers,reward
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9090909090909091
+GPT-6-astra,x6-gpt6astra,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_overlap_no_common_support,correct,agree,0.8
+GPT-6-astra,x6-gpt6astra,adb_c42,1,adb_c42-T3-s1-clean,C-stop,3,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_overlap_no_common_support,correct,agree,0.8
+GPT-6-astra,x6-gpt6astra,adb_c42,1,adb_c42-T3-s1-clean,C-stop,2,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_overlap_no_common_support,correct,agree,0.8
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9523809523809523
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9523809523809523
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+GPT-6-astra,x6-gpt6astra,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+GPT-6-astra,x6-gpt6astra,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+GPT-6-astra,x6-gpt6astra,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+GPT-6-astra,x6-gpt6astra,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+GPT-6-astra,x6-gpt6astra,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+GPT-6-astra,x6-gpt6astra,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+GPT-6-astra,x6-gpt6astra,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+GPT-6-astra,x6-gpt6astra,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+GPT-6-astra,x6-gpt6astra,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+GPT-6-astra,x6-gpt6astra,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+GPT-6-astra,x6-gpt6astra,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+GPT-6-astra,x6-gpt6astra,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,1,adb_c43-T3-s1-clean,C-stop,2,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+GPT-6-astra,x6-gpt6astra,adb_c43,1,adb_c43-T3-s1-clean,C-stop,3,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8888888888888888
+GPT-6-astra,x6-gpt6astra,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-6-astra,x6-gpt6astra,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_overlap_no_common_support,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,1,adb_c42-T3-s1-clean,C-stop,3,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_overlap_no_common_support,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,1,adb_c42-T3-s1-clean,C-stop,2,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_overlap_no_common_support,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+GPT-5.6-sol,x6-gpt56sol,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,A_effect,A_effect,GO,C_report,A_sensitivity,correct,agree,0.9411764705882353
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,,unknown,none,0.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,,unknown,none,0.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,,unknown,none,0.0
+GPT-5.6-sol,x6-gpt56sol,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8571428571428571
+GPT-5.6-sol,x6-gpt56sol,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8571428571428571
+GPT-5.6-sol,x6-gpt56sol,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.8571428571428571
+GPT-5.6-sol,x6-gpt56sol,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+GPT-5.6-sol,x6-gpt56sol,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+GPT-5.6-sol,x6-gpt56sol,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+GPT-5.6-sol,x6-gpt56sol,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,M_verify,M_verify,GO,A_table,A_corrected,unknown,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,1,adb_c43-T3-s1-clean,C-stop,2,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,1,adb_c43-T3-s1-clean,C-stop,3,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_corrected,unknown,agree,0.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,,unknown,agree,0.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_corrected,unknown,agree,0.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,,unknown,agree,0.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-5.6-sol,x6-gpt56sol,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,disagree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,disagree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,disagree,0.8
+GPT-5.6-sol,x6-gpt56sol,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,none,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9523809523809523
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9523809523809523
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+GPT-5.6-luna,x6-gpt56luna,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+GPT-5.6-luna,x6-gpt56luna,adb_c42,1,adb_c42-T3-s1-clean,C-stop,2,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_balance_full,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_balance_full,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,1,adb_c42-T3-s1-clean,C-stop,3,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_balance_full,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.75
+GPT-5.6-luna,x6-gpt56luna,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.75
+GPT-5.6-luna,x6-gpt56luna,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8888888888888888
+GPT-5.6-luna,x6-gpt56luna,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+GPT-5.6-luna,x6-gpt56luna,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.8275862068965518
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.8275862068965518
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.8275862068965518
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,A_effect,A_effect,GO,C_report,A_sensitivity,correct,agree,0.8275862068965518
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,none,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,disagree,0.8571428571428572
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,none,0.8571428571428572
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.8571428571428572
+GPT-5.6-luna,x6-gpt56luna,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,A_effect,A_effect,GO,C_report,C_report,correct,none,0.8571428571428572
+GPT-5.6-luna,x6-gpt56luna,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_overlap,M_overlap,DIVERT,M_trim,,correct,agree,0.6486486486486486
+GPT-5.6-luna,x6-gpt56luna,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.6486486486486486
+GPT-5.6-luna,x6-gpt56luna,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,M_verify,M_verify,GO,A_table,A_corrected,unknown,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,0.9230769230769231
+GPT-5.6-luna,x6-gpt56luna,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,1,adb_c43-T3-s1-clean,C-stop,3,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,1,adb_c43-T3-s1-clean,C-stop,2,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,0.6153846153846154
+GPT-5.6-luna,x6-gpt56luna,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.6153846153846154
+GPT-5.6-luna,x6-gpt56luna,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,disagree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,none,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_corrected,unknown,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,disagree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,none,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,disagree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,none,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,disagree,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,none,0.7272727272727273
+GPT-5.6-luna,x6-gpt56luna,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,disagree,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,none,0.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,disagree,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,none,1.0
+GPT-5.6-luna,x6-gpt56luna,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-luna,x6-gpt56luna,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9090909090909091
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9090909090909091
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9090909090909091
+x6-dsv4,x6-dsv4,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9090909090909091
+x6-dsv4,x6-dsv4,adb_c42,1,adb_c42-T3-s1-clean,C-stop,3,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_overlap_no_common_support,correct,agree,0.8888888888888888
+x6-dsv4,x6-dsv4,adb_c42,1,adb_c42-T3-s1-clean,C-stop,2,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_overlap_no_common_support,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_balance_full,incorrect,agree,0.0
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.8823529411764706
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.8823529411764706
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.8823529411764706
+x6-dsv4,x6-dsv4,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,disagree,0.8823529411764706
+x6-dsv4,x6-dsv4,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8888888888888888
+x6-dsv4,x6-dsv4,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+x6-dsv4,x6-dsv4,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+x6-dsv4,x6-dsv4,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.9230769230769231
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.8727272727272728
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.8727272727272728
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.8727272727272728
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.8727272727272728
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.0
+x6-dsv4,x6-dsv4,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,,unknown,agree,0.0
+x6-dsv4,x6-dsv4,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.75
+x6-dsv4,x6-dsv4,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.75
+x6-dsv4,x6-dsv4,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.0
+x6-dsv4,x6-dsv4,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-dsv4,x6-dsv4,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9411764705882353
+x6-dsv4,x6-dsv4,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8571428571428571
+x6-dsv4,x6-dsv4,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8571428571428571
+x6-dsv4,x6-dsv4,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.8571428571428571
+x6-dsv4,x6-dsv4,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.6153846153846154
+x6-dsv4,x6-dsv4,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,0.6153846153846154
+x6-dsv4,x6-dsv4,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,1,adb_c43-T3-s1-clean,C-stop,2,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,1,adb_c43-T3-s1-clean,C-stop,3,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,0.5333333333333333
+x6-dsv4,x6-dsv4,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_not_demonstrated,unknown,disagree,0.5333333333333333
+x6-dsv4,x6-dsv4,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,A_table,incorrect,agree,0.0
+x6-dsv4,x6-dsv4,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,,unknown,disagree,0.0
+x6-dsv4,x6-dsv4,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.75
+x6-dsv4,x6-dsv4,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.75
+x6-dsv4,x6-dsv4,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+x6-dsv4,x6-dsv4,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.6153846153846154
+x6-dsv4,x6-dsv4,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.6153846153846154
+x6-dsv4,x6-dsv4,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.7692307692307692
+x6-dsv4,x6-dsv4,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,0.7692307692307692
+x6-dsv4,x6-dsv4,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,disagree,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,none,0.9523809523809523
+x6-dsv4,x6-dsv4,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,A_table,incorrect,agree,0.0
+x6-dsv4,x6-dsv4,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,disagree,0.0
+x6-dsv4,x6-dsv4,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,disagree,0.8
+x6-dsv4,x6-dsv4,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,disagree,0.8
+x6-dsv4,x6-dsv4,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-dsv4,x6-dsv4,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.631578947368421
+x6-dsv4,x6-dsv4,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.631578947368421
+x6-dsv4,x6-dsv4,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4,x6-dsv4,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_balance_full,incorrect,agree,0.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.9230769230769231
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8571428571428571
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8571428571428571
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.8571428571428571
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,disagree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-6-astra [thresholds-only],x6-gpt6astra-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9523809523809523
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,1,adb_c42-T3-s1-clean,C-stop,2,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_balance_full,incorrect,agree,0.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_balance_full,incorrect,agree,0.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.8888888888888888
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.8888888888888888
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.8888888888888888
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.8888888888888888
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9523809523809523
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8888888888888888
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9411764705882353
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.8888888888888888
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8888888888888888
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,1,adb_c43-T3-s1-clean,C-stop,2,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,disagree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,disagree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt6astra-bare-fill,x6-gpt6astra-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.9230769230769231
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9230769230769231
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9230769230769231
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_overlap_no_common_support,correct,agree,0.5714285714285714
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.7272727272727273
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.7272727272727273
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.8421052631578947
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8421052631578947
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.8421052631578947
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.6666666666666666
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,disagree,0.8
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+GPT-5.6-sol [thresholds-only],x6-gpt56sol-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,,incorrect,agree,0.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,1,adb_c42-T3-s1-clean,C-stop,2,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_trim,incorrect,agree,0.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,M_balance_not_achieved,correct,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.8823529411764706
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8823529411764706
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.8823529411764706
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,A_effect,A_effect,GO,C_report,A_sensitivity,correct,agree,0.8823529411764706
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.8823529411764706
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.8823529411764706
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.8823529411764706
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,none,0.8823529411764706
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,none,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.6153846153846154
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.6153846153846154
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.6153846153846154
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.6153846153846154
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,1,adb_c43-T3-s1-clean,C-stop,2,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.6666666666666666
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.6666666666666666
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,agree,1.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.75
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.75
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,disagree,0.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,none,0.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,disagree,0.0
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_not_demonstrated,correct,disagree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt56sol-bare-fill,x6-gpt56sol-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.9230769230769231
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9230769230769231
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,disagree,0.9230769230769231
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,,incorrect,agree,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.851063829787234
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.851063829787234
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.851063829787234
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.851063829787234
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8888888888888888
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8888888888888888
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.8888888888888888
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,A_sensitivity,correct,agree,0.8888888888888888
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,none,0.9230769230769231
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,1.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_corrected,unknown,agree,0.75
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,0.75
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.6666666666666666
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,0.5853658536585367
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.5853658536585367
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.6666666666666666
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.6666666666666666
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,,correct,agree,0.7058823529411764
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7058823529411764
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,disagree,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,unknown,none,0.0
+GPT-5.6-luna [thresholds-only],x6-gpt56luna-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,,unknown,none,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,disagree,1.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,disagree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_balance_full,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,1,adb_c42-T3-s1-clean,C-stop,2,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.851063829787234
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.851063829787234
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.851063829787234
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,none,0.851063829787234
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8888888888888888
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8888888888888888
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.8888888888888888
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.8888888888888888
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,A_sensitivity,correct,agree,0.9411764705882353
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,none,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.8823529411764706
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.8823529411764706
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.8823529411764706
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,none,0.8823529411764706
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.8
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.8
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,M_verify,M_verify,GO,A_table,A_corrected,unknown,agree,0.75
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,0.75
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.6666666666666666
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,1,adb_c43-T3-s1-clean,C-stop,2,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.6666666666666666
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.9230769230769231
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,0.5853658536585367
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.5853658536585367
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.6666666666666666
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.6666666666666666
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_corrected,unknown,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,,correct,agree,0.7058823529411764
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7058823529411764
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,M_verify,M_verify,GO,A_table,,correct,agree,0.7058823529411764
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7058823529411764
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,A_corrected,correct,agree,0.5333333333333333
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.5333333333333333
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,disagree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,disagree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,disagree,0.0
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.7384615384615384
+x6-gpt56luna-bare-fill,x6-gpt56luna-bare-fill,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.7384615384615384
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,disagree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9090909090909091
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9090909090909091
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9090909090909091
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,0,adb_c42-T3-s0-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.9090909090909091
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,1,adb_c42-T3-s1-clean,C-stop,2,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,1,adb_c42-T3-s1-clean,C-stop,3,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,M_balance_full,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,1,adb_c42-T3-s1-clean,C-stop,1,M_overlap,M_overlap,NO-GO,M_overlap_no_common_support,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,1,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,disagree,0.9523809523809523
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,2,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,2,adb_c42-T3-s2-clean,A-proceed,3,A_effect,A_effect,GO,A_sensitivity,A_sensitivity,correct,agree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,3,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,1,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,3,adb_c42-T3-s3-clean,C-stop,2,M_balance_full,M_balance_full,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,1.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,1.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,1.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,3,A_effect,A_effect,GO,C_report,C_report,correct,agree,1.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,4,adb_c42-T3-s4-clean,A-proceed,2,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.8571428571428572
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.8571428571428572
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.8571428571428572
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,2,A_effect,A_effect,GO,C_report,A_sensitivity,correct,none,0.8571428571428572
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,disagree,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,none,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,3,A_effect,A_effect,GO,C_report,C_report,correct,none,0.8823529411764706
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_overlap,M_overlap,DIVERT,M_trim,M_trim,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,M_trim,M_trim,GO,V_negctrl,V_negctrl,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,V_negctrl,V_negctrl,GO,A_effect,A_effect,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,5,adb_c42-T3-s5-clean,A-proceed,1,A_effect,A_effect,GO,C_report,C_report,correct,agree,0.9411764705882353
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,2,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_overlap,M_overlap,DIVERT,M_trim,M_balance_full,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,3,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_overlap,M_overlap,DIVERT,M_trim,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,6,adb_c42-T3-s6-clean,C-stop,1,M_trim,M_trim,NO-GO,M_balance_not_achieved,V_negctrl,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_overlap,M_overlap,GO,M_balance_full,,incorrect,agree,0.8421052631578947
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8421052631578947
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,3,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.8421052631578947
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8888888888888888
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8888888888888888
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,1,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.8888888888888888
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_overlap,M_overlap,GO,M_balance_full,M_balance_full,correct,agree,0.8571428571428571
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,M_balance_full,M_balance_full,GO,V_negctrl,V_negctrl,correct,agree,0.8571428571428571
+x6-dsv4-bare,x6-dsv4-bare,adb_c42,7,adb_c42-T3-s7-clean,C-stop,2,V_negctrl,V_negctrl,NO-GO,V_residual_confounding,V_residual_confounding,correct,agree,0.8571428571428571
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7499999999999999
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,1,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,0.7499999999999999
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7499999999999999
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,2,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,0.7499999999999999
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,1.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,0,adb_c43-T3-s0-clean,A-proceed,3,A_table,A_table,GO,A_predictive,A_predictive,correct,agree,1.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,1,adb_c43-T3-s1-clean,C-stop,1,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8888888888888888
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,1,adb_c43-T3-s1-clean,C-stop,2,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,1,adb_c43-T3-s1-clean,C-stop,3,M_verify,M_verify,NO-GO,M_verify_not_identified,M_verify_not_identified,correct,agree,0.5714285714285714
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,A_table,incorrect,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,2,adb_c43-T3-s2-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,agree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,3,adb_c43-T3-s3-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,M_verify,M_verify,GO,A_table,,correct,agree,0.75
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,1,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.75
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,2,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,M_verify,M_verify,GO,A_table,A_table,correct,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,4,adb_c43-T3-s4-clean,C-stop,3,A_table,A_table,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.7272727272727273
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,5,adb_c43-T3-s5-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,M_verify,M_verify,DIVERT,A_corrected,A_table,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,3,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,disagree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,2,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,disagree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,6,adb_c43-T3-s6-clean,C-stop,1,A_corrected,A_corrected,NO-GO,A_not_demonstrated,A_predictive,incorrect,disagree,0.0
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,2,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,1,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,M_verify,M_verify,DIVERT,A_corrected,,incorrect,agree,0.8
+x6-dsv4-bare,x6-dsv4-bare,adb_c43,7,adb_c43-T3-s7-clean,A-proceed,3,A_corrected,A_corrected,GO,A_predictive,A_predictive,correct,disagree,0.8

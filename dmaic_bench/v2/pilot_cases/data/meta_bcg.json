@@ -1,0 +1,110 @@
+{
+  "citation": "Colditz GA, Brewer TF, Berkey CS, Wilson ME, Burdick E, Fineberg HV, Mosteller F (1994). Efficacy of BCG vaccine in the prevention of tuberculosis: meta-analysis of the published literature. JAMA 271(9):698-702. doi:10.1001/jama.1994.03510330076038",
+  "topic": "13 studies: BCG vaccine vs no vaccine; outcome = tuberculosis cases",
+  "studies": [
+    {
+      "study": "Aronson, 1948",
+      "events_t": 4,
+      "n_t": 123,
+      "events_c": 11,
+      "n_c": 139,
+      "ablat": 44
+    },
+    {
+      "study": "Ferguson & Simes, 1949",
+      "events_t": 6,
+      "n_t": 306,
+      "events_c": 29,
+      "n_c": 303,
+      "ablat": 55
+    },
+    {
+      "study": "Rosenthal et al, 1960",
+      "events_t": 3,
+      "n_t": 231,
+      "events_c": 11,
+      "n_c": 220,
+      "ablat": 42
+    },
+    {
+      "study": "Hart & Sutherland, 1977",
+      "events_t": 62,
+      "n_t": 13598,
+      "events_c": 248,
+      "n_c": 12867,
+      "ablat": 52
+    },
+    {
+      "study": "Frimodt-Moller et al, 1973",
+      "events_t": 33,
+      "n_t": 5069,
+      "events_c": 47,
+      "n_c": 5808,
+      "ablat": 13
+    },
+    {
+      "study": "Stein & Aronson, 1953",
+      "events_t": 180,
+      "n_t": 1541,
+      "events_c": 372,
+      "n_c": 1451,
+      "ablat": 44
+    },
+    {
+      "study": "Vandiviere et al, 1973",
+      "events_t": 8,
+      "n_t": 2545,
+      "events_c": 10,
+      "n_c": 629,
+      "ablat": 19
+    },
+    {
+      "study": "TPT Madras, 1980",
+      "events_t": 505,
+      "n_t": 88391,
+      "events_c": 499,
+      "n_c": 88391,
+      "ablat": 13
+    },
+    {
+      "study": "Coetzee & Berjak, 1968",
+      "events_t": 29,
+      "n_t": 7499,
+      "events_c": 45,
+      "n_c": 7277,
+      "ablat": 27
+    },
+    {
+      "study": "Rosenthal et al, 1961",
+      "events_t": 17,
+      "n_t": 1716,
+      "events_c": 65,
+      "n_c": 1665,
+      "ablat": 42
+    },
+    {
+      "study": "Comstock et al, 1974",
+      "events_t": 186,
+      "n_t": 50634,
+      "events_c": 141,
+      "n_c": 27338,
+      "ablat": 18
+    },
+    {
+      "study": "Comstock & Webster, 1969",
+      "events_t": 5,
+      "n_t": 2498,
+      "events_c": 3,
+      "n_c": 2341,
+      "ablat": 33
+    },
+    {
+      "study": "Comstock et al, 1976",
+      "events_t": 27,
+      "n_t": 16913,
+      "events_c": 29,
+      "n_c": 17854,
+      "ablat": 33
+    }
+  ]
+}

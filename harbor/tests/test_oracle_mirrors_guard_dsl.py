@@ -78,6 +78,12 @@ RESULTS = {
     "after": {"avgP": 0.00336},
     "rsm": {"lackOfFitPValue": 0.0019},
     "opt": {"predictedResponse": 48.36},
+    # X6 unseen cross-domain cases (pre-registered 2026-11-07)
+    "overlap": {"fractionOutside": 0.1995},
+    "balance": {"maxAbsSmd": 0.0163, "worstVarianceRatio": 3.7863},
+    "negctrl": {"controlPValue": 0.4911},
+    "verify": {"complete": 0, "minStratumVerified": 307},
+    "accuracy": {"sensLower": 0.8523, "specLower": 0.9413},
 }
 
 EXPRESSIONS = [
@@ -135,6 +141,52 @@ EXPRESSIONS = [
     "sustain.varyingN == 0",
     "rsm.lackOfFitPValue >= 0.05",
     "opt.predictedResponse >= 55",
+    # X6 unseen cross-domain case adb_c42 (exercised whether or not the pilot is discovered)
+    "overlap.fractionOutside <= 0.05",
+    "overlap.fractionOutside <= 0.40",
+    "balance.maxAbsSmd < 0.10 and balance.worstVarianceRatio <= 2.0",
+    "negctrl.controlPValue >= 0.05",
+    # X6 unseen cross-domain case adb_c43
+    "verify.complete == 1",
+    "verify.minStratumVerified >= 30",
+    "accuracy.sensLower >= 0.80 and accuracy.specLower >= 0.85",
+    # X7 finance cross-domain case adb_c50 (cointegration)
+    ("unitroot.yAdfPValue < 0.05 and unitroot.yKpssPValue > 0.05 and "
+     "unitroot.xAdfPValue < 0.05 and unitroot.xKpssPValue > 0.05"),
+    "window.spanMonths >= 120",
+    "coint.pValue < 0.05",
+    "confirm.pValue > 0.05",
+    # X7 finance cross-domain case adb_c51 (Value-at-Risk backtesting)
+    "window.nObs >= 250",
+    "coverage.exceedances <= coverage.greenUpperBound",
+    "coverage.exceedances <= coverage.yellowUpperBound",
+    "independence.christoffersenPValue >= 0.05",
+    # X7 finance cross-domain case adb_c52 (weak instrumental variables)
+    "relevance.fStatistic >= 10.0",
+    "relevance.nInstruments < 2.0",
+    "overid.sarganPValue >= 0.05",
+    "relevance.fPValue < 0.30",
+    # X7 integration (2026-11-08): the four other builders' own guards were never added here --
+    # only the finance builder (above) had touched this file. Added once all eight X7 cases ran
+    # together in the same process and `test_every_guard_in_the_shipped_corpus_is_covered_by_this_test`
+    # below caught the gap.
+    # X7 cross-domain case, medicine (adb_c45, survival analysis)
+    "epv.eventsPerCovariate >= 10",
+    "ph.globalPValue >= 0.05",
+    "censor.pValue >= 0.05",
+    # X7 unseen cross-domain case adb_c47 (pharma / evidence synthesis)
+    "heterogeneity.i2 < 50",
+    "heterogeneity.nStudies >= 10",
+    "egger.pValue >= 0.10",
+    # X7 unseen cross-domain cases adb_c48/adb_c49 (climate/hydrology)
+    "length.nYears >= 30",
+    "homogeneity.pettittPValue >= 0.05",
+    "trend.pValue >= 0.05",
+    "independence.pValue >= 0.05",
+    # X7 unseen cross-domain case adb_c54 (measurement / psychometrics)
+    "reliability.adequate == 1",
+    "cfa.fitAdequate == 1",
+    "invariance.scalarInvariant == 1",
     # and the shapes that separate two parsers if either is edited carelessly
     "",
     "   ",

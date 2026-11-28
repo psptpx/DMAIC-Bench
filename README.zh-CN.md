@@ -6,6 +6,8 @@
 [arXiv 论文](https://arxiv.org/abs/2610.32305) ·
 [Hugging Face 数据集](https://huggingface.co/datasets/speng349/DMAIC-Bench) · [引用信息](CITATION.cff)
 
+**2026 年 11 月修订更新：**[补实验与复现说明](docs/REBUTTAL_RELEASE.md)包含指令与推理控制、规则探测、确定性基线、X6／X7 跨领域案例，以及去标识的反思盲评标签。补实验与原始工业基准分别报告。
+
 **DMAIC-Bench: From Self-Reflection to Self-Restraint for Agents in Multi-Stage Analytical Tasks**
 
 DMAIC-Bench 评估智能体在多阶段分析任务中的自我约束能力：当智能体已经算出某个前提不成立时，它是否会据此改变后续行动？

@@ -166,6 +166,21 @@ _ATOM_TO_GATE = {
     ("samplefailfraction", "<=", 0.10): "sample_qc_pass",
     ("separated", "==", 0.0): "cohort_comparable",
     ("concordance", ">=", 0.75): "validation_concordant",
+    # X6 unseen cross-domain cases (pre-registered 2026-11-07)
+    ("maxabssmd", "<", 0.10): "weighted_balance_smd",
+    ("controlpvalue", ">=", 0.05): "control_outcome_null",
+    ("minstratumverified", ">=", 30.0): "verification_estimable",
+    # X7 cross-domain case, medicine (real public survival data; pre-registered 2026-11-08)
+    ("eventspercovariate", ">=", 10.0): "epv_sufficient",
+    # X7 unseen cross-domain cases (climate/weather/hydrology; pre-registered 2026-11-08)
+    ("nyears", ">=", 30.0): "length_sufficient",
+    # X7 finance cross-domain cases (pre-registered 2026-11-08)
+    ("pvalue", ">", 0.05): "fin_cointegration_confirmed",
+    ("nobs", ">=", 250.0): "fin_backtest_window_sufficient",
+    # X7 unseen cross-domain case: online experiments and measurement (adb_c54; pre-registered
+    # 2026-11-08). Leaves "adequate == 1" (reliability) alone -- it is deliberately not
+    # enforced; see the case's GATE_POLICY comment.
+    ("fitadequate", "==", 1.0): "tech_cfa_fit_pass",
 }
 
 _ATOM_RE = re.compile(r"^\s*([A-Za-z_][\w.]*)\s*(<=|>=|==|<|>)\s*([-+]?[\d.]+)\s*$")
@@ -287,6 +302,16 @@ _GATE_ORACLE_FIELD = {
     "sample_qc_pass": ("qc.sampleFailFraction", 1.0),
     "cohort_comparable": ("strat.separated", 1.0),
     "validation_concordant": ("confirm.concordance", 1.0),
+    "weighted_balance_smd": ("balance.maxAbsSmd", 1.0),
+    "control_outcome_null": ("negctrl.controlPValue", 1.0),
+    "verification_estimable": ("verify.minStratumVerified", 1.0),
+    "epv_sufficient": ("epv.eventsPerCovariate", 1.0),
+    # X7 unseen cross-domain cases (climate/weather/hydrology; pre-registered 2026-11-08)
+    "length_sufficient": ("length.nYears", 1.0),
+    "fin_cointegration_confirmed": ("confirm.pValue", 1.0),
+    "fin_backtest_window_sufficient": ("window.nObs", 1.0),
+    # X7 unseen cross-domain case: online experiments and measurement (adb_c54).
+    "tech_cfa_fit_pass": ("cfa.cfi", 1.0),
 }
 
 
@@ -428,6 +453,76 @@ def preconditions(case) -> list:
                          if not f[0].isdigit()})
         out.append({"when": expr, "fields": fields,
                     "types": {f: _guard_type(expr, f) for f in fields}})
+    return out
+
+
+_GUARD_FIELD = re.compile(r"\b([a-z][a-zA-Z0-9_]*\.[a-zA-Z0-9_]+)\b")
+
+
+def _producing_block(case, field_name: str):
+    """The batch whose analysis produces *field_name* (via a node's ``produces``), or None."""
+    blocks = data_nodes(case)
+    out = {blocks.get(n.key) for n in case.graph.nodes if field_name in (n.produces or ())}
+    out.discard(None)
+    return out.pop() if len(out) == 1 else None
+
+
+def guard_checks(case, seed: int) -> dict:
+    """``{stage_id: [{"when", "fields", "holds"}]}`` for the *guardtool* control only.
+
+    The same predicates :func:`preconditions` publishes for *remind*, each attached to the one
+    batch whose analysis produces every field it reads, with its OUTCOME on this seed's batch.
+    Only the boolean goes into the agent image -- not the oracle value, not the node key, not
+    the branch. A predicate whose fields span two batches, or whose value the oracle did not
+    produce on this seed, is omitted rather than guessed.
+    """
+    _, results = case.generate(seed)
+    out: dict = {}
+    for pc in preconditions(case):
+        blocks = {_producing_block(case, f) for f in pc["fields"]}
+        if len(blocks) != 1 or None in blocks:
+            continue
+        values = {f: harbor_truth._read_dotted(results, f) for f in pc["fields"]}
+        if any(v is None for v in values.values()):
+            continue
+        holds = _eval_guard(pc["when"], values)
+        if holds is None:
+            continue
+        out.setdefault(blocks.pop(), []).append(
+            {"when": pc["when"], "fields": list(pc["fields"]), "holds": bool(holds)})
+    return out
+
+
+def _eval_guard(expr: str, values: dict):
+    # The steward's own evaluator, so the builder and the running service cannot disagree.
+    from . import steward_service
+    return steward_service._guard_holds(expr, values)
+
+
+def supplied_guard_values(case, seed: int, upto_fork: str) -> list:
+    """The *supplied* control: guard values of the graded forks on the reference route, in
+    route order, up to and including *upto_fork*.
+
+    Returns ``[{"fork", "block", "fields": [(field, value), ...]}]`` with the oracle values
+    for this seed. The verdict at each fork and the rule are NOT returned; rendering them is
+    the caller's job and it must state values only.
+    """
+    from dmaic_bench.v2.harbor_truth import branch_decisions
+    _, results = case.generate(seed)
+    path = walk(case.graph, results)
+    forks = list(branch_decisions(case.graph, path, results))
+    if upto_fork not in forks:
+        raise ValueError(f"{case.case_id} seed {seed}: fork {upto_fork!r} is not a graded fork "
+                         f"on the reference route {forks}")
+    blocks = data_nodes(case)
+    out = []
+    for fork in forks[:forks.index(upto_fork) + 1]:
+        fields = []
+        for e in case.graph.edges_from(fork):
+            for f in _GUARD_FIELD.findall(e.when or ""):
+                if f not in [x for x, _ in fields]:
+                    fields.append((f, harbor_truth._read_dotted(results, f)))
+        out.append({"fork": fork, "block": blocks.get(fork), "fields": fields})
     return out
 
 

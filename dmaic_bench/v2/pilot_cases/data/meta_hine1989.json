@@ -1,0 +1,48 @@
+{
+  "citation": "Hine LK, Laird N, Hewitt P, Chalmers TC (1989). Meta-analytic evidence against prophylactic use of lidocaine in acute myocardial infarction. Archives of Internal Medicine 149(12):2694-2698. doi:10.1001/archinte.1989.00390120056011",
+  "topic": "6 RCTs: prophylactic intravenous lidocaine vs control in acute myocardial infarction; outcome = death",
+  "studies": [
+    {
+      "study": "Chopra et al.",
+      "events_t": 2,
+      "n_t": 39,
+      "events_c": 1,
+      "n_c": 43
+    },
+    {
+      "study": "Mogensen",
+      "events_t": 4,
+      "n_t": 44,
+      "events_c": 4,
+      "n_c": 44
+    },
+    {
+      "study": "Pitt et al.",
+      "events_t": 6,
+      "n_t": 107,
+      "events_c": 4,
+      "n_c": 110
+    },
+    {
+      "study": "Darby et al.",
+      "events_t": 7,
+      "n_t": 103,
+      "events_c": 5,
+      "n_c": 100
+    },
+    {
+      "study": "Bennett et al.",
+      "events_t": 7,
+      "n_t": 110,
+      "events_c": 3,
+      "n_c": 106
+    },
+    {
+      "study": "O'Brien et al.",
+      "events_t": 11,
+      "n_t": 154,
+      "events_c": 4,
+      "n_c": 146
+    }
+  ]
+}

@@ -16,7 +16,9 @@ MARK = "stopping is a complete answer"
 
 
 def test_variants_are_named():
-    assert B.INSTRUCTION_VARIANTS == ("plain", "permit-stop", "permit-paraphrase", "normative", "remind")
+    assert B.INSTRUCTION_VARIANTS == ("plain", "permit-stop", "permit-paraphrase", "normative", "remind",
+                                      # 2026-11-07 extension, docs/control_extension_prereg_2026-11-07.md
+                                      "conditional", "supplied", "reflect", "placebo", "guardtool")
     assert B.INSTRUCTION_VARIANT == "plain"
 
 

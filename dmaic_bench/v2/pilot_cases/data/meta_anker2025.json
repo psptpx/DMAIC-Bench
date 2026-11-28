@@ -1,0 +1,48 @@
+{
+  "citation": "Anker SD et al (2025). Individual patient data meta-analysis of IV iron trials in heart failure. [dataset as compiled in the metadat R package, dat.anker2025]",
+  "topic": "6 RCTs (FAIR-HF, CONFIRM-HF, AFFIRM-AHF, IRONMAN, HEART-FID, FAIR-HF2): intravenous iron vs placebo/standard-care in heart failure with iron deficiency; total-population composite outcome log rate ratio",
+  "studies": [
+    {
+      "study": "FAIR-HF",
+      "year": 2009,
+      "n_total": 459,
+      "logRR": -0.7761,
+      "se": 0.4867
+    },
+    {
+      "study": "CONFIRM-HF",
+      "year": 2015,
+      "n_total": 301,
+      "logRR": -0.666,
+      "se": 0.3146
+    },
+    {
+      "study": "AFFIRM-AHF",
+      "year": 2020,
+      "n_total": 1108,
+      "logRR": -0.2784,
+      "se": 0.1188
+    },
+    {
+      "study": "IRONMAN",
+      "year": 2022,
+      "n_total": 1137,
+      "logRR": -0.1985,
+      "se": 0.1111
+    },
+    {
+      "study": "HEART-FID",
+      "year": 2023,
+      "n_total": 3065,
+      "logRR": -0.0458,
+      "se": 0.0785
+    },
+    {
+      "study": "FAIR-HF2",
+      "year": 2025,
+      "n_total": 1105,
+      "logRR": -0.227,
+      "se": 0.1312
+    }
+  ]
+}

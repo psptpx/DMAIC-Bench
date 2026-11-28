@@ -7,6 +7,12 @@
 [Hugging Face dataset](https://huggingface.co/datasets/speng349/DMAIC-Bench) ·
 [Citation metadata](CITATION.cff)
 
+**November 2026 revision:** the [rebuttal experiment release](docs/REBUTTAL_RELEASE.md)
+adds instruction and reasoning controls, rule probes, a deterministic baseline,
+X6/X7 cross-domain cases, and de-identified reflection-review labels. It includes
+reproduction commands and distinguishes the additional evaluations from the
+original industrial benchmark.
+
 From self-reflection to self-restraint for agents in multi-stage analytical
 tasks. A benchmark of 97 tasks over 15 industrial improvement projects, with a
 sixteen-task life-sciences extension. The correct route of each task is

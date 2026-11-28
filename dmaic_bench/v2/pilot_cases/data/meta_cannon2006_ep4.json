@@ -1,0 +1,34 @@
+{
+  "citation": "Cannon CP, Steinberg BA, Murphy SA, Mega JL, Braunwald E (2006). Meta-analysis of cardiovascular outcomes trials comparing intensive versus moderate statin therapy. Journal of the American College of Cardiology 48(3):438-445. doi:10.1016/j.jacc.2006.04.070",
+  "topic": "4 RCTs (PROVE IT-TIMI 22, A to Z, TNT, IDEAL): intensive (high-dose) vs moderate (standard-dose) statin therapy; pre-specified endpoint 4 = non-cardiovascular death (Figure 5 of the source article)",
+  "studies": [
+    {
+      "study": "PROVE IT",
+      "events_t": 17,
+      "n_t": 2099,
+      "events_c": 27,
+      "n_c": 2063
+    },
+    {
+      "study": "A-TO-Z",
+      "events_t": 22,
+      "n_t": 2265,
+      "events_c": 21,
+      "n_c": 2232
+    },
+    {
+      "study": "TNT",
+      "events_t": 158,
+      "n_t": 4995,
+      "events_c": 127,
+      "n_c": 5006
+    },
+    {
+      "study": "IDEAL",
+      "events_t": 143,
+      "n_t": 4439,
+      "events_c": 156,
+      "n_c": 4449
+    }
+  ]
+}

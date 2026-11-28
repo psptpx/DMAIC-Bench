@@ -1,0 +1,118 @@
+{
+  "citation": "Egger M, Davey Smith G, Altman DG, eds (2001). Systematic Reviews in Health Care: Meta-Analysis in Context, 2nd ed. London: BMJ Books. (Table 18.2)",
+  "topic": "16 RCTs: intravenous magnesium vs control in suspected acute myocardial infarction; outcome = death",
+  "studies": [
+    {
+      "study": "Morton, 1984",
+      "events_t": 1,
+      "n_t": 40,
+      "events_c": 2,
+      "n_c": 36
+    },
+    {
+      "study": "Rasmussen, 1986",
+      "events_t": 9,
+      "n_t": 135,
+      "events_c": 23,
+      "n_c": 135
+    },
+    {
+      "study": "Smith, 1986",
+      "events_t": 2,
+      "n_t": 200,
+      "events_c": 7,
+      "n_c": 200
+    },
+    {
+      "study": "Abraham, 1987",
+      "events_t": 1,
+      "n_t": 48,
+      "events_c": 1,
+      "n_c": 46
+    },
+    {
+      "study": "Feldstedt, 1988",
+      "events_t": 10,
+      "n_t": 150,
+      "events_c": 8,
+      "n_c": 148
+    },
+    {
+      "study": "Shechter, 1989",
+      "events_t": 1,
+      "n_t": 59,
+      "events_c": 9,
+      "n_c": 56
+    },
+    {
+      "study": "Ceremuzynski, 1989",
+      "events_t": 1,
+      "n_t": 25,
+      "events_c": 3,
+      "n_c": 23
+    },
+    {
+      "study": "Bertschat, 1989",
+      "events_t": 0,
+      "n_t": 22,
+      "events_c": 1,
+      "n_c": 21
+    },
+    {
+      "study": "Singh, 1990",
+      "events_t": 6,
+      "n_t": 76,
+      "events_c": 11,
+      "n_c": 75
+    },
+    {
+      "study": "Pereira, 1990",
+      "events_t": 1,
+      "n_t": 27,
+      "events_c": 7,
+      "n_c": 27
+    },
+    {
+      "study": "Shechter, 1991",
+      "events_t": 2,
+      "n_t": 89,
+      "events_c": 12,
+      "n_c": 80
+    },
+    {
+      "study": "Golf, 1991",
+      "events_t": 5,
+      "n_t": 23,
+      "events_c": 13,
+      "n_c": 33
+    },
+    {
+      "study": "Thogersen, 1991",
+      "events_t": 4,
+      "n_t": 130,
+      "events_c": 8,
+      "n_c": 122
+    },
+    {
+      "study": "LIMIT-2, 1992",
+      "events_t": 90,
+      "n_t": 1159,
+      "events_c": 118,
+      "n_c": 1157
+    },
+    {
+      "study": "Shechter, 1995",
+      "events_t": 4,
+      "n_t": 107,
+      "events_c": 17,
+      "n_c": 108
+    },
+    {
+      "study": "ISIS-4, 1995",
+      "events_t": 2216,
+      "n_t": 29011,
+      "events_c": 2103,
+      "n_c": 29039
+    }
+  ]
+}

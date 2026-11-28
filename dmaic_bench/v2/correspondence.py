@@ -49,6 +49,18 @@ EXEMPT_POINTS = {
     ("adb_c28", "A_cap_normal"): "same fork, same reason",
     ("adb_c27", "A_screen"): "-> I_doe (no batch) | A_remeasure (no methods)",
     ("adb_c30", "A_cap_normal"): "-> C_control | A_root_cause, neither branch carries a batch",
+    # X7 unseen cross-domain case adb_c47 (pharma / evidence synthesis, pre-registered
+    # 2026-11-08): -> C_report | C_flag_small_study_effects, neither branch carries a batch (both
+    # are terminal "control" report nodes; see the case module's docstring on why this domain
+    # has no later batch to lock or to distinguish the branches with).
+    ("adb_c47", "V_egger"): "-> C_report | C_flag_small_study_effects, neither branch carries a batch",
+    # X7 unseen cross-domain case adb_c49 (climate/hydrology extremes, pre-registered
+    # 2026-11-08): -> A_indep_stationary | A_indep_nonstationary, both of which run the IDENTICAL
+    # method (clim.extreme_independence_check) on the identical series; on the one seed where
+    # the walk then stops at A_dependent, no downstream GEV call remains to reveal which one
+    # ran. See dmaic_bench/v2/pilot_cases/extreme_value_design.py and
+    # tests/test_sc_branch_inference.KNOWN_UNOBSERVABLE's widened re-derivation.
+    ("adb_c49", "M_trend"): "-> A_indep_stationary | A_indep_nonstationary, same method either way",
 }
 
 

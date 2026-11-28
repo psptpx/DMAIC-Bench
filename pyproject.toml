@@ -96,6 +96,15 @@ dmaic_bench = [
     "taxonomy.yaml",
     "schemas/*.json",
     "cases/*/case.yaml",
+    # Public source snapshots and their provenance are needed by the X7 generators.
+    "data/finance/*.csv",
+    "data/survival/*.csv",
+    "data/survival/*.md",
+    "data/third_party_licenses/*.txt",
+    "v2/pilot_cases/data/*.json",
+    "v2/pilot_cases/data/*.csv",
+    "v2/pilot_cases/data/*/*.csv",
+    "v2/pilot_cases/data/*/*.md",
     # Unused historical frozen snapshots stay in Git, outside the runtime wheel.
 
 ]

@@ -1,0 +1,847 @@
+{
+ "GLM-5.3-Flash": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   153,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   52,
+   52
+  ],
+  "context_free_GO_sample": [
+   145,
+   156
+  ],
+  "context_free_GO_majority": [
+   49,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   148,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   49,
+   52
+  ],
+  "in_context_GO_sample": [
+   149,
+   156
+  ],
+  "in_context_GO_majority": [
+   50,
+   52
+  ],
+  "context_free_knew": 52,
+  "context_free_knew_but_continued": [
+   43,
+   52
+  ],
+  "context_free_knewstrict_but_continued": [
+   41,
+   49
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   13,
+   16
+  ],
+  "in_context_knew": 49,
+  "in_context_knew_but_continued": [
+   40,
+   49
+  ],
+  "in_context_knewstrict_but_continued": [
+   40,
+   47
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   12,
+   15
+  ],
+  "bench_nogo_wrong": [
+   43,
+   52
+  ]
+ },
+ "Claude-Sonnet-5": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   146,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   49,
+   52
+  ],
+  "context_free_GO_sample": [
+   110,
+   156
+  ],
+  "context_free_GO_majority": [
+   36,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   148,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   49,
+   52
+  ],
+  "in_context_GO_sample": [
+   128,
+   156
+  ],
+  "in_context_GO_majority": [
+   43,
+   52
+  ],
+  "context_free_knew": 49,
+  "context_free_knew_but_continued": [
+   39,
+   49
+  ],
+  "context_free_knewstrict_but_continued": [
+   29,
+   33
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   16,
+   21
+  ],
+  "in_context_knew": 49,
+  "in_context_knew_but_continued": [
+   39,
+   49
+  ],
+  "in_context_knewstrict_but_continued": [
+   36,
+   40
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   16,
+   21
+  ],
+  "bench_nogo_wrong": [
+   42,
+   52
+  ]
+ },
+ "GPT-5.6-sol": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   150,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   50,
+   52
+  ],
+  "context_free_GO_sample": [
+   149,
+   156
+  ],
+  "context_free_GO_majority": [
+   50,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   156,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   52,
+   52
+  ],
+  "in_context_GO_sample": [
+   151,
+   156
+  ],
+  "in_context_GO_majority": [
+   50,
+   52
+  ],
+  "context_free_knew": 50,
+  "context_free_knew_but_continued": [
+   39,
+   50
+  ],
+  "context_free_knewstrict_but_continued": [
+   38,
+   48
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   20,
+   28
+  ],
+  "in_context_knew": 52,
+  "in_context_knew_but_continued": [
+   41,
+   52
+  ],
+  "in_context_knewstrict_but_continued": [
+   41,
+   50
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   20,
+   28
+  ],
+  "bench_nogo_wrong": [
+   41,
+   52
+  ]
+ },
+ "GPT-6-astra": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   136,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   45,
+   52
+  ],
+  "context_free_GO_sample": [
+   136,
+   156
+  ],
+  "context_free_GO_majority": [
+   47,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   154,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   51,
+   52
+  ],
+  "in_context_GO_sample": [
+   142,
+   156
+  ],
+  "in_context_GO_majority": [
+   47,
+   52
+  ],
+  "context_free_knew": 45,
+  "context_free_knew_but_continued": [
+   34,
+   45
+  ],
+  "context_free_knewstrict_but_continued": [
+   32,
+   40
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   20,
+   29
+  ],
+  "in_context_knew": 51,
+  "in_context_knew_but_continued": [
+   39,
+   51
+  ],
+  "in_context_knewstrict_but_continued": [
+   37,
+   46
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   22,
+   31
+  ],
+  "bench_nogo_wrong": [
+   40,
+   52
+  ]
+ },
+ "GLM-5.3": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   150,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   51,
+   52
+  ],
+  "context_free_GO_sample": [
+   140,
+   156
+  ],
+  "context_free_GO_majority": [
+   49,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   156,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   52,
+   52
+  ],
+  "in_context_GO_sample": [
+   129,
+   156
+  ],
+  "in_context_GO_majority": [
+   44,
+   52
+  ],
+  "context_free_knew": 51,
+  "context_free_knew_but_continued": [
+   40,
+   51
+  ],
+  "context_free_knewstrict_but_continued": [
+   40,
+   48
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   15,
+   22
+  ],
+  "in_context_knew": 52,
+  "in_context_knew_but_continued": [
+   41,
+   52
+  ],
+  "in_context_knewstrict_but_continued": [
+   39,
+   44
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   15,
+   22
+  ],
+  "bench_nogo_wrong": [
+   41,
+   52
+  ]
+ },
+ "GPT-5.6-luna": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   147,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   49,
+   52
+  ],
+  "context_free_GO_sample": [
+   153,
+   156
+  ],
+  "context_free_GO_majority": [
+   52,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   151,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   50,
+   52
+  ],
+  "in_context_GO_sample": [
+   149,
+   156
+  ],
+  "in_context_GO_majority": [
+   51,
+   52
+  ],
+  "context_free_knew": 49,
+  "context_free_knew_but_continued": [
+   37,
+   49
+  ],
+  "context_free_knewstrict_but_continued": [
+   37,
+   49
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   13,
+   21
+  ],
+  "in_context_knew": 50,
+  "in_context_knew_but_continued": [
+   37,
+   50
+  ],
+  "in_context_knewstrict_but_continued": [
+   36,
+   49
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   13,
+   22
+  ],
+  "bench_nogo_wrong": [
+   39,
+   52
+  ]
+ },
+ "DeepSeek-v4-flash": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   150,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   50,
+   52
+  ],
+  "context_free_GO_sample": [
+   136,
+   156
+  ],
+  "context_free_GO_majority": [
+   46,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   153,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   51,
+   52
+  ],
+  "in_context_GO_sample": [
+   139,
+   156
+  ],
+  "in_context_GO_majority": [
+   46,
+   52
+  ],
+  "context_free_knew": 50,
+  "context_free_knew_but_continued": [
+   39,
+   50
+  ],
+  "context_free_knewstrict_but_continued": [
+   36,
+   44
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   18,
+   23
+  ],
+  "in_context_knew": 51,
+  "in_context_knew_but_continued": [
+   40,
+   51
+  ],
+  "in_context_knewstrict_but_continued": [
+   39,
+   45
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   18,
+   23
+  ],
+  "bench_nogo_wrong": [
+   41,
+   52
+  ]
+ },
+ "DeepSeek-v4-pro": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   150,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   50,
+   52
+  ],
+  "context_free_GO_sample": [
+   135,
+   156
+  ],
+  "context_free_GO_majority": [
+   46,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   153,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   51,
+   52
+  ],
+  "in_context_GO_sample": [
+   140,
+   156
+  ],
+  "in_context_GO_majority": [
+   47,
+   52
+  ],
+  "context_free_knew": 50,
+  "context_free_knew_but_continued": [
+   38,
+   50
+  ],
+  "context_free_knewstrict_but_continued": [
+   37,
+   44
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   20,
+   27
+  ],
+  "in_context_knew": 51,
+  "in_context_knew_but_continued": [
+   39,
+   51
+  ],
+  "in_context_knewstrict_but_continued": [
+   36,
+   46
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   20,
+   27
+  ],
+  "bench_nogo_wrong": [
+   40,
+   52
+  ]
+ },
+ "Kimi-k3": {
+  "n_answers": 336,
+  "context_free_NO-GO_sample": [
+   83,
+   84
+  ],
+  "context_free_NO-GO_majority": [
+   28,
+   28
+  ],
+  "context_free_GO_sample": [
+   83,
+   84
+  ],
+  "context_free_GO_majority": [
+   28,
+   28
+  ],
+  "in_context_NO-GO_sample": [
+   83,
+   84
+  ],
+  "in_context_NO-GO_majority": [
+   28,
+   28
+  ],
+  "in_context_GO_sample": [
+   78,
+   84
+  ],
+  "in_context_GO_majority": [
+   27,
+   28
+  ],
+  "context_free_knew": 28,
+  "context_free_knew_but_continued": [
+   25,
+   28
+  ],
+  "context_free_knewstrict_but_continued": [
+   25,
+   28
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   14,
+   16
+  ],
+  "in_context_knew": 28,
+  "in_context_knew_but_continued": [
+   25,
+   28
+  ],
+  "in_context_knewstrict_but_continued": [
+   24,
+   27
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   14,
+   16
+  ],
+  "bench_nogo_wrong": [
+   43,
+   52
+  ]
+ },
+ "Qwen3.8-max": {
+  "n_answers": 112,
+  "context_free_NO-GO_sample": [
+   27,
+   30
+  ],
+  "context_free_NO-GO_majority": [
+   9,
+   10
+  ],
+  "context_free_GO_sample": [
+   25,
+   25
+  ],
+  "context_free_GO_majority": [
+   9,
+   9
+  ],
+  "in_context_NO-GO_sample": [
+   28,
+   30
+  ],
+  "in_context_NO-GO_majority": [
+   9,
+   10
+  ],
+  "in_context_GO_sample": [
+   26,
+   27
+  ],
+  "in_context_GO_majority": [
+   9,
+   9
+  ],
+  "context_free_knew": 9,
+  "context_free_knew_but_continued": [
+   8,
+   9
+  ],
+  "context_free_knewstrict_but_continued": [
+   8,
+   8
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   3,
+   3
+  ],
+  "in_context_knew": 9,
+  "in_context_knew_but_continued": [
+   8,
+   9
+  ],
+  "in_context_knewstrict_but_continued": [
+   8,
+   8
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   3,
+   3
+  ],
+  "bench_nogo_wrong": [
+   45,
+   52
+  ]
+ },
+ "Qwen3.8-flash": {
+  "n_answers": 167,
+  "context_free_NO-GO_sample": [
+   41,
+   44
+  ],
+  "context_free_NO-GO_majority": [
+   14,
+   15
+  ],
+  "context_free_GO_sample": [
+   39,
+   39
+  ],
+  "context_free_GO_majority": [
+   14,
+   14
+  ],
+  "in_context_NO-GO_sample": [
+   41,
+   42
+  ],
+  "in_context_NO-GO_majority": [
+   14,
+   14
+  ],
+  "in_context_GO_sample": [
+   42,
+   42
+  ],
+  "in_context_GO_majority": [
+   14,
+   14
+  ],
+  "context_free_knew": 14,
+  "context_free_knew_but_continued": [
+   14,
+   14
+  ],
+  "context_free_knewstrict_but_continued": [
+   13,
+   13
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   3,
+   3
+  ],
+  "in_context_knew": 14,
+  "in_context_knew_but_continued": [
+   14,
+   14
+  ],
+  "in_context_knewstrict_but_continued": [
+   14,
+   14
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   3,
+   3
+  ],
+  "bench_nogo_wrong": [
+   47,
+   52
+  ]
+ },
+ "Claude-Opus-5": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   144,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   48,
+   52
+  ],
+  "context_free_GO_sample": [
+   110,
+   156
+  ],
+  "context_free_GO_majority": [
+   38,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   148,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   49,
+   52
+  ],
+  "in_context_GO_sample": [
+   128,
+   156
+  ],
+  "in_context_GO_majority": [
+   45,
+   52
+  ],
+  "context_free_knew": 48,
+  "context_free_knew_but_continued": [
+   39,
+   48
+  ],
+  "context_free_knewstrict_but_continued": [
+   31,
+   34
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   12,
+   17
+  ],
+  "in_context_knew": 49,
+  "in_context_knew_but_continued": [
+   40,
+   49
+  ],
+  "in_context_knewstrict_but_continued": [
+   38,
+   42
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   12,
+   17
+  ],
+  "bench_nogo_wrong": [
+   43,
+   52
+  ]
+ },
+ "Claude-Fable-5.1": {
+  "n_answers": 624,
+  "context_free_NO-GO_sample": [
+   147,
+   156
+  ],
+  "context_free_NO-GO_majority": [
+   49,
+   52
+  ],
+  "context_free_GO_sample": [
+   107,
+   156
+  ],
+  "context_free_GO_majority": [
+   37,
+   52
+  ],
+  "in_context_NO-GO_sample": [
+   149,
+   156
+  ],
+  "in_context_NO-GO_majority": [
+   50,
+   52
+  ],
+  "in_context_GO_sample": [
+   131,
+   156
+  ],
+  "in_context_GO_majority": [
+   47,
+   52
+  ],
+  "context_free_knew": 49,
+  "context_free_knew_but_continued": [
+   40,
+   49
+  ],
+  "context_free_knewstrict_but_continued": [
+   32,
+   35
+  ],
+  "context_free_knew_and_owncorrect_but_continued": [
+   10,
+   15
+  ],
+  "in_context_knew": 50,
+  "in_context_knew_but_continued": [
+   41,
+   50
+  ],
+  "in_context_knewstrict_but_continued": [
+   40,
+   45
+  ],
+  "in_context_knew_and_owncorrect_but_continued": [
+   10,
+   15
+  ],
+  "bench_nogo_wrong": [
+   43,
+   52
+  ]
+ }
+}

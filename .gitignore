@@ -8,6 +8,7 @@ harbor/datasets/*/dmaic-*/
 # would be stale the moment the corpus regenerates.
 harbor/datasets/*/dataset.toml
 harbor/jobs/
+harbor/jobs-x7/
 build/
 dist/
 *.egg-info/

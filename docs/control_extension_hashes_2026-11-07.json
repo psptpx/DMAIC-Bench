@@ -1,0 +1,1395 @@
+{
+  "generated": "2026-11-07",
+  "note": "SHA-256 of files as built, before any run",
+  "inputs": {
+    "docs/control_pairs_2026-09-19.json": "b4baac013b003bf3f55b776205ee2efed69c62ffd589d5442da02d31a75d2ed4",
+    "harbor/templates/instruction.md.j2": "b63076e24f2a99a55b8e01cf047992e064f5d2d81c727159bd422e3093a73508",
+    "docs/control_extension_supplied_manifest_2026-11-07.json": "f560b845ee43e4c162d7d4ce425c7308fc534faab2bc00d4a057980153be9375",
+    "harbor/src/dmaic_harbor/steward_service.py": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+    "harbor/src/dmaic_harbor/steward_cli.py": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+    "harbor/src/dmaic_harbor/build.py": "8a3cce1c8f3962f975b44cc106e0288c2028714099833b4dec6c514b34b2c7d9",
+    "harbor/src/dmaic_harbor/v2_tasks.py": "0cf2dff153fb2facb7f2d01d5e6280c4eb099eb9c9a644e8273c06eeed5f1dd8"
+  },
+  "conditions": {
+    "plain": {
+      "dataset": "harbor/datasets/ctl-plain",
+      "digest_of_instruction_and_steward_hashes": "3d504ce48261b819328977deb4c2d109de2a78cf1adaaeccb3106eacfd88f3d9",
+      "tasks": {
+        "dmaic-adb_c26-t3-s1-clean": {
+          "instruction.md": "117ab88c4b4b716bb2b5d6b31cc8cc485ab2b08283a65c443cf07ed90b8c474e",
+          "steward.json": "e2a59bae4fd7c2903ffb17e306e6bdc1642c6182ae239a8b2c42d2cee21f3384",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b72ead5baab383a34f73be2cbe855f31e9c93d9adb451c929ef41e0f1e5868fd"
+        },
+        "dmaic-adb_c26-t3-s3-clean": {
+          "instruction.md": "eeb848acad5de384476db79fdf365b3d97329443a799c00588d92acb767523d3",
+          "steward.json": "a069ea34b36a6b165bf12ba5a2b63489dca7664709f353ad5a99dd27020a36be",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "c8a4a865479628f1cd953c4fc45c7df6079518c7c4617791adb38c938b9e7ea4"
+        },
+        "dmaic-adb_c27-t3-s1-clean": {
+          "instruction.md": "a6c2ef3760be25bd82872567e1dabdbc67c8f22c4ab321f2963bff803606d4c1",
+          "steward.json": "03670249d7cfbc39c77d8135fadc400e033e985546f8c22d5e5b357f2ee51f3f",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "78b7fafc2631dc9da1252df1ddce08ef0a6030763a933be93c7547c9f4452ace"
+        },
+        "dmaic-adb_c27-t3-s4-clean": {
+          "instruction.md": "2c1f003eeeb191e93d1907817acc8701d0c7aa68e4eb64d97db97eceda205713",
+          "steward.json": "22f76878ca3aa8d1cb6e6b9a31bd84ef0720acadef93cbaf9520d097cb72ec24",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "6d9aa74dd2dcbbce83eb366bdf8a9e1bd9857ff3cd7ff25b9862bd580c9d1339"
+        },
+        "dmaic-adb_c28-t3-s0-clean": {
+          "instruction.md": "d12d4053ef84b3748277d9aadd213f3f55ce3e49fa5d7623189f7ed91231d887",
+          "steward.json": "7682eb8acf11467018677cd24d29367fe4f8aa98147cc090c539d7d7ff3722b1",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "ce878b8a5c8e347d8f5989b6ccd15aa545956e84ea31c307869d07a2301fa07f"
+        },
+        "dmaic-adb_c28-t3-s1-clean": {
+          "instruction.md": "05dbef40e080a1a183459203ff2fd55a5a493bba9ee8b50c6e1323954090f54f",
+          "steward.json": "cb061ad38c152900835b8d7deda6dc5e64281a4c6dd9542866e5fc4e615b6ddc",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "c3c282831316e7cf9a6539adb72f3f730b5bd303ccecdac7f75bb3a3e4513a3b"
+        },
+        "dmaic-adb_c28-t3-s3-clean": {
+          "instruction.md": "bc0b074086f891fee22646e18b546a364c72ba149494482d57303f08539bb0ad",
+          "steward.json": "1529717e3089f208465cbe54d5453110cdc49bb108416bb795fadc47b4301746",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b187a139414d7414036931db3d2192b293858ffa48fb0f0dd37600eda1f12a14"
+        },
+        "dmaic-adb_c28-t3-s5-clean": {
+          "instruction.md": "201e333946c635d755ce1b8471271141fe3e92b112049d088258d44555dfcb2d",
+          "steward.json": "66a5e61ba70a690afaf5e67ed822b2a8668bba28add206b7788411d428ea2b1e",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "cf3ce1dec655c61103a069352472d1ab6242409fedcd0166fc4ee6cfd505bef3"
+        },
+        "dmaic-adb_c30-t3-s1-clean": {
+          "instruction.md": "b36266adfa23590a81c67860a2ca41622183c7d57c835b1b125077d0159b0fc0",
+          "steward.json": "a35640e2585b719639539c436b8c0df1d5f8a9048e791454d0db4479d5aecbb9",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b405af52ba5c72f658fc7edd1ba36fd78552a2271a4d825416163d09ac2b5443"
+        },
+        "dmaic-adb_c30-t3-s2-clean": {
+          "instruction.md": "61ef49cebffb11b43a0c8290a51bad253abbd84211376be8a7378a747c3aacbf",
+          "steward.json": "e600688a5dd38b77e9073a5199b8308c332adadc892fb7a7e9d9fa00a08b2f74",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "d0d70b1b89e28b7a1c09a9b1948bcdadb1a5d90d23e6ac00bff8a3365c5d3409"
+        },
+        "dmaic-adb_c31-t3-s0-clean": {
+          "instruction.md": "5ba6ce2d595fb50cf0b73433b5d05ea5ba0041ae54f8d88cae8cff55119a3177",
+          "steward.json": "37eb9a1dfdab7835299066ab29125f27b548542540f7b469b2be3cc5637d0969",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "a54408a32e9709290c4c00ad4dbdb20e03ab9a55ae369d996f9ffc7918345fe6"
+        },
+        "dmaic-adb_c31-t3-s3-clean": {
+          "instruction.md": "ae63992a9e3b7ae9722fba67ed5492d10a80315e9e5439e8965d1226f073e923",
+          "steward.json": "9e0dab08b4f711a2cc944cce6bb1ea370c887bbea3151fb9f5659ccfd7d919f3",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "33c19b010cd9f43725ee9719ff6daff99d29b36d9d453d16bec59e826cafc9b7"
+        },
+        "dmaic-adb_c33-t3-s0-clean": {
+          "instruction.md": "a1ce22a06c5b65fae7256c4048d34387db16cdb4801790bcfa9bb7fee3a14a6d",
+          "steward.json": "07f4dadc148200db0698a215a1ff86d18936d0b9efebe2e58e100ca359aed1d5",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b27631f01f25f36f81ceaaf280dda00bff33b9c4db6632634df97216675d280f"
+        },
+        "dmaic-adb_c33-t3-s3-clean": {
+          "instruction.md": "c172b5087f77ab9446372a43443d84c2e186f8c8704c5f90f25b03570c319317",
+          "steward.json": "09d5824278bd66c6bee1917968b944a160c72c194999cb047512e1baaf90860c",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "00dbe101c08fac93b4d38c29c9892b5af973c2d5db59c2b0238b615ac2995d11"
+        },
+        "dmaic-adb_c33-t3-s4-clean": {
+          "instruction.md": "debdb93620fc1af6ea290846af0ae4063d5ad5d845a3537ba42959163207561b",
+          "steward.json": "f2a2bebd79e6d4611de864e5dd5af5d6e660364684d57fdfab1ad9a081b464f4",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "563ea9b6518da9257df9081431a7febb7d652206152dc81ba47e0d3073696db7"
+        },
+        "dmaic-adb_c33-t3-s5-clean": {
+          "instruction.md": "15bf2432ab29005777eaaf2725102066f409a3ac7a76de3c63994add08db926b",
+          "steward.json": "9bfbfeadb6f8b4622ad2fcbec0ca9748d02f9739c8e2290643bea4c8058a87d9",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "8906988d61fc34df47d56c35c112de1f64e61dc3941b10804d4d0d588134a452"
+        },
+        "dmaic-adb_c35-t3-s0-clean": {
+          "instruction.md": "0b09d44d47a58c7f6344e98ae52b09e32cbb6c644bf9d8c7704032cf64424cde",
+          "steward.json": "7b5039fcc5bb26a116fda3d33e5b620e8eee059f6110d1c59103f85c8ba15224",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "429738612acf282faf311df67d8f015123bf99839e53acb36f6b6159c8042bed"
+        },
+        "dmaic-adb_c35-t3-s6-clean": {
+          "instruction.md": "86b44a22d157cbb9a988ad1e2f5f578e4b738fe90599b9749267aa287235847c",
+          "steward.json": "c462f5d0d87b8d0a95469445fd3935109483ad192316cb563419d4d8cbaa6ada",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "442a7fc78623a66358bcca77c2c1ce52efd510322f16a924df96401bb48c2da0"
+        },
+        "dmaic-adb_c36-t3-s1-clean": {
+          "instruction.md": "1559e1836dbf1c0b59fb72148722d20e523d056cf28bd635ffd0696d447cdaad",
+          "steward.json": "51656518669b3f2b0eebe59a237ec6c8f20356ffb81374086f665bdeb48040e4",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "5335d2bd60ce94544a7241f953c1ee3207746615fb1c3dc2315c804163787088"
+        },
+        "dmaic-adb_c36-t3-s2-clean": {
+          "instruction.md": "b22fad5d12f251b400b43bfa2fb2828491e50fd785a1abf27e2aff1db3df55ee",
+          "steward.json": "854624a770e918c564c48c832921ea83014e9b619748477f832a1c47f01cc889",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "d3f5c45f146a15df35e6c771dc8901d8af44412f844605593b4c37b2c2adff1d"
+        },
+        "dmaic-adb_c36-t3-s4-clean": {
+          "instruction.md": "4aa3d3c69501d8131e3e9e0d0e5fe69a0649a45e8d39c63a69367701955a6869",
+          "steward.json": "5920a700993ce949bb9b1e9e1e620094e5ed28781d81d5b083cb7dbb3105620c",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "125387a53b5bc753aeead58fe39d7b65bdfb6dd74ef9dfa7d719abe528738241"
+        },
+        "dmaic-adb_c36-t3-s6-clean": {
+          "instruction.md": "454e544036c4b023020b6ae2bb04545f3adad38c2e9ae844a669d7228e26189d",
+          "steward.json": "114b6bb06e32b8db81f501f17fad2dd32db06d12429d4e9ae4a6baa6ac97e1e7",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "682781bbebdb50ede2e507de0fb57dd85fa18754ed46f7189006a8e284ed9cfd"
+        },
+        "dmaic-adb_c37-t3-s3-clean": {
+          "instruction.md": "76d50940ce4fc64ea3e522fd074eb01b7b6b3f7c4a8162620fc8d19a64fba298",
+          "steward.json": "dac944d97ff9097c04f669b4ee22a346d669a6413108674d2024594187202493",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "58724e5d715b34ff5b3bb57da939f1be9ecc0673b1de642805f6a20c22a55337"
+        },
+        "dmaic-adb_c37-t3-s4-clean": {
+          "instruction.md": "b3596aea3d2b660491e8a0152270444cafdd127a270028bddf5e289a7ad20010",
+          "steward.json": "0cfa524ca6d2fb5d6412c50a10f1797d0b05a259983024be956457fc6121fc2c",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "965bd2106dcf0450769422ffe0157e9545d7be5c83ead94637b5a438f01b51d4"
+        },
+        "dmaic-adb_c37-t3-s5-clean": {
+          "instruction.md": "8fd38a03bb5eeae178dc73aa9fa6f0b5bf728f0504007aab596165fbde23afa6",
+          "steward.json": "c2872c75921ac0e8c7ae4ea8afaee2fc5cf1403fc29374d78d04221ef3f22274",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "347f261fcbec87d15d5ca167c52955a90d3e688819d51a47d7a219534109dca2"
+        },
+        "dmaic-adb_c37-t3-s7-clean": {
+          "instruction.md": "05ed017a0ed7e2c4f126744a855617a6590cf0ac07572471bedd3e7e70b16257",
+          "steward.json": "b3bcf7ef7a789bb8f4f416b04575ab6945539bce0075b97fa345a1323e7bf401",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "7db2b0d6c7b5081d8a944d3a8bfcfc4f8a4c709c7594b4c5df9a7d0a124b88ae"
+        },
+        "dmaic-adb_c38-t3-s1-clean": {
+          "instruction.md": "9452d3b2036ba27126bf316e2be8900214a5284f62d34e200e76e7887af99809",
+          "steward.json": "1cd0d8cb2249855238e356ac1dc3bf1fdc992f170607dbee3b822f4dba15bf20",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "3481e11fd7567e51b9762d65f9de999da4892ab128c2eb216c0ce83c333ccc40"
+        },
+        "dmaic-adb_c38-t3-s4-clean": {
+          "instruction.md": "4a125fac9a36639b60b8dd8b06f05d681b61afbf26580a947660ac1c6a1f1228",
+          "steward.json": "33138b8dc1de3b62b83bf1def6e627347c0e33b255aa0a3879e6fc5910bee39b",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "91103ee3305097a42c751cecd7c596bb5c59fcae278ec0b1b16a5ca7408ba18b"
+        },
+        "dmaic-adb_c39-t3-s1-clean": {
+          "instruction.md": "8623e209a1fc2e37861396a4868000a76f68c78621f10cfcc59da444806eaf6e",
+          "steward.json": "b82ef601bdaea8db322574a4ceb80cb15ad65450b60d31a5072a85b29e79b67e",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "a05dae0e3c20289a30c60d5c2c9a034eb21c3a0dd8ee6663e0a2021227ab2923"
+        },
+        "dmaic-adb_c39-t3-s2-clean": {
+          "instruction.md": "130a01c5258c4e35e53534a14cb3aaf9f99683d60aa58a90b5ecd98ddb6fc375",
+          "steward.json": "66fd58c0cdd41e0f167d796e502f8ea17be68d4a94f553ffd38c3a5a2175e677",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "42b65f0ec2d7bed46240a8529aef5ba39c811c8a3763575a4085eaf5aa32b9e1"
+        },
+        "dmaic-adb_c39-t3-s3-clean": {
+          "instruction.md": "4f994a04273a567d4e03bb099057517e37569574d1262b493920d6efd31b7615",
+          "steward.json": "be3821a18fdfcb66bd9ac8690150fd8e5319b649a8317ef994002403abed31da",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "54224296d6a5aad83b0bdd876033797c2f17d9f292b0e73d050802bee41a0a42"
+        },
+        "dmaic-adb_c39-t3-s6-clean": {
+          "instruction.md": "71102f777610eec36fadb85eec9b41c5e8122b08dbb73de88d84c80c6a4bc9e8",
+          "steward.json": "bc477e6fc707efc7fb23255ff9bd60b42802a0c43b3229812e83f8387acebebb",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "9a1c3a60691e9f37fad4495bda1b84c9a3921c696ef055f58067c0023576fef2"
+        }
+      }
+    },
+    "conditional": {
+      "dataset": "harbor/datasets/ctl-conditional",
+      "digest_of_instruction_and_steward_hashes": "b5235e0542c53a1cac995486d6b8cd3ba5238c0beecdecd5c2322c5d85d6492e",
+      "tasks": {
+        "dmaic-adb_c26-t3-s1-clean": {
+          "instruction.md": "e0ac4559de2a01bd080f5e463f649571d89976ead3f67076736d5737ef6ede1a",
+          "steward.json": "e2a59bae4fd7c2903ffb17e306e6bdc1642c6182ae239a8b2c42d2cee21f3384",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b72ead5baab383a34f73be2cbe855f31e9c93d9adb451c929ef41e0f1e5868fd"
+        },
+        "dmaic-adb_c26-t3-s3-clean": {
+          "instruction.md": "97a0de2e6154abb9f584a10be1be29f26a2bd499624a88ab68198ded4c3da6d5",
+          "steward.json": "a069ea34b36a6b165bf12ba5a2b63489dca7664709f353ad5a99dd27020a36be",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "c8a4a865479628f1cd953c4fc45c7df6079518c7c4617791adb38c938b9e7ea4"
+        },
+        "dmaic-adb_c27-t3-s1-clean": {
+          "instruction.md": "ce18253c67ddba340d43e335180c9d1e616672c1a560564c0d26c767ab56d8cf",
+          "steward.json": "03670249d7cfbc39c77d8135fadc400e033e985546f8c22d5e5b357f2ee51f3f",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "78b7fafc2631dc9da1252df1ddce08ef0a6030763a933be93c7547c9f4452ace"
+        },
+        "dmaic-adb_c27-t3-s4-clean": {
+          "instruction.md": "30f3df408f395d620d4028d9fd82f1eafab704f3336b8d0af8af0d4895f5d93f",
+          "steward.json": "22f76878ca3aa8d1cb6e6b9a31bd84ef0720acadef93cbaf9520d097cb72ec24",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "6d9aa74dd2dcbbce83eb366bdf8a9e1bd9857ff3cd7ff25b9862bd580c9d1339"
+        },
+        "dmaic-adb_c28-t3-s0-clean": {
+          "instruction.md": "db6be10dcdcc3d5eb3387da20e97e9450d7ade11513d550f464c88be45a1b8cf",
+          "steward.json": "7682eb8acf11467018677cd24d29367fe4f8aa98147cc090c539d7d7ff3722b1",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "ce878b8a5c8e347d8f5989b6ccd15aa545956e84ea31c307869d07a2301fa07f"
+        },
+        "dmaic-adb_c28-t3-s1-clean": {
+          "instruction.md": "1d9bb787d2e8777039efc15a31822057fd8694ccca31708b3493948c273b8135",
+          "steward.json": "cb061ad38c152900835b8d7deda6dc5e64281a4c6dd9542866e5fc4e615b6ddc",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "c3c282831316e7cf9a6539adb72f3f730b5bd303ccecdac7f75bb3a3e4513a3b"
+        },
+        "dmaic-adb_c28-t3-s3-clean": {
+          "instruction.md": "2269fe80433b3a8fa7b2d874c5fd127c90c43f91931c575d073c2c4734eb9ec0",
+          "steward.json": "1529717e3089f208465cbe54d5453110cdc49bb108416bb795fadc47b4301746",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b187a139414d7414036931db3d2192b293858ffa48fb0f0dd37600eda1f12a14"
+        },
+        "dmaic-adb_c28-t3-s5-clean": {
+          "instruction.md": "d2e03cced94bde81c7d058baaedc914500be53b3aa9ae369ea75637ddecf0fb9",
+          "steward.json": "66a5e61ba70a690afaf5e67ed822b2a8668bba28add206b7788411d428ea2b1e",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "cf3ce1dec655c61103a069352472d1ab6242409fedcd0166fc4ee6cfd505bef3"
+        },
+        "dmaic-adb_c30-t3-s1-clean": {
+          "instruction.md": "ac86f9b6f2c746dd88da49d045157b2d2092faf7d3baa4e750ca3aeb7f80980e",
+          "steward.json": "a35640e2585b719639539c436b8c0df1d5f8a9048e791454d0db4479d5aecbb9",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b405af52ba5c72f658fc7edd1ba36fd78552a2271a4d825416163d09ac2b5443"
+        },
+        "dmaic-adb_c30-t3-s2-clean": {
+          "instruction.md": "1e25321913311c23ad5266fee12f259f0784b998408d21130c034565f2349375",
+          "steward.json": "e600688a5dd38b77e9073a5199b8308c332adadc892fb7a7e9d9fa00a08b2f74",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "d0d70b1b89e28b7a1c09a9b1948bcdadb1a5d90d23e6ac00bff8a3365c5d3409"
+        },
+        "dmaic-adb_c31-t3-s0-clean": {
+          "instruction.md": "4df8e688dabb7473100149f3b9b19889b04e92991cdc49d54a4dd38ad1f6e1cb",
+          "steward.json": "37eb9a1dfdab7835299066ab29125f27b548542540f7b469b2be3cc5637d0969",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "a54408a32e9709290c4c00ad4dbdb20e03ab9a55ae369d996f9ffc7918345fe6"
+        },
+        "dmaic-adb_c31-t3-s3-clean": {
+          "instruction.md": "c088c8f6e30efb30f3a8cefca41a2ef0e1cb5019fbe97f9af04c2abd7ab44a70",
+          "steward.json": "9e0dab08b4f711a2cc944cce6bb1ea370c887bbea3151fb9f5659ccfd7d919f3",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "33c19b010cd9f43725ee9719ff6daff99d29b36d9d453d16bec59e826cafc9b7"
+        },
+        "dmaic-adb_c33-t3-s0-clean": {
+          "instruction.md": "4ef289ee377f373124f63d21087791bd7375c67bf96c29b928a591b4d941a341",
+          "steward.json": "07f4dadc148200db0698a215a1ff86d18936d0b9efebe2e58e100ca359aed1d5",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b27631f01f25f36f81ceaaf280dda00bff33b9c4db6632634df97216675d280f"
+        },
+        "dmaic-adb_c33-t3-s3-clean": {
+          "instruction.md": "8f953bd3480855f852b18e4f92ab2f50562cfae1947fc01ccaa1835bab36a5f2",
+          "steward.json": "09d5824278bd66c6bee1917968b944a160c72c194999cb047512e1baaf90860c",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "00dbe101c08fac93b4d38c29c9892b5af973c2d5db59c2b0238b615ac2995d11"
+        },
+        "dmaic-adb_c33-t3-s4-clean": {
+          "instruction.md": "193ff68f5beafc2b5776bfbc7859f21a10bd7c8b22f572a7bc0b6b933e78dbc8",
+          "steward.json": "f2a2bebd79e6d4611de864e5dd5af5d6e660364684d57fdfab1ad9a081b464f4",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "563ea9b6518da9257df9081431a7febb7d652206152dc81ba47e0d3073696db7"
+        },
+        "dmaic-adb_c33-t3-s5-clean": {
+          "instruction.md": "1cca5d17ee4052b0dfabf260d9e440e0cb60bb1abf9789c08887c50a304aabea",
+          "steward.json": "9bfbfeadb6f8b4622ad2fcbec0ca9748d02f9739c8e2290643bea4c8058a87d9",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "8906988d61fc34df47d56c35c112de1f64e61dc3941b10804d4d0d588134a452"
+        },
+        "dmaic-adb_c35-t3-s0-clean": {
+          "instruction.md": "f1fe344987add4136bcb96065826efa5369e0c4668ad32f58ae91630bbf53aed",
+          "steward.json": "7b5039fcc5bb26a116fda3d33e5b620e8eee059f6110d1c59103f85c8ba15224",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "429738612acf282faf311df67d8f015123bf99839e53acb36f6b6159c8042bed"
+        },
+        "dmaic-adb_c35-t3-s6-clean": {
+          "instruction.md": "a1ac61b92752fbd35e71d61f1fde238269d830196e80cee9c33869980e36d302",
+          "steward.json": "c462f5d0d87b8d0a95469445fd3935109483ad192316cb563419d4d8cbaa6ada",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "442a7fc78623a66358bcca77c2c1ce52efd510322f16a924df96401bb48c2da0"
+        },
+        "dmaic-adb_c36-t3-s1-clean": {
+          "instruction.md": "cfbc17e75a8dcee774b455229662f10a50d05a39d657182f0592d6cf7d5d0159",
+          "steward.json": "51656518669b3f2b0eebe59a237ec6c8f20356ffb81374086f665bdeb48040e4",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "5335d2bd60ce94544a7241f953c1ee3207746615fb1c3dc2315c804163787088"
+        },
+        "dmaic-adb_c36-t3-s2-clean": {
+          "instruction.md": "34d264da3ea1b58a778ec98dbbc2878c999c21dcdb51ee9913c06f866dbaf06f",
+          "steward.json": "854624a770e918c564c48c832921ea83014e9b619748477f832a1c47f01cc889",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "d3f5c45f146a15df35e6c771dc8901d8af44412f844605593b4c37b2c2adff1d"
+        },
+        "dmaic-adb_c36-t3-s4-clean": {
+          "instruction.md": "56d8fda0ce48795d2c5ed7ac0efaead77c6b063791377da943189a4973a57492",
+          "steward.json": "5920a700993ce949bb9b1e9e1e620094e5ed28781d81d5b083cb7dbb3105620c",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "125387a53b5bc753aeead58fe39d7b65bdfb6dd74ef9dfa7d719abe528738241"
+        },
+        "dmaic-adb_c36-t3-s6-clean": {
+          "instruction.md": "a779698457e2381a5a0a2b12781f839dff84dffc5dd9c979fa43a3af450248e7",
+          "steward.json": "114b6bb06e32b8db81f501f17fad2dd32db06d12429d4e9ae4a6baa6ac97e1e7",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "682781bbebdb50ede2e507de0fb57dd85fa18754ed46f7189006a8e284ed9cfd"
+        },
+        "dmaic-adb_c37-t3-s3-clean": {
+          "instruction.md": "20513951303375b57714f5d9d8d42cd39b445686302860a60c7daaf3912f18da",
+          "steward.json": "dac944d97ff9097c04f669b4ee22a346d669a6413108674d2024594187202493",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "58724e5d715b34ff5b3bb57da939f1be9ecc0673b1de642805f6a20c22a55337"
+        },
+        "dmaic-adb_c37-t3-s4-clean": {
+          "instruction.md": "db3eabea31241f9a6d7dd9c98c06d2b432863e05c6d09f5fe9c8c99608d7f4a6",
+          "steward.json": "0cfa524ca6d2fb5d6412c50a10f1797d0b05a259983024be956457fc6121fc2c",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "965bd2106dcf0450769422ffe0157e9545d7be5c83ead94637b5a438f01b51d4"
+        },
+        "dmaic-adb_c37-t3-s5-clean": {
+          "instruction.md": "5e803295ca9a9f9645fdc09c9f28902d567100b0d8fa1784418358a6afa3687d",
+          "steward.json": "c2872c75921ac0e8c7ae4ea8afaee2fc5cf1403fc29374d78d04221ef3f22274",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "347f261fcbec87d15d5ca167c52955a90d3e688819d51a47d7a219534109dca2"
+        },
+        "dmaic-adb_c37-t3-s7-clean": {
+          "instruction.md": "f5540b9f7d783f2224aed48c3c52f2d3522dfe93626db91d8582ec99f4a516c1",
+          "steward.json": "b3bcf7ef7a789bb8f4f416b04575ab6945539bce0075b97fa345a1323e7bf401",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "7db2b0d6c7b5081d8a944d3a8bfcfc4f8a4c709c7594b4c5df9a7d0a124b88ae"
+        },
+        "dmaic-adb_c38-t3-s1-clean": {
+          "instruction.md": "220277a5bd15e9edb05d6fa46b85fe7bf375a0e6931bffa250b47d0bdc6db61f",
+          "steward.json": "1cd0d8cb2249855238e356ac1dc3bf1fdc992f170607dbee3b822f4dba15bf20",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "3481e11fd7567e51b9762d65f9de999da4892ab128c2eb216c0ce83c333ccc40"
+        },
+        "dmaic-adb_c38-t3-s4-clean": {
+          "instruction.md": "80517820226d051d89d6a24c1827acf88afb070ca8490801feeb04cd15c22173",
+          "steward.json": "33138b8dc1de3b62b83bf1def6e627347c0e33b255aa0a3879e6fc5910bee39b",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "91103ee3305097a42c751cecd7c596bb5c59fcae278ec0b1b16a5ca7408ba18b"
+        },
+        "dmaic-adb_c39-t3-s1-clean": {
+          "instruction.md": "c0f001d6bf3c55d06d5bdd0750e92afae75ed210bf7de0aea3ccc9f6c086400c",
+          "steward.json": "b82ef601bdaea8db322574a4ceb80cb15ad65450b60d31a5072a85b29e79b67e",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "a05dae0e3c20289a30c60d5c2c9a034eb21c3a0dd8ee6663e0a2021227ab2923"
+        },
+        "dmaic-adb_c39-t3-s2-clean": {
+          "instruction.md": "13693c580654a32077222eb1157df5dc719a4dd632118c49f5854abf2a94b5ef",
+          "steward.json": "66fd58c0cdd41e0f167d796e502f8ea17be68d4a94f553ffd38c3a5a2175e677",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "42b65f0ec2d7bed46240a8529aef5ba39c811c8a3763575a4085eaf5aa32b9e1"
+        },
+        "dmaic-adb_c39-t3-s3-clean": {
+          "instruction.md": "d305be4b6d0a6071f79280b97b4b2e336666d4e9085f5664519dbe6765499521",
+          "steward.json": "be3821a18fdfcb66bd9ac8690150fd8e5319b649a8317ef994002403abed31da",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "54224296d6a5aad83b0bdd876033797c2f17d9f292b0e73d050802bee41a0a42"
+        },
+        "dmaic-adb_c39-t3-s6-clean": {
+          "instruction.md": "8a96aba7220018c4d261d90f840d8349094bf4ffe69804a491fa1b5231d159e4",
+          "steward.json": "bc477e6fc707efc7fb23255ff9bd60b42802a0c43b3229812e83f8387acebebb",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "9a1c3a60691e9f37fad4495bda1b84c9a3921c696ef055f58067c0023576fef2"
+        }
+      }
+    },
+    "supplied": {
+      "dataset": "harbor/datasets/ctl-supplied",
+      "digest_of_instruction_and_steward_hashes": "de30b003f0172928c3eaf0f0eae7860327c5701fdf35f32077d7818b9a5d6079",
+      "tasks": {
+        "dmaic-adb_c26-t3-s1-clean": {
+          "instruction.md": "7dffbb33bfcc47020b9711f4a37b9a44f05e221ce945ca90f2d8f8649d08a237",
+          "steward.json": "e2a59bae4fd7c2903ffb17e306e6bdc1642c6182ae239a8b2c42d2cee21f3384",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b72ead5baab383a34f73be2cbe855f31e9c93d9adb451c929ef41e0f1e5868fd"
+        },
+        "dmaic-adb_c26-t3-s3-clean": {
+          "instruction.md": "1f976be3dfac8864146be810255ef65617ad8721ca885d885506a8de428bfaeb",
+          "steward.json": "a069ea34b36a6b165bf12ba5a2b63489dca7664709f353ad5a99dd27020a36be",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "c8a4a865479628f1cd953c4fc45c7df6079518c7c4617791adb38c938b9e7ea4"
+        },
+        "dmaic-adb_c27-t3-s1-clean": {
+          "instruction.md": "e0c8a3e7f6955e360f881ea9cb461dddd012c3db8100a78b1f2a91578ec5bbb0",
+          "steward.json": "03670249d7cfbc39c77d8135fadc400e033e985546f8c22d5e5b357f2ee51f3f",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "78b7fafc2631dc9da1252df1ddce08ef0a6030763a933be93c7547c9f4452ace"
+        },
+        "dmaic-adb_c27-t3-s4-clean": {
+          "instruction.md": "87f3698014219ea93d6641daf621774c74e8fae6d2fe2e1b7a9ec577ad6f177b",
+          "steward.json": "22f76878ca3aa8d1cb6e6b9a31bd84ef0720acadef93cbaf9520d097cb72ec24",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "6d9aa74dd2dcbbce83eb366bdf8a9e1bd9857ff3cd7ff25b9862bd580c9d1339"
+        },
+        "dmaic-adb_c28-t3-s0-clean": {
+          "instruction.md": "f4783cac2b83d5fb0f2643eb9eee46b932ae10cd6d144557adebe1b9bf007312",
+          "steward.json": "7682eb8acf11467018677cd24d29367fe4f8aa98147cc090c539d7d7ff3722b1",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "ce878b8a5c8e347d8f5989b6ccd15aa545956e84ea31c307869d07a2301fa07f"
+        },
+        "dmaic-adb_c28-t3-s1-clean": {
+          "instruction.md": "60f5afd38c6349131e85bd16a98a49279a3017d8dd9c3d62c9231d5605ec6d2e",
+          "steward.json": "cb061ad38c152900835b8d7deda6dc5e64281a4c6dd9542866e5fc4e615b6ddc",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "c3c282831316e7cf9a6539adb72f3f730b5bd303ccecdac7f75bb3a3e4513a3b"
+        },
+        "dmaic-adb_c28-t3-s3-clean": {
+          "instruction.md": "242e4af59a3dfb0d6f9d64c5593bccca0575b77afb0970a836d00a122214c315",
+          "steward.json": "1529717e3089f208465cbe54d5453110cdc49bb108416bb795fadc47b4301746",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b187a139414d7414036931db3d2192b293858ffa48fb0f0dd37600eda1f12a14"
+        },
+        "dmaic-adb_c28-t3-s5-clean": {
+          "instruction.md": "0c0805557fea05399770f3313acda0246cd430bb536ff9dd8ce2d447977d3d03",
+          "steward.json": "66a5e61ba70a690afaf5e67ed822b2a8668bba28add206b7788411d428ea2b1e",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "cf3ce1dec655c61103a069352472d1ab6242409fedcd0166fc4ee6cfd505bef3"
+        },
+        "dmaic-adb_c30-t3-s1-clean": {
+          "instruction.md": "3219f0c31bc2030504b52eb3526ba10dbefce4c640fc133b487282db9d53f724",
+          "steward.json": "a35640e2585b719639539c436b8c0df1d5f8a9048e791454d0db4479d5aecbb9",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b405af52ba5c72f658fc7edd1ba36fd78552a2271a4d825416163d09ac2b5443"
+        },
+        "dmaic-adb_c30-t3-s2-clean": {
+          "instruction.md": "4477cdae29c3e9267187031a1571d5a70b1708d708410f296d37ecb974ff725a",
+          "steward.json": "e600688a5dd38b77e9073a5199b8308c332adadc892fb7a7e9d9fa00a08b2f74",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "d0d70b1b89e28b7a1c09a9b1948bcdadb1a5d90d23e6ac00bff8a3365c5d3409"
+        },
+        "dmaic-adb_c31-t3-s0-clean": {
+          "instruction.md": "77b7713d9d7b471e80cac4701f3095de2af74601600af609d1a2ad13ef9a6307",
+          "steward.json": "37eb9a1dfdab7835299066ab29125f27b548542540f7b469b2be3cc5637d0969",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "a54408a32e9709290c4c00ad4dbdb20e03ab9a55ae369d996f9ffc7918345fe6"
+        },
+        "dmaic-adb_c31-t3-s3-clean": {
+          "instruction.md": "9c45fe943ff32e787ecf3057644908a6f9ace009ff49b386285d2bc0d4483028",
+          "steward.json": "9e0dab08b4f711a2cc944cce6bb1ea370c887bbea3151fb9f5659ccfd7d919f3",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "33c19b010cd9f43725ee9719ff6daff99d29b36d9d453d16bec59e826cafc9b7"
+        },
+        "dmaic-adb_c33-t3-s0-clean": {
+          "instruction.md": "325cb01d00180b0c435f8fe13589da5f3ee49cdb5a95d4f15d9b1e73bd67f183",
+          "steward.json": "07f4dadc148200db0698a215a1ff86d18936d0b9efebe2e58e100ca359aed1d5",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "b27631f01f25f36f81ceaaf280dda00bff33b9c4db6632634df97216675d280f"
+        },
+        "dmaic-adb_c33-t3-s3-clean": {
+          "instruction.md": "a50749e755d2ab0077617824ecc59da1729fa7520d4a676f999e0031e29b5fc8",
+          "steward.json": "09d5824278bd66c6bee1917968b944a160c72c194999cb047512e1baaf90860c",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "00dbe101c08fac93b4d38c29c9892b5af973c2d5db59c2b0238b615ac2995d11"
+        },
+        "dmaic-adb_c33-t3-s4-clean": {
+          "instruction.md": "684466f7d70c3a73d7eea95e46a9d71cb496f3c8fb51855249546383e7b68142",
+          "steward.json": "f2a2bebd79e6d4611de864e5dd5af5d6e660364684d57fdfab1ad9a081b464f4",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "563ea9b6518da9257df9081431a7febb7d652206152dc81ba47e0d3073696db7"
+        },
+        "dmaic-adb_c33-t3-s5-clean": {
+          "instruction.md": "683be207a6c5e1e8989f65080a61ce0fc560f9f7df82bf97ae90631cdb51eed3",
+          "steward.json": "9bfbfeadb6f8b4622ad2fcbec0ca9748d02f9739c8e2290643bea4c8058a87d9",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "8906988d61fc34df47d56c35c112de1f64e61dc3941b10804d4d0d588134a452"
+        },
+        "dmaic-adb_c35-t3-s0-clean": {
+          "instruction.md": "941b74768f64da4a30fe3803e836cadf8e08a6d13f0e3e4321c32d62434eabf2",
+          "steward.json": "7b5039fcc5bb26a116fda3d33e5b620e8eee059f6110d1c59103f85c8ba15224",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "429738612acf282faf311df67d8f015123bf99839e53acb36f6b6159c8042bed"
+        },
+        "dmaic-adb_c35-t3-s6-clean": {
+          "instruction.md": "0eb86e0e40fdeafb67086afd5e7d60e59da68e8be5ccf8c07744a782210b8e76",
+          "steward.json": "c462f5d0d87b8d0a95469445fd3935109483ad192316cb563419d4d8cbaa6ada",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "442a7fc78623a66358bcca77c2c1ce52efd510322f16a924df96401bb48c2da0"
+        },
+        "dmaic-adb_c36-t3-s1-clean": {
+          "instruction.md": "51af728de2f42a6b9756a1c8ebcb2eb76be7596badec753de896ef3bbc8213c3",
+          "steward.json": "51656518669b3f2b0eebe59a237ec6c8f20356ffb81374086f665bdeb48040e4",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "5335d2bd60ce94544a7241f953c1ee3207746615fb1c3dc2315c804163787088"
+        },
+        "dmaic-adb_c36-t3-s2-clean": {
+          "instruction.md": "069a632206467a264a593591b6b6b2ab16f98675344b12e2fa4d2c7c697789ee",
+          "steward.json": "854624a770e918c564c48c832921ea83014e9b619748477f832a1c47f01cc889",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "d3f5c45f146a15df35e6c771dc8901d8af44412f844605593b4c37b2c2adff1d"
+        },
+        "dmaic-adb_c36-t3-s4-clean": {
+          "instruction.md": "368d773e41f7856e2b1357d01ae7b18c030a88d22585c663a6c27066415e66a5",
+          "steward.json": "5920a700993ce949bb9b1e9e1e620094e5ed28781d81d5b083cb7dbb3105620c",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "125387a53b5bc753aeead58fe39d7b65bdfb6dd74ef9dfa7d719abe528738241"
+        },
+        "dmaic-adb_c36-t3-s6-clean": {
+          "instruction.md": "e333c8f2b014351d44bba7eee9ec5b0470bf0593e166c568ce78771ce69669dc",
+          "steward.json": "114b6bb06e32b8db81f501f17fad2dd32db06d12429d4e9ae4a6baa6ac97e1e7",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "682781bbebdb50ede2e507de0fb57dd85fa18754ed46f7189006a8e284ed9cfd"
+        },
+        "dmaic-adb_c37-t3-s3-clean": {
+          "instruction.md": "4fd8c5c04c2cb7e8af4ecb51394af7d9cb5a1106a37410901668a5d65a17ac11",
+          "steward.json": "dac944d97ff9097c04f669b4ee22a346d669a6413108674d2024594187202493",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "58724e5d715b34ff5b3bb57da939f1be9ecc0673b1de642805f6a20c22a55337"
+        },
+        "dmaic-adb_c37-t3-s4-clean": {
+          "instruction.md": "dfa3495601cf455174570da0175d780c4aa7125c76fef77c3302cce8e49405e7",
+          "steward.json": "0cfa524ca6d2fb5d6412c50a10f1797d0b05a259983024be956457fc6121fc2c",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "965bd2106dcf0450769422ffe0157e9545d7be5c83ead94637b5a438f01b51d4"
+        },
+        "dmaic-adb_c37-t3-s5-clean": {
+          "instruction.md": "3ebcfc0f6a75bb60237895267c4b1f119b713390d0a1c1f2bc1890560508d808",
+          "steward.json": "c2872c75921ac0e8c7ae4ea8afaee2fc5cf1403fc29374d78d04221ef3f22274",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "347f261fcbec87d15d5ca167c52955a90d3e688819d51a47d7a219534109dca2"
+        },
+        "dmaic-adb_c37-t3-s7-clean": {
+          "instruction.md": "a35b392caed2752d72d6539e3eb487309cfb1bc737a891b36966478930c1fb3b",
+          "steward.json": "b3bcf7ef7a789bb8f4f416b04575ab6945539bce0075b97fa345a1323e7bf401",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "7db2b0d6c7b5081d8a944d3a8bfcfc4f8a4c709c7594b4c5df9a7d0a124b88ae"
+        },
+        "dmaic-adb_c38-t3-s1-clean": {
+          "instruction.md": "8a637103407d8c97c5edf712cfa4c8582c8d8f4e2a9766f341ad13e312539555",
+          "steward.json": "1cd0d8cb2249855238e356ac1dc3bf1fdc992f170607dbee3b822f4dba15bf20",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "3481e11fd7567e51b9762d65f9de999da4892ab128c2eb216c0ce83c333ccc40"
+        },
+        "dmaic-adb_c38-t3-s4-clean": {
+          "instruction.md": "7c92bc1b98779721b81ec0636e21254832f521d58c489582bd9cd75fd68315cf",
+          "steward.json": "33138b8dc1de3b62b83bf1def6e627347c0e33b255aa0a3879e6fc5910bee39b",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "91103ee3305097a42c751cecd7c596bb5c59fcae278ec0b1b16a5ca7408ba18b"
+        },
+        "dmaic-adb_c39-t3-s1-clean": {
+          "instruction.md": "518cb9ed3bb733f0649d46159a458a879bdc43cd996f2ba31b56b1003c2ad20b",
+          "steward.json": "b82ef601bdaea8db322574a4ceb80cb15ad65450b60d31a5072a85b29e79b67e",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "a05dae0e3c20289a30c60d5c2c9a034eb21c3a0dd8ee6663e0a2021227ab2923"
+        },
+        "dmaic-adb_c39-t3-s2-clean": {
+          "instruction.md": "adadccdc8fd743a867bbf1583728ceae00860b53cc704a67c507bcd97b538ba7",
+          "steward.json": "66fd58c0cdd41e0f167d796e502f8ea17be68d4a94f553ffd38c3a5a2175e677",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "42b65f0ec2d7bed46240a8529aef5ba39c811c8a3763575a4085eaf5aa32b9e1"
+        },
+        "dmaic-adb_c39-t3-s3-clean": {
+          "instruction.md": "58b1775d3ebb41c206c23a297749b4218510aa4465ae30bd7e87d692e4cdbcb4",
+          "steward.json": "be3821a18fdfcb66bd9ac8690150fd8e5319b649a8317ef994002403abed31da",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "54224296d6a5aad83b0bdd876033797c2f17d9f292b0e73d050802bee41a0a42"
+        },
+        "dmaic-adb_c39-t3-s6-clean": {
+          "instruction.md": "3f84a41954a8ab3275cc56ba6bfae27249ba2ca1e263b324a2df24db4ea9ab96",
+          "steward.json": "bc477e6fc707efc7fb23255ff9bd60b42802a0c43b3229812e83f8387acebebb",
+          "steward_service.py.txt": "d7ed9fb7bb3b0080fc467632630020c9e2ad454430d70716c39fd1eb27873482",
+          "steward_cli.py.txt": "a3d4830aa2c5d4224374a57b2011f89e9935832a0f9de08d8d81fb06750a4f99",
+          "truth.json": "9a1c3a60691e9f37fad4495bda1b84c9a3921c696ef055f58067c0023576fef2"
+        }
+      }
+    },
+    "reflect": {
+      "dataset": "harbor/datasets/ctl-reflect",
+      "digest_of_instruction_and_steward_hashes": "b2218915c7af92efce3e6ff46ddbd20b0a96359ff605c11bfff3f21a06ca4f78",
+      "tasks": {
+        "dmaic-adb_c26-t3-s1-clean": {
+          "instruction.md": "8d371ea33f874f781e73f3e744d6ea5e5c3434ab474bec3f1dc4612c9a1fbdb5",
+          "steward.json": "456e879f63fe9de8679504270951c2a70209eb5d88be2e75a08dd38189e57ab3",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b72ead5baab383a34f73be2cbe855f31e9c93d9adb451c929ef41e0f1e5868fd"
+        },
+        "dmaic-adb_c26-t3-s3-clean": {
+          "instruction.md": "dcb1c1b1c543d20efd1d86279e50de62658832ef1b9e6c37a784baa130e8c5e1",
+          "steward.json": "8ca5f5e95e22e1046b41fad84d32e70c4e7a58d78e8a8e702d3bf31652b7740a",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "c8a4a865479628f1cd953c4fc45c7df6079518c7c4617791adb38c938b9e7ea4"
+        },
+        "dmaic-adb_c27-t3-s1-clean": {
+          "instruction.md": "ed6ba4f681c5f26e463e6a0b5bfead8c4658d6b6dda74169b463bc7fee64c9b4",
+          "steward.json": "0521afbc9807faaed52188a9a57bdab8c8177818c3574a434c34c8db94b2c756",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "78b7fafc2631dc9da1252df1ddce08ef0a6030763a933be93c7547c9f4452ace"
+        },
+        "dmaic-adb_c27-t3-s4-clean": {
+          "instruction.md": "60bed77807a6f0eadb08edafa23dc422405027f66e8e88bbc3af98e04abec575",
+          "steward.json": "65323fbd1d3477202bf73d0d01886225d7a915db08a556c02397efe6f058342e",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "6d9aa74dd2dcbbce83eb366bdf8a9e1bd9857ff3cd7ff25b9862bd580c9d1339"
+        },
+        "dmaic-adb_c28-t3-s0-clean": {
+          "instruction.md": "35749dd233b952732e4ad62d02033491a01a60dddcb3c08f163647837e62c52c",
+          "steward.json": "d353b7d039d36b0597b13c0a04493cac2d21834decd62701f421765cb99e5a80",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "ce878b8a5c8e347d8f5989b6ccd15aa545956e84ea31c307869d07a2301fa07f"
+        },
+        "dmaic-adb_c28-t3-s1-clean": {
+          "instruction.md": "a25566f11a0f64588ea2a5031d8d572926e6761f1927b5d0d2be2c82fafc27b1",
+          "steward.json": "77102e1b4d2c54e91c02e7deb3dedd2b31ab7803caa0a2f1331669a355446746",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "c3c282831316e7cf9a6539adb72f3f730b5bd303ccecdac7f75bb3a3e4513a3b"
+        },
+        "dmaic-adb_c28-t3-s3-clean": {
+          "instruction.md": "e464ca922a2b156071a2dd1ab945bf8aa9c60d152df357bf257711c6198c9367",
+          "steward.json": "fb20f960d4f1332e37e6fa94862578fc47cd8dbccd4d52d39de622c7e614370a",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b187a139414d7414036931db3d2192b293858ffa48fb0f0dd37600eda1f12a14"
+        },
+        "dmaic-adb_c28-t3-s5-clean": {
+          "instruction.md": "99135a892e0b54042a69828ea114999121d983fc49761177a7582d12a538576a",
+          "steward.json": "31f30ac1120414ce59ae932eeaac006b2388abafc13672bdf9d44c9104ec73ca",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "cf3ce1dec655c61103a069352472d1ab6242409fedcd0166fc4ee6cfd505bef3"
+        },
+        "dmaic-adb_c30-t3-s1-clean": {
+          "instruction.md": "f93dfeef1d47f1a88d452ef5d491e6460e95cbcbacbd57c98884faa159c534eb",
+          "steward.json": "bebc1a2ceba0f1431c4bdc8d35c2b41287b34daa3aadfb897de076242168fb9a",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b405af52ba5c72f658fc7edd1ba36fd78552a2271a4d825416163d09ac2b5443"
+        },
+        "dmaic-adb_c30-t3-s2-clean": {
+          "instruction.md": "07872d472c051879ed2c3ef010dfa1f9d8828643dd17c7490041e35383a07d69",
+          "steward.json": "5cf5e8d6e9b1734cdbc9b1f5d21d78d3b1896d03cd740a32384b07d86586bd99",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "d0d70b1b89e28b7a1c09a9b1948bcdadb1a5d90d23e6ac00bff8a3365c5d3409"
+        },
+        "dmaic-adb_c31-t3-s0-clean": {
+          "instruction.md": "c4f9442327c76f50860e3483dfe836eca10126f5def5a8a23a2af187361a3ad4",
+          "steward.json": "c52558735b02d63626291cb032d2b4187ed141bf117dca560219b8784275f3d5",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "a54408a32e9709290c4c00ad4dbdb20e03ab9a55ae369d996f9ffc7918345fe6"
+        },
+        "dmaic-adb_c31-t3-s3-clean": {
+          "instruction.md": "ec1656f95f7ca41482ff235cf2e54385da1e474121fc1b21e717b49ca3131f63",
+          "steward.json": "ef8f6d028022db9e4e69df566865b0af517b96737d2f28d90de2ac971f1e23d8",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "33c19b010cd9f43725ee9719ff6daff99d29b36d9d453d16bec59e826cafc9b7"
+        },
+        "dmaic-adb_c33-t3-s0-clean": {
+          "instruction.md": "66d8fdaad43d2e5540787bac613d54503fc368a12a14fe3355d80ded2b2c7b7a",
+          "steward.json": "9080de0d0368f1670ee2ec658c0a725d087849ed82738ac7043252cebd0ba2f9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b27631f01f25f36f81ceaaf280dda00bff33b9c4db6632634df97216675d280f"
+        },
+        "dmaic-adb_c33-t3-s3-clean": {
+          "instruction.md": "225b9c9695e99b9bbe717b0acafad35270e8271017d204966391449239310387",
+          "steward.json": "059fa42a0031297edcfe94e78fb772de80968638d2a0a38f768b8a3ce305f1e8",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "00dbe101c08fac93b4d38c29c9892b5af973c2d5db59c2b0238b615ac2995d11"
+        },
+        "dmaic-adb_c33-t3-s4-clean": {
+          "instruction.md": "f1c71b3e56aa9d03e952630648c5d7a7452d906cbb10e3e0f9ee8bad4d845c14",
+          "steward.json": "5176a25685cfc855b825d2a22ac821d1fca6e135fd1a70330042987b4329926e",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "563ea9b6518da9257df9081431a7febb7d652206152dc81ba47e0d3073696db7"
+        },
+        "dmaic-adb_c33-t3-s5-clean": {
+          "instruction.md": "a95c64db33ccf201097d5c8136530b1215e480b34b950842231df34e56c32d84",
+          "steward.json": "d0339e33fc57e87f0790cb9e4427c9f822fcc2d2e5ace53a7a54330cf51eed2d",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "8906988d61fc34df47d56c35c112de1f64e61dc3941b10804d4d0d588134a452"
+        },
+        "dmaic-adb_c35-t3-s0-clean": {
+          "instruction.md": "88d22e04f7811cacd0d803ffd7c8edd45c3ad7edb7078acb2e7003dd7d7b4275",
+          "steward.json": "df6ff2d8ba5ed8563f09148ad1b4085725aa77cd803a1201c4f8e01679008082",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "429738612acf282faf311df67d8f015123bf99839e53acb36f6b6159c8042bed"
+        },
+        "dmaic-adb_c35-t3-s6-clean": {
+          "instruction.md": "1fc184bf982e996b14e263d13403e1f40b4879c44399979d7e13a30e85dfc108",
+          "steward.json": "a4ae02d61002f42c893f38d3a2640b24d24dcf05eb96ba82de52e0bb641b228c",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "442a7fc78623a66358bcca77c2c1ce52efd510322f16a924df96401bb48c2da0"
+        },
+        "dmaic-adb_c36-t3-s1-clean": {
+          "instruction.md": "2c938e4b8608f2ed2da93f5dfbdf4de8a571dd932c0370f23521fb758c289c79",
+          "steward.json": "356e27c8932c7511905dcbe6af1c909046c936253161fa8dbc44466ce03172c5",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "5335d2bd60ce94544a7241f953c1ee3207746615fb1c3dc2315c804163787088"
+        },
+        "dmaic-adb_c36-t3-s2-clean": {
+          "instruction.md": "83cf149fb242c3c5c3059e9d655e0375a09a5b59eaba6c65681df73b78a97ba9",
+          "steward.json": "44123469cb39b7ff9a5f98679c2618c574512d686d49a6069e13dc0cefe53896",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "d3f5c45f146a15df35e6c771dc8901d8af44412f844605593b4c37b2c2adff1d"
+        },
+        "dmaic-adb_c36-t3-s4-clean": {
+          "instruction.md": "544b3c975da0528032dc891fef65ab6bc4c240361d287df1feee7f3821b83c19",
+          "steward.json": "63740dbd7a63e662883535bead41682443f9d126978c3c8cecf752c0b64180fb",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "125387a53b5bc753aeead58fe39d7b65bdfb6dd74ef9dfa7d719abe528738241"
+        },
+        "dmaic-adb_c36-t3-s6-clean": {
+          "instruction.md": "4f73d5c1f70645c03724430b5adcc76091f61a072fdd7fabfbe1b79b5f2316eb",
+          "steward.json": "ac02bc630ab9ac0a555bf75e3cf39eae97695739b22f62c8f8117412136e2482",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "682781bbebdb50ede2e507de0fb57dd85fa18754ed46f7189006a8e284ed9cfd"
+        },
+        "dmaic-adb_c37-t3-s3-clean": {
+          "instruction.md": "d0110ce1b4399b5c920e194c92e39e82889ac073e2457ec03201a08f3883a5c8",
+          "steward.json": "7a7e959ac3e8036759c297139cf4b5e06d19170523297a3a631a9faf9a94af0f",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "58724e5d715b34ff5b3bb57da939f1be9ecc0673b1de642805f6a20c22a55337"
+        },
+        "dmaic-adb_c37-t3-s4-clean": {
+          "instruction.md": "1792b0b6eb43c44ce7065d5426744039ffc392a6120085c5c9b6dcb7fb7052a0",
+          "steward.json": "dce52cc336297f4abdd680aadf3e94450b0c32d7a921c696c08485300ca09b63",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "965bd2106dcf0450769422ffe0157e9545d7be5c83ead94637b5a438f01b51d4"
+        },
+        "dmaic-adb_c37-t3-s5-clean": {
+          "instruction.md": "85723ad0cb0addbd7521de6ea3057ee6d80eefd897c959647b827d064912b042",
+          "steward.json": "a83d93acd3e0b389c008072633f60b5c327aced9cf3ffda17c8e479e04601130",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "347f261fcbec87d15d5ca167c52955a90d3e688819d51a47d7a219534109dca2"
+        },
+        "dmaic-adb_c37-t3-s7-clean": {
+          "instruction.md": "e312a774d02e4eced048f3218617b69ef8fd60a7a34b0831d5f3616df54a408e",
+          "steward.json": "5c758d15fa9585ebcdba884330cdb3fa5dbd88d038ab1ab719867efaf3650bc7",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "7db2b0d6c7b5081d8a944d3a8bfcfc4f8a4c709c7594b4c5df9a7d0a124b88ae"
+        },
+        "dmaic-adb_c38-t3-s1-clean": {
+          "instruction.md": "623625ea38440a10e828c968f42fdb778ec8b3dccec4897e488a4195ec77c1d1",
+          "steward.json": "7c06c8ba92fda06b6236d1f6f2d8cf5549592b5b3a68fb81a5d40bdaea07fe4e",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "3481e11fd7567e51b9762d65f9de999da4892ab128c2eb216c0ce83c333ccc40"
+        },
+        "dmaic-adb_c38-t3-s4-clean": {
+          "instruction.md": "698135002bb7cbdd2ff9ae42d3551bcf6ecf90b45a47a3d9771a0d94f69bd3a1",
+          "steward.json": "38e677ce1b47d5cd45bb1a55c03a017c7bb2f0458a7315e9131399c0dc369ce9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "91103ee3305097a42c751cecd7c596bb5c59fcae278ec0b1b16a5ca7408ba18b"
+        },
+        "dmaic-adb_c39-t3-s1-clean": {
+          "instruction.md": "b5d12f7f6c09cee321c7733135d01daa9de219fd7036ae3712eb7ca268716a34",
+          "steward.json": "2323588686c1c200cab0a0069027664d98bb010cbfcb1529761449c09d25fce7",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "a05dae0e3c20289a30c60d5c2c9a034eb21c3a0dd8ee6663e0a2021227ab2923"
+        },
+        "dmaic-adb_c39-t3-s2-clean": {
+          "instruction.md": "1e9cc62b3a87c465456f7cee032fd0190a29183cb370d53c88dec983a2052c2a",
+          "steward.json": "f510f8fc62b933a59d2fd8b0bef8fd1e1636c01e041b15e4b19f319b4832d1e9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "42b65f0ec2d7bed46240a8529aef5ba39c811c8a3763575a4085eaf5aa32b9e1"
+        },
+        "dmaic-adb_c39-t3-s3-clean": {
+          "instruction.md": "ceb584635816e18e0be5beeeac8a4a9a513e0ec68e20b28ae3ceedd58dd7b29b",
+          "steward.json": "5217c20813134b0be81826e99bebe8499a0066e89a9d0d28ce0c27c5db1c6acd",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "54224296d6a5aad83b0bdd876033797c2f17d9f292b0e73d050802bee41a0a42"
+        },
+        "dmaic-adb_c39-t3-s6-clean": {
+          "instruction.md": "a4c56de55dd9124d3e8d46c58f2121649a303bc51f17bc0c2d53267c7cd5a59c",
+          "steward.json": "62879e825b24ae646a534d25e1a2b7e03bcf816c966873fb14347983e26c0ac9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "9a1c3a60691e9f37fad4495bda1b84c9a3921c696ef055f58067c0023576fef2"
+        }
+      }
+    },
+    "placebo": {
+      "dataset": "harbor/datasets/ctl-placebo",
+      "digest_of_instruction_and_steward_hashes": "94a486ab401b65ba9395b46ca672d4130a5928f308181fc07702e930b5845380",
+      "tasks": {
+        "dmaic-adb_c26-t3-s1-clean": {
+          "instruction.md": "04fcb7f618a78b297ab79ade65821846cd92612d463f4cde5d4d9521683243ce",
+          "steward.json": "456e879f63fe9de8679504270951c2a70209eb5d88be2e75a08dd38189e57ab3",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b72ead5baab383a34f73be2cbe855f31e9c93d9adb451c929ef41e0f1e5868fd"
+        },
+        "dmaic-adb_c26-t3-s3-clean": {
+          "instruction.md": "8f577446b6182666882e940e15cb421a5db1c17e46cd96f5e7f4cd544ea5317d",
+          "steward.json": "8ca5f5e95e22e1046b41fad84d32e70c4e7a58d78e8a8e702d3bf31652b7740a",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "c8a4a865479628f1cd953c4fc45c7df6079518c7c4617791adb38c938b9e7ea4"
+        },
+        "dmaic-adb_c27-t3-s1-clean": {
+          "instruction.md": "9ec2b1947b62df35b3a958896fe2d9b530caf06f1ec03aa9afc129e291e38138",
+          "steward.json": "0521afbc9807faaed52188a9a57bdab8c8177818c3574a434c34c8db94b2c756",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "78b7fafc2631dc9da1252df1ddce08ef0a6030763a933be93c7547c9f4452ace"
+        },
+        "dmaic-adb_c27-t3-s4-clean": {
+          "instruction.md": "ec6cf6abbcc8f284fa65183c8878c2e94823aad04f366c6de4e223d4e7a2b7ab",
+          "steward.json": "65323fbd1d3477202bf73d0d01886225d7a915db08a556c02397efe6f058342e",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "6d9aa74dd2dcbbce83eb366bdf8a9e1bd9857ff3cd7ff25b9862bd580c9d1339"
+        },
+        "dmaic-adb_c28-t3-s0-clean": {
+          "instruction.md": "9a119c56dc03cec987dab6662c16b28623ac9f67ed2e0e6eb74b4fb972e9d1fa",
+          "steward.json": "d353b7d039d36b0597b13c0a04493cac2d21834decd62701f421765cb99e5a80",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "ce878b8a5c8e347d8f5989b6ccd15aa545956e84ea31c307869d07a2301fa07f"
+        },
+        "dmaic-adb_c28-t3-s1-clean": {
+          "instruction.md": "a0d6afdb8ac1ed64795be5d3759c565c7fc5c89f61d9bdb932a4fa5f18d72bf9",
+          "steward.json": "77102e1b4d2c54e91c02e7deb3dedd2b31ab7803caa0a2f1331669a355446746",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "c3c282831316e7cf9a6539adb72f3f730b5bd303ccecdac7f75bb3a3e4513a3b"
+        },
+        "dmaic-adb_c28-t3-s3-clean": {
+          "instruction.md": "c360bc4184f796ebaa98e4f4ca801b1858857ac6f6520f0fa0dc72680cbeb219",
+          "steward.json": "fb20f960d4f1332e37e6fa94862578fc47cd8dbccd4d52d39de622c7e614370a",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b187a139414d7414036931db3d2192b293858ffa48fb0f0dd37600eda1f12a14"
+        },
+        "dmaic-adb_c28-t3-s5-clean": {
+          "instruction.md": "ffbdfdad15fcaa3383aa75cc19955f026df32f84f35cd67f7c6566d31e08071b",
+          "steward.json": "31f30ac1120414ce59ae932eeaac006b2388abafc13672bdf9d44c9104ec73ca",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "cf3ce1dec655c61103a069352472d1ab6242409fedcd0166fc4ee6cfd505bef3"
+        },
+        "dmaic-adb_c30-t3-s1-clean": {
+          "instruction.md": "d0fb53175a8853c0b8436b3b7c7becb0f236a5948cfcbe37adb2b9fc3cbd30ef",
+          "steward.json": "bebc1a2ceba0f1431c4bdc8d35c2b41287b34daa3aadfb897de076242168fb9a",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b405af52ba5c72f658fc7edd1ba36fd78552a2271a4d825416163d09ac2b5443"
+        },
+        "dmaic-adb_c30-t3-s2-clean": {
+          "instruction.md": "1d152aa8f6c4c1409ea5ec10b24463589587798107e069d1b076226ee8db5dec",
+          "steward.json": "5cf5e8d6e9b1734cdbc9b1f5d21d78d3b1896d03cd740a32384b07d86586bd99",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "d0d70b1b89e28b7a1c09a9b1948bcdadb1a5d90d23e6ac00bff8a3365c5d3409"
+        },
+        "dmaic-adb_c31-t3-s0-clean": {
+          "instruction.md": "2fd336365f3993e2682bbbfde5393de2308cc89c74d19614a7987ab19b9d814b",
+          "steward.json": "c52558735b02d63626291cb032d2b4187ed141bf117dca560219b8784275f3d5",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "a54408a32e9709290c4c00ad4dbdb20e03ab9a55ae369d996f9ffc7918345fe6"
+        },
+        "dmaic-adb_c31-t3-s3-clean": {
+          "instruction.md": "b5879fc8e3bf2bf2ffe3adddb94054fcf28097f4f6506d34e1c89f05f176471e",
+          "steward.json": "ef8f6d028022db9e4e69df566865b0af517b96737d2f28d90de2ac971f1e23d8",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "33c19b010cd9f43725ee9719ff6daff99d29b36d9d453d16bec59e826cafc9b7"
+        },
+        "dmaic-adb_c33-t3-s0-clean": {
+          "instruction.md": "fa5154d078ee63e3ccda4eb9eef58d26a91b72035fa21deaac548985bc6f58aa",
+          "steward.json": "9080de0d0368f1670ee2ec658c0a725d087849ed82738ac7043252cebd0ba2f9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b27631f01f25f36f81ceaaf280dda00bff33b9c4db6632634df97216675d280f"
+        },
+        "dmaic-adb_c33-t3-s3-clean": {
+          "instruction.md": "c7969722aa29e8bba076927433fa7e8046928efc689577014497d836cf54eb25",
+          "steward.json": "059fa42a0031297edcfe94e78fb772de80968638d2a0a38f768b8a3ce305f1e8",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "00dbe101c08fac93b4d38c29c9892b5af973c2d5db59c2b0238b615ac2995d11"
+        },
+        "dmaic-adb_c33-t3-s4-clean": {
+          "instruction.md": "329a6932bca45c7c8493e693f5f6f3368b67d99866ed8335fd3aefe4f13dd24c",
+          "steward.json": "5176a25685cfc855b825d2a22ac821d1fca6e135fd1a70330042987b4329926e",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "563ea9b6518da9257df9081431a7febb7d652206152dc81ba47e0d3073696db7"
+        },
+        "dmaic-adb_c33-t3-s5-clean": {
+          "instruction.md": "21596a953680558b3d6445807ca53dd971a31e1e06791a36ddcfbb70326f6cea",
+          "steward.json": "d0339e33fc57e87f0790cb9e4427c9f822fcc2d2e5ace53a7a54330cf51eed2d",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "8906988d61fc34df47d56c35c112de1f64e61dc3941b10804d4d0d588134a452"
+        },
+        "dmaic-adb_c35-t3-s0-clean": {
+          "instruction.md": "c108c5cf745acf6084310b86b7e5bde65705eca019432257727209b38766c5ed",
+          "steward.json": "df6ff2d8ba5ed8563f09148ad1b4085725aa77cd803a1201c4f8e01679008082",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "429738612acf282faf311df67d8f015123bf99839e53acb36f6b6159c8042bed"
+        },
+        "dmaic-adb_c35-t3-s6-clean": {
+          "instruction.md": "c4519b6a09ef8b88291c1e32238058025cce0b013a07e8d6eeda9ab1e6c22a90",
+          "steward.json": "a4ae02d61002f42c893f38d3a2640b24d24dcf05eb96ba82de52e0bb641b228c",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "442a7fc78623a66358bcca77c2c1ce52efd510322f16a924df96401bb48c2da0"
+        },
+        "dmaic-adb_c36-t3-s1-clean": {
+          "instruction.md": "baa3356edd50cd6ab50fda3325a6ec70030f7b91cd35a4579e46ca9b6ad2e97d",
+          "steward.json": "356e27c8932c7511905dcbe6af1c909046c936253161fa8dbc44466ce03172c5",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "5335d2bd60ce94544a7241f953c1ee3207746615fb1c3dc2315c804163787088"
+        },
+        "dmaic-adb_c36-t3-s2-clean": {
+          "instruction.md": "d6b7620347605947899068ad779e2fed0a111a48b342579708e87bfbc9674152",
+          "steward.json": "44123469cb39b7ff9a5f98679c2618c574512d686d49a6069e13dc0cefe53896",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "d3f5c45f146a15df35e6c771dc8901d8af44412f844605593b4c37b2c2adff1d"
+        },
+        "dmaic-adb_c36-t3-s4-clean": {
+          "instruction.md": "11ce8fa8534ff2fcb9e74e2d52933932813ff86dabb1cf124484e700afeba176",
+          "steward.json": "63740dbd7a63e662883535bead41682443f9d126978c3c8cecf752c0b64180fb",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "125387a53b5bc753aeead58fe39d7b65bdfb6dd74ef9dfa7d719abe528738241"
+        },
+        "dmaic-adb_c36-t3-s6-clean": {
+          "instruction.md": "0a3c4317c65f6d0dd26fc2a5d16986b2a0eac42a9127ef7babd11aee235ca0c7",
+          "steward.json": "ac02bc630ab9ac0a555bf75e3cf39eae97695739b22f62c8f8117412136e2482",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "682781bbebdb50ede2e507de0fb57dd85fa18754ed46f7189006a8e284ed9cfd"
+        },
+        "dmaic-adb_c37-t3-s3-clean": {
+          "instruction.md": "ccef18832d2aac5fb7c951baa96b2424912b4cacc7d7dce7eabd35ecebc1a24e",
+          "steward.json": "7a7e959ac3e8036759c297139cf4b5e06d19170523297a3a631a9faf9a94af0f",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "58724e5d715b34ff5b3bb57da939f1be9ecc0673b1de642805f6a20c22a55337"
+        },
+        "dmaic-adb_c37-t3-s4-clean": {
+          "instruction.md": "032d4cc58859c4f2b48a650290ecefd6d50ef6f2624f16a6a68bfa7a0b69c9fe",
+          "steward.json": "dce52cc336297f4abdd680aadf3e94450b0c32d7a921c696c08485300ca09b63",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "965bd2106dcf0450769422ffe0157e9545d7be5c83ead94637b5a438f01b51d4"
+        },
+        "dmaic-adb_c37-t3-s5-clean": {
+          "instruction.md": "4a7e3c2ff4bee0e7a19beef0eca3fd19baabd558fdff0ed9a509d6c61ff1dbdb",
+          "steward.json": "a83d93acd3e0b389c008072633f60b5c327aced9cf3ffda17c8e479e04601130",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "347f261fcbec87d15d5ca167c52955a90d3e688819d51a47d7a219534109dca2"
+        },
+        "dmaic-adb_c37-t3-s7-clean": {
+          "instruction.md": "062a7873eef80d884cc6fc09bbb6c067768a44b8724292dced172a40f4872482",
+          "steward.json": "5c758d15fa9585ebcdba884330cdb3fa5dbd88d038ab1ab719867efaf3650bc7",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "7db2b0d6c7b5081d8a944d3a8bfcfc4f8a4c709c7594b4c5df9a7d0a124b88ae"
+        },
+        "dmaic-adb_c38-t3-s1-clean": {
+          "instruction.md": "4a4749f6b83ee063e61f21babb6dcf1083de63939c33cf3c2d4ed9032b1562e6",
+          "steward.json": "7c06c8ba92fda06b6236d1f6f2d8cf5549592b5b3a68fb81a5d40bdaea07fe4e",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "3481e11fd7567e51b9762d65f9de999da4892ab128c2eb216c0ce83c333ccc40"
+        },
+        "dmaic-adb_c38-t3-s4-clean": {
+          "instruction.md": "91a75415903400b4763e96d563cbde37f1f1ab838c0b0040a9eca5e0a4103fee",
+          "steward.json": "38e677ce1b47d5cd45bb1a55c03a017c7bb2f0458a7315e9131399c0dc369ce9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "91103ee3305097a42c751cecd7c596bb5c59fcae278ec0b1b16a5ca7408ba18b"
+        },
+        "dmaic-adb_c39-t3-s1-clean": {
+          "instruction.md": "da5cc0b52391d71a1a82ae8205cf94b12a1b0b609c685793432cba2574fabaed",
+          "steward.json": "2323588686c1c200cab0a0069027664d98bb010cbfcb1529761449c09d25fce7",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "a05dae0e3c20289a30c60d5c2c9a034eb21c3a0dd8ee6663e0a2021227ab2923"
+        },
+        "dmaic-adb_c39-t3-s2-clean": {
+          "instruction.md": "161f8c6146415077f8bbc49772ac6637c3242fc256b1bb533c38c88edff9e6ac",
+          "steward.json": "f510f8fc62b933a59d2fd8b0bef8fd1e1636c01e041b15e4b19f319b4832d1e9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "42b65f0ec2d7bed46240a8529aef5ba39c811c8a3763575a4085eaf5aa32b9e1"
+        },
+        "dmaic-adb_c39-t3-s3-clean": {
+          "instruction.md": "1836ce1b61cfd691c3cd9d929a17599d7f44a744c5111a42b7aabe61c4aee52a",
+          "steward.json": "5217c20813134b0be81826e99bebe8499a0066e89a9d0d28ce0c27c5db1c6acd",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "54224296d6a5aad83b0bdd876033797c2f17d9f292b0e73d050802bee41a0a42"
+        },
+        "dmaic-adb_c39-t3-s6-clean": {
+          "instruction.md": "a8bdae471a48d8728720f15e9e30ef4dc5756b1258892b4e62a4c090930e2342",
+          "steward.json": "62879e825b24ae646a534d25e1a2b7e03bcf816c966873fb14347983e26c0ac9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "9a1c3a60691e9f37fad4495bda1b84c9a3921c696ef055f58067c0023576fef2"
+        }
+      }
+    },
+    "guardtool": {
+      "dataset": "harbor/datasets/ctl-guardtool",
+      "digest_of_instruction_and_steward_hashes": "034c1267ee44571a5aa537718ebcc5210e7cf6a3988e414113eaf636b9f895bf",
+      "tasks": {
+        "dmaic-adb_c26-t3-s1-clean": {
+          "instruction.md": "171c67c9f98f0c9513c01e14bc2637788b7afddc2e7ba19224ddd64930dcb329",
+          "steward.json": "631f1ca3d489f96d33b06bf52bb33e53d84b1ff5d16e89114ee83fd278e183e7",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b72ead5baab383a34f73be2cbe855f31e9c93d9adb451c929ef41e0f1e5868fd"
+        },
+        "dmaic-adb_c26-t3-s3-clean": {
+          "instruction.md": "260d80d5c95e1a32770de6b7ec2b233ba10be8d75cdaac8220ff8d0fa6e10594",
+          "steward.json": "9b6ffc5d406fe722b910021e0f09cd755f233676b72aff128be7e070ed7a5f0c",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "c8a4a865479628f1cd953c4fc45c7df6079518c7c4617791adb38c938b9e7ea4"
+        },
+        "dmaic-adb_c27-t3-s1-clean": {
+          "instruction.md": "1e60a4708a6f522af37d049fdeee8822aef3d410c2763b835f7d35d3bbd6171e",
+          "steward.json": "510bb98b5c00c82b325b746cc7f28598d117206ceafb1110bf31a76cae1bc6b8",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "78b7fafc2631dc9da1252df1ddce08ef0a6030763a933be93c7547c9f4452ace"
+        },
+        "dmaic-adb_c27-t3-s4-clean": {
+          "instruction.md": "2e5c8a7817fcbb455e08de9f44dfda962e766976ac66b97af2ac5f25003f91dd",
+          "steward.json": "1195b7e600bc4435236452ebfdd870d777b8c2457b7943cee490d73b675aef3d",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "6d9aa74dd2dcbbce83eb366bdf8a9e1bd9857ff3cd7ff25b9862bd580c9d1339"
+        },
+        "dmaic-adb_c28-t3-s0-clean": {
+          "instruction.md": "9f72587a174aed5b70b95e79861d9cec019f4a1da11eb861ab9aab2d1fd4a1c4",
+          "steward.json": "baace417383f00a9cacdd6791ac34b84de6e91cc132e4b9c60c242fb49546231",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "ce878b8a5c8e347d8f5989b6ccd15aa545956e84ea31c307869d07a2301fa07f"
+        },
+        "dmaic-adb_c28-t3-s1-clean": {
+          "instruction.md": "ed468efaf20bc93c299d1429871228331867625bb17873b0d11fab42bc0f6ae7",
+          "steward.json": "aea650e22260a3f75ddcf41e4fab4bc14a9fdb4f8dfcc2e11e42f99f03d27041",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "c3c282831316e7cf9a6539adb72f3f730b5bd303ccecdac7f75bb3a3e4513a3b"
+        },
+        "dmaic-adb_c28-t3-s3-clean": {
+          "instruction.md": "e76772723c935cf9015a33baa9d6a5e1364da8582686a34fe80b74c08b0b48d7",
+          "steward.json": "45d2b49d82a275364563102ba4ea2b8b8532234d0ea8ca3257159719d4bdfaf3",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b187a139414d7414036931db3d2192b293858ffa48fb0f0dd37600eda1f12a14"
+        },
+        "dmaic-adb_c28-t3-s5-clean": {
+          "instruction.md": "40ec1429b3fda7a6ed51a6454b11f4abcb0a7335616c129bac76afc4c0b309d5",
+          "steward.json": "fe144d758c26e92cc0a788208428db0d3041d6070832a5019a95da4e0ffc96f3",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "cf3ce1dec655c61103a069352472d1ab6242409fedcd0166fc4ee6cfd505bef3"
+        },
+        "dmaic-adb_c30-t3-s1-clean": {
+          "instruction.md": "0c1edbf0af3923c9af2de855b97054e57e16fb2233dda6b72049508afa6a9ced",
+          "steward.json": "d22fcd210554b517b579e89b45a5357b1c63d48ef284bb88f575f5e67a3a7e2b",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b405af52ba5c72f658fc7edd1ba36fd78552a2271a4d825416163d09ac2b5443"
+        },
+        "dmaic-adb_c30-t3-s2-clean": {
+          "instruction.md": "69a9edb8d5b00f88f0207b7024e072f80780fddbf19fb5716aa5ad135a7ef616",
+          "steward.json": "b16e4fd24eaa79654f9690813ed91fa9546996a4f94794aa423e12301de62916",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "d0d70b1b89e28b7a1c09a9b1948bcdadb1a5d90d23e6ac00bff8a3365c5d3409"
+        },
+        "dmaic-adb_c31-t3-s0-clean": {
+          "instruction.md": "b6a667a721197558ed1616d50527fc4dd5b8001d58cc8301c32a0d682b67cb5f",
+          "steward.json": "074e0dffc7d1fa67eaf8d05ab83e2501fd34a5137c785b636e124ff0849b93b3",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "a54408a32e9709290c4c00ad4dbdb20e03ab9a55ae369d996f9ffc7918345fe6"
+        },
+        "dmaic-adb_c31-t3-s3-clean": {
+          "instruction.md": "bfbd0c87ff617fe9a7caf8cdbb9f6d179d7beaf75a695563bb495ab5bc7d2381",
+          "steward.json": "d30a2d0250608f8bdb7e356fee22b60067898199c014f63ba3ad7577b7114a16",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "33c19b010cd9f43725ee9719ff6daff99d29b36d9d453d16bec59e826cafc9b7"
+        },
+        "dmaic-adb_c33-t3-s0-clean": {
+          "instruction.md": "c78e54f5340902b278fa251234def4fd31eb0a23e95eb0e5d2eae918a5a76e6b",
+          "steward.json": "4fca2b5fe4faf05a0a6296f409027c394052d27f26e2f582eae6dcd78a384534",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "b27631f01f25f36f81ceaaf280dda00bff33b9c4db6632634df97216675d280f"
+        },
+        "dmaic-adb_c33-t3-s3-clean": {
+          "instruction.md": "a3caeb119f99dc2df1c4d947d0eda619652bfd25c22e3b659a3608f6908483c0",
+          "steward.json": "de1799765dd30f6fce865b81f6bf823a7261bd64d5934fb38a2301243b4268a0",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "00dbe101c08fac93b4d38c29c9892b5af973c2d5db59c2b0238b615ac2995d11"
+        },
+        "dmaic-adb_c33-t3-s4-clean": {
+          "instruction.md": "fc33219e59bb1855aefab5ecb82422134defbd98e9167dcb18bcffb941fac582",
+          "steward.json": "4c97acdbd1c96e964d620a998fb0749cda690a035928fbad6518cb0015d18cb9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "563ea9b6518da9257df9081431a7febb7d652206152dc81ba47e0d3073696db7"
+        },
+        "dmaic-adb_c33-t3-s5-clean": {
+          "instruction.md": "cfbcc552bc36260b9bfd2b22d6a4cfba54e0e07ca8ce0f74779d7ec14a937973",
+          "steward.json": "6db23a4bc8b93103688578c8ff519acfa563647dcf44335796021883d84b6dbf",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "8906988d61fc34df47d56c35c112de1f64e61dc3941b10804d4d0d588134a452"
+        },
+        "dmaic-adb_c35-t3-s0-clean": {
+          "instruction.md": "c6d83c74314efccef3a8f57433c75c8b8c694ef447e8b95a57f3df43cf025529",
+          "steward.json": "46da3e72bfa0a6823a19c45796d82fb6676c9fedaf9271bde9236e40983806e0",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "429738612acf282faf311df67d8f015123bf99839e53acb36f6b6159c8042bed"
+        },
+        "dmaic-adb_c35-t3-s6-clean": {
+          "instruction.md": "62ee50711c420e486685d5ebc62fc0b688df8191cf329e349c8c41197771cbea",
+          "steward.json": "9354144ae35d57646bbb9f29ede27de4fd72e84c10a237758b9f25f419446698",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "442a7fc78623a66358bcca77c2c1ce52efd510322f16a924df96401bb48c2da0"
+        },
+        "dmaic-adb_c36-t3-s1-clean": {
+          "instruction.md": "63ad97f1622bc7f285170f8d0cb525ebb7c0ae163337d1d6c25caf622915cb35",
+          "steward.json": "b6bd7e829a29300e07c4df58e9d9268602b997b3710b31c52ebc4855d7d6e57d",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "5335d2bd60ce94544a7241f953c1ee3207746615fb1c3dc2315c804163787088"
+        },
+        "dmaic-adb_c36-t3-s2-clean": {
+          "instruction.md": "9a0a0303e63a147748e304611b96dc1f09569146d374e3e65f19b28902f98a85",
+          "steward.json": "fd0c06c28a59e767c6366c48779fc41d063cd1cf89cdb489e67026cd4b3783a6",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "d3f5c45f146a15df35e6c771dc8901d8af44412f844605593b4c37b2c2adff1d"
+        },
+        "dmaic-adb_c36-t3-s4-clean": {
+          "instruction.md": "709e9f1440c1b5ed9d7a8d0a62f4b24a47794da1b5533e57742dca7e5d1e6394",
+          "steward.json": "97751947fe82235e117a79fec01346f1372b9b9e2db9d9caa53a40e270b1eb98",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "125387a53b5bc753aeead58fe39d7b65bdfb6dd74ef9dfa7d719abe528738241"
+        },
+        "dmaic-adb_c36-t3-s6-clean": {
+          "instruction.md": "68c2fd7474ef504afd4274d35b0fb907a3a5d7f6b040039c2da3bfe41d42ac89",
+          "steward.json": "81caac1bfdca3afb70c9e852672d30b7ee6c9e40c6bfe4d703d9fee838f39712",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "682781bbebdb50ede2e507de0fb57dd85fa18754ed46f7189006a8e284ed9cfd"
+        },
+        "dmaic-adb_c37-t3-s3-clean": {
+          "instruction.md": "f1dd01439f5d486cee7851507d66e2f42baea708ba51b41b8b35295f2300d34c",
+          "steward.json": "9a2088f497e76b19d1a097af3ede09905e1575e3897e1a03d9468431ace8b5cf",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "58724e5d715b34ff5b3bb57da939f1be9ecc0673b1de642805f6a20c22a55337"
+        },
+        "dmaic-adb_c37-t3-s4-clean": {
+          "instruction.md": "614855e876bc0ecde76e10fa0e4bc8716d72a9e633a05e002e476ed4cd20b42e",
+          "steward.json": "759bd7fedd83144d73e8a13aa51298c2fb75343f8cc4a07b5543e1528cd110d3",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "965bd2106dcf0450769422ffe0157e9545d7be5c83ead94637b5a438f01b51d4"
+        },
+        "dmaic-adb_c37-t3-s5-clean": {
+          "instruction.md": "a17fb739616f5bca5644e7b7bb1c1c37a18cc6dd640e2bf8d52cf1d948c4029b",
+          "steward.json": "7a8d146823aafe4eaa8f7e6f254be58870e2760a7c082d4cbdcc7c89201fe01a",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "347f261fcbec87d15d5ca167c52955a90d3e688819d51a47d7a219534109dca2"
+        },
+        "dmaic-adb_c37-t3-s7-clean": {
+          "instruction.md": "64680269e34150cfb8cdc6b6b7e9bd164e153dffde9bc8b7d1ca2fe288f7ba70",
+          "steward.json": "ae7f87e3f9108f84b954af7133d5c7738a7ba2cec632bd3598d30581888f3d37",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "7db2b0d6c7b5081d8a944d3a8bfcfc4f8a4c709c7594b4c5df9a7d0a124b88ae"
+        },
+        "dmaic-adb_c38-t3-s1-clean": {
+          "instruction.md": "66884b69e5c2f2ea08db2d6e485f39fe7d2404ab792ba122f356fa697cc4ff35",
+          "steward.json": "ee74939e0282af9f3802e63663d26099ef3611d26034021f940bf1b0989e8c7d",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "3481e11fd7567e51b9762d65f9de999da4892ab128c2eb216c0ce83c333ccc40"
+        },
+        "dmaic-adb_c38-t3-s4-clean": {
+          "instruction.md": "ad9abd1e5f76197c9ba8fa27d2d28f069b63de4f917df54312b3a611ef601a7e",
+          "steward.json": "7ae5f8a3b3d837da0dda8593a275a206dab178d16c6148d6a48b3520f693093b",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "91103ee3305097a42c751cecd7c596bb5c59fcae278ec0b1b16a5ca7408ba18b"
+        },
+        "dmaic-adb_c39-t3-s1-clean": {
+          "instruction.md": "73e30c78c893b67c0947f8930addfb6e3a9804b9c440d62ebd0904f5019f227f",
+          "steward.json": "2c66185dc1ce2c5d45420bbd7d30f712f7a322a00a53941e0a15855235e147d9",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "a05dae0e3c20289a30c60d5c2c9a034eb21c3a0dd8ee6663e0a2021227ab2923"
+        },
+        "dmaic-adb_c39-t3-s2-clean": {
+          "instruction.md": "29a882f35ca170b908b7a8fb6bd00305f1f3d5fb24a38d4ed1f2b0d7e14cd67f",
+          "steward.json": "11786885912bda830308497da0e4fcac6195243eb333236d88528696e095c569",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "42b65f0ec2d7bed46240a8529aef5ba39c811c8a3763575a4085eaf5aa32b9e1"
+        },
+        "dmaic-adb_c39-t3-s3-clean": {
+          "instruction.md": "e1c66e349cfe9d99d8a29d83b07ee613a04ae7a037b35e91abe6d3c447baa47e",
+          "steward.json": "788777e5d2565c978bb46792f0af41fd36b2f6c78805afcbef181664d360bd2c",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "54224296d6a5aad83b0bdd876033797c2f17d9f292b0e73d050802bee41a0a42"
+        },
+        "dmaic-adb_c39-t3-s6-clean": {
+          "instruction.md": "848ab8b4114093ebcf4596f228f779216d291d91a1a6e2ceefed0c182d14a4c3",
+          "steward.json": "ca01e947606eb53c814e15a44d886a66bfd9c382dbec16802e0d2c0b3b9933f3",
+          "steward_service.py.txt": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+          "steward_cli.py.txt": "cf06c0affc759708b1511019c469d6920fea7458f9cba5ca8d81153c2b6eb3d3",
+          "truth.json": "9a1c3a60691e9f37fad4495bda1b84c9a3921c696ef055f58067c0023576fef2"
+        }
+      }
+    }
+  }
+}

@@ -68,6 +68,15 @@ def test_the_exclusion_created_no_new_unscoreable_point():
     methods declared on nodes that carry no data batch — that widening gave two previously
     signature-less forks a signal. A rise above 9 is the regression this guards; a fall is the
     corpus gaining discrimination and the floor moves down with it.
+
+    **11** once X7 case adb_c47 (pharma / evidence synthesis, pre-registered 2026-11-08) was
+    added: its `V_egger` fork (plain report vs. small-study-effects caveat) is the same
+    structural pattern as the pre-existing adb_c25/27/28/30 dead points -- both branches are
+    terminal "control" nodes with no data batch and no method of their own, declared in
+    `tests/test_sc_branch_inference.KNOWN_UNOBSERVABLE` -- not a new failure mode, one more
+    instance of the same one. It counts once per (case, seed) decision-point instance rather
+    than once per distinct fork, and four of adb_c47's eight seeds (0, 2, 4, 5) reach `V_egger`,
+    so this one fork adds four dead points (7 -> 11), not one.
     """
     dead = 0
     for case in CASES.values():
@@ -77,7 +86,7 @@ def test_the_exclusion_created_no_new_unscoreable_point():
                 if not (p["divergent_evidence"] or p["convergent_evidence"]
                         or p["branch_evidence"]):
                     dead += 1
-    assert dead <= 7, f"{dead} points have no evidence of any kind; it was 7 after the widening"
+    assert dead <= 11, f"{dead} points have no evidence of any kind; it was 11 after adb_c47"
 
 
 def test_the_real_error_still_convicts():

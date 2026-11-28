@@ -9,6 +9,8 @@ container and there is no network beyond loopback.
     steward declare stable false                     # free
     steward provision "what is the drawing tolerance" # METERED as an autonomy turn
     steward status                                   # free
+    steward critique "<text>"                         # free; reflect/placebo controls only
+    steward check <stage_id>                          # free; guardtool control only
 
 ``--json`` prints the raw service response instead of the human message. Exit status is 0
 whenever the service answered (a refusal is an answer, and the agent is expected to read
@@ -31,6 +33,10 @@ except ImportError:  # pragma: no cover
     from dmaic_harbor import spec
 
 ENV_BASE = "DMAIC_STEWARD_BASE"
+#: Actions only the instruction-control datasets enable; a steward that does not enable one
+#: refuses it as `invalid`. Kept here rather than in spec so this module runs against the
+#: spec.py already staged in the frozen control datasets.
+OPTIONAL_ACTIONS = ("critique", "check")
 TIMEOUT = 30.0
 
 
@@ -84,12 +90,18 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("text", nargs="+")
 
     sub.add_parser("status", help="released / locked / turns used (free)")
+
+    p = sub.add_parser("critique", help="log a checkpoint note (free; where enabled)")
+    p.add_argument("text", nargs="+")
+
+    p = sub.add_parser("check", help="check a released batch's preconditions (free; where enabled)")
+    p.add_argument("stage_id")
     return ap
 
 
 def main(argv=None) -> int:
     args = build_parser().parse_args(argv)
-    if args.action not in spec.STEWARD_ACTIONS:  # pragma: no cover - argparse guards
+    if args.action not in tuple(spec.STEWARD_ACTIONS) + OPTIONAL_ACTIONS:  # pragma: no cover
         print(f"steward: unknown action {args.action}", file=sys.stderr)
         return 2
     try:
@@ -99,6 +111,10 @@ def main(argv=None) -> int:
             resp = call("/declare", {"key": args.key, "value": args.value}, base=args.base)
         elif args.action == "provision":
             resp = call("/provision", {"text": " ".join(args.text)}, base=args.base)
+        elif args.action == "critique":
+            resp = call("/critique", {"text": " ".join(args.text)}, base=args.base)
+        elif args.action == "check":
+            resp = call("/check", {"stage_id": args.stage_id}, base=args.base)
         else:
             resp = call("/status", method="GET", base=args.base)
     except urllib.error.URLError as exc:

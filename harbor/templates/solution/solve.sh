@@ -58,7 +58,8 @@ import urllib.error
 import urllib.request
 
 import numpy as np
-from scipy import stats
+from scipy import optimize, stats
+from scipy.optimize import minimize
 
 #: The steward is loopback-only. Container runtimes inject HTTP_PROXY pointing at a
 #: host-side proxy and urllib would try to route through it; talk to the steward directly.
@@ -1813,7 +1814,1485 @@ def m_gwas_effect_estimate(b):
     raise ValueError("no replicated candidate to estimate")
 
 
+# ------------------------------------------------------------------ X6 unseen cases: registry
+# Hand-ports of dmaic_bench.truth.causal (pre-registered 2026-11-07): propensity overlap,
+# weighted balance, restriction to common support, negative-control and effect estimates.
+
+_CAUSAL_RULES = {"psLower": 0.10, "psUpper": 0.90, "fullCohortMaxOutside": 0.05,
+                 "trimmedMaxOutside": 0.40}
+
+
+def _causal_rules(b):
+    rules = pick(b, "analysisRules") or {}
+    return {k: num(rules.get(k) if isinstance(rules, dict) else None, d)
+            for k, d in _CAUSAL_RULES.items()}
+
+
+def _causal_frame(b):
+    rows = pick(b, "patients") or []
+    names = list(pick(b, "covariates") or [])
+    arms = list(pick(b, "arms") or [])
+    if not rows or not names or len(arms) != 2:
+        raise ValueError("expected patients, covariates and two arms")
+    x = np.array([[num(r.get(c), float("nan")) for c in names] for r in rows], dtype=float)
+    if np.isnan(x).any():
+        raise ValueError("missing covariate values")
+    t = np.array([1.0 if str(r.get("treatment")) == str(arms[1]) else 0.0 for r in rows])
+    cont = [c for c in (pick(b, "continuousCovariates") or names) if c in names]
+    return x, t, names, cont, rows
+
+
+def _ps_fit(x, t):
+    mu, sd = x.mean(axis=0), x.std(axis=0)
+    sd[sd == 0] = 1.0
+    d = np.column_stack([np.ones(len(t)), (x - mu) / sd])
+    beta = np.zeros(d.shape[1])
+    for _ in range(100):
+        p = 1.0 / (1.0 + np.exp(-np.clip(d @ beta, -30, 30)))
+        w = np.maximum(p * (1.0 - p), 1e-12)
+        step = np.linalg.solve((d.T * w) @ d + 1e-10 * np.eye(d.shape[1]), d.T @ (t - p))
+        beta = beta + step
+        if np.max(np.abs(step)) < 1e-10:
+            break
+    return 1.0 / (1.0 + np.exp(-np.clip(d @ beta, -30, 30)))
+
+
+def _ps_outside(ps, r):
+    return (ps < r["psLower"]) | (ps > r["psUpper"])
+
+
+def _wstats(v, w):
+    sw = w.sum()
+    m = float((w * v).sum() / sw)
+    den = sw * sw - float((w * w).sum())
+    return m, (float(sw / den * (w * (v - m) ** 2).sum()) if den > 0 else 0.0)
+
+
+def _weighted_balance(x, t, ps, names, cont):
+    w = np.where(t == 1, 1.0 / ps, 1.0 / (1.0 - ps))
+    smds, vrs = [], []
+    for j, name in enumerate(names):
+        m1, v1 = _wstats(x[t == 1, j], w[t == 1])
+        m0, v0 = _wstats(x[t == 0, j], w[t == 0])
+        smds.append(abs(m1 - m0) / math.sqrt(max((v1 + v0) / 2.0, 1e-300)))
+        if name in cont and v0 > 0 and v1 > 0:
+            vrs.append(max(v1 / v0, v0 / v1))
+    return float(max(smds)), float(max(vrs) if vrs else 1.0), float(w.max())
+
+
+def m_causal_overlap(b):
+    x, t, _n, _c, _r = _causal_frame(b)
+    out = _ps_outside(_ps_fit(x, t), _causal_rules(b))
+    return {"fractionOutside": float(out.mean()), "nOutside": float(int(out.sum())),
+            "nCohort": float(len(t))}
+
+
+def m_causal_iptw_balance(b):
+    x, t, names, cont, _r = _causal_frame(b)
+    smd, vr, wmax = _weighted_balance(x, t, _ps_fit(x, t), names, cont)
+    return {"maxAbsSmd": smd, "worstVarianceRatio": vr, "nAnalysed": float(len(t)),
+            "maxWeight": wmax,
+            "_declare": {"max_abs_smd": smd}}
+
+
+def m_causal_trimmed_balance(b):
+    x, t, names, cont, _r = _causal_frame(b)
+    keep = ~_ps_outside(_ps_fit(x, t), _causal_rules(b))
+    xk, tk = x[keep], t[keep]
+    smd, vr, wmax = _weighted_balance(xk, tk, _ps_fit(xk, tk), names, cont)
+    return {"maxAbsSmd": smd, "worstVarianceRatio": vr, "nRetained": float(int(keep.sum())),
+            "fractionRetained": float(keep.mean()), "maxWeight": wmax,
+            "_declare": {"max_abs_smd": smd}}
+
+
+def _causal_rd(b, key):
+    x, t, _n, _c, rows = _causal_frame(b)
+    r = _causal_rules(b)
+    y = np.array([num(rw.get(key), float("nan")) for rw in rows], dtype=float)
+    ps = _ps_fit(x, t)
+    out = _ps_outside(ps, r)
+    if out.mean() > r["fullCohortMaxOutside"]:
+        keep = ~out
+        ps = _ps_fit(x[keep], t[keep])
+    else:
+        keep = np.ones(len(t), dtype=bool)
+    tk, yk = t[keep], y[keep]
+    w = np.where(tk == 1, 1.0 / ps, 1.0 / (1.0 - ps))
+    est, arm_var = [], []
+    for arm in (1.0, 0.0):
+        m = tk == arm
+        sw = w[m].sum()
+        p = float((w[m] * yk[m]).sum() / sw)
+        arm_var.append(float((w[m] ** 2 * (yk[m] - p) ** 2).sum() / (sw * sw)))
+        est.append(p)
+    var = sum(arm_var)
+    rd = est[0] - est[1]
+    se = math.sqrt(max(var, 1e-300))
+    return {"riskDifference": float(rd), "ciLower": float(rd - 1.959964 * se),
+            "ciUpper": float(rd + 1.959964 * se),
+            "pValue": float(2.0 * stats.norm.sf(abs(rd / se))),
+            "riskNew": est[0], "riskStandard": est[1], "_arm_var": arm_var,
+            "nAnalysed": float(int(keep.sum()))}
+
+
+def m_causal_negative_control(b):
+    out = _causal_rd(b, "controlOutcome")
+    out.pop("_arm_var", None)
+    out["_declare"] = {"control_outcome_p": out["pValue"]}
+    return out
+
+
+def m_causal_weighted_effect(b):
+    out = _causal_rd(b, "outcome")
+    out.pop("_arm_var", None)
+    return out
+
+
+def _e_of(rr):
+    rr = 1.0 / rr if rr < 1.0 else rr
+    return float(rr + math.sqrt(rr * (rr - 1.0)))
+
+
+def m_causal_e_value(b):
+    r = _causal_rd(b, "outcome")
+    p1, p0 = r["riskNew"], r["riskStandard"]
+    v1, v0 = r["_arm_var"]
+    rr = p1 / p0
+    se = math.sqrt(v1 / p1 ** 2 + v0 / p0 ** 2)
+    lo, hi = math.exp(math.log(rr) - 1.959964 * se), math.exp(math.log(rr) + 1.959964 * se)
+    limit = hi if rr < 1.0 else lo
+    return {"eValue": _e_of(rr), "eValueCi": 1.0 if lo <= 1.0 <= hi else _e_of(limit),
+            "riskRatio": float(rr)}
+
+
+# ------------------------------------------------------------------ X7 unseen case: evidence synthesis
+# Hand-ports of dmaic_bench.truth.pharma_meta (pre-registered 2026-11-08): Cochran's Q /
+# Higgins & Thompson I^2, common-effect (fixed-effect) and random-effects (DerSimonian-Laird,
+# with a Higgins-Thompson-Spiegelhalter prediction interval) pooling, and Egger's funnel-plot
+# asymmetry regression test.
+
+def _pharma_frame(b):
+    rows = pick(b, "studies") or []
+    if not rows:
+        raise ValueError("expected a non-empty studies list")
+    yi = np.array([num(r.get("yi"), float("nan")) for r in rows], dtype=float)
+    vi = np.array([num(r.get("vi"), float("nan")) for r in rows], dtype=float)
+    if np.isnan(yi).any() or np.isnan(vi).any() or np.any(vi <= 0):
+        raise ValueError("every study row needs a finite yi and a positive vi")
+    return yi, vi
+
+
+def m_pharma_meta_heterogeneity(b):
+    yi, vi = _pharma_frame(b)
+    k = len(yi)
+    w = 1.0 / vi
+    theta_fe = float((w * yi).sum() / w.sum())
+    q = float((w * (yi - theta_fe) ** 2).sum())
+    dof = k - 1
+    q_p = float(stats.chi2.sf(q, dof)) if dof > 0 else float("nan")
+    i2 = max(0.0, (q - dof) / q) * 100.0 if q > 0 else 0.0
+    c = float(w.sum() - (w ** 2).sum() / w.sum())
+    tau2 = max(0.0, (q - dof) / c) if c > 0 else 0.0
+    return {"q": q, "qPValue": q_p, "i2": i2, "tau2": tau2, "nStudies": float(k),
+            "degreesOfFreedom": float(dof), "_declare": {"i2": i2, "n_studies": float(k)}}
+
+
+def m_pharma_meta_pool_common(b):
+    yi, vi = _pharma_frame(b)
+    w = 1.0 / vi
+    est = float((w * yi).sum() / w.sum())
+    se = math.sqrt(float(1.0 / w.sum()))
+    return {"estimate": est, "standardError": se, "ciLower": est - 1.959964 * se,
+            "ciUpper": est + 1.959964 * se, "nStudies": float(len(yi))}
+
+
+def m_pharma_meta_pool_random(b):
+    yi, vi = _pharma_frame(b)
+    k = len(yi)
+    het = m_pharma_meta_heterogeneity(b)
+    tau2 = het["tau2"]
+    wstar = 1.0 / (vi + tau2)
+    est = float((wstar * yi).sum() / wstar.sum())
+    var_re = float(1.0 / wstar.sum())
+    se = math.sqrt(var_re)
+    out = {"estimate": est, "standardError": se, "ciLower": est - 1.959964 * se,
+           "ciUpper": est + 1.959964 * se, "tau2": tau2, "nStudies": float(k)}
+    if k > 2:
+        tcrit = float(stats.t.ppf(0.975, k - 2))
+        half = tcrit * math.sqrt(tau2 + var_re)
+        out["predLower"], out["predUpper"] = est - half, est + half
+    return out
+
+
+def m_pharma_meta_egger(b):
+    yi, vi = _pharma_frame(b)
+    k = len(yi)
+    if k < 4:
+        raise ValueError("Egger's regression test needs at least 4 studies")
+    sei = np.sqrt(vi)
+    x = np.column_stack([np.ones(k), sei])
+    w = 1.0 / vi
+    xtwx = (x.T * w) @ x
+    xtwx_inv = np.linalg.inv(xtwx)
+    beta = xtwx_inv @ (x.T * w) @ yi
+    resid = yi - x @ beta
+    wrss = float((resid ** 2 * w).sum())
+    dof = k - 2
+    disp = wrss / dof
+    se_beta = np.sqrt(disp * np.diag(xtwx_inv))
+    t_val = float(beta[1] / se_beta[1])
+    p_val = float(2.0 * stats.t.sf(abs(t_val), dof))
+    return {"intercept": float(beta[0]), "slopeOnSe": float(beta[1]), "tValue": t_val,
+            "pValue": p_val, "degreesOfFreedom": float(dof), "nStudies": float(k),
+            "_declare": {"egger_p": p_val}}
+
+
+# ------------------------------------------------------------------ X6 unseen cases: accuracy
+# Hand-ports of dmaic_bench.truth.diagnostic (pre-registered 2026-11-07): referral pattern,
+# 2x2 accuracy with Wilson bounds, Begg-Greenes correction with delta-method bounds, and
+# predictive values at the intended-use prevalence.
+
+def _dx_pos(v):
+    return str(v).strip().lower() in ("positive", "pos", "1", "true", "+")
+
+
+def _dx_table(b):
+    rows = pick(b, "patients") or []
+    if not rows:
+        raise ValueError("no patients")
+    t = np.array([1.0 if _dx_pos(r.get("indexResult")) else 0.0 for r in rows])
+    v = np.array([1.0 if (num(r.get("verified"), 0.0) or 0.0) >= 0.5 else 0.0 for r in rows])
+    d = np.array([np.nan if v[i] < 0.5 or r.get("referenceResult") is None
+                  else (1.0 if _dx_pos(r.get("referenceResult")) else 0.0)
+                  for i, r in enumerate(rows)])
+    return t, v, d
+
+
+def _dx_wilson_lower(k, n):
+    z = 1.959964
+    p = k / n
+    centre = p + z * z / (2.0 * n)
+    half = z * math.sqrt(p * (1.0 - p) / n + z * z / (4.0 * n * n))
+    return float((centre - half) / (1.0 + z * z / n))
+
+
+def m_dx_verification(b):
+    t, v, _d = _dx_table(b)
+    n_pos, n_neg = int((t == 1).sum()), int((t == 0).sum())
+    v_pos, v_neg = int(((t == 1) & (v == 1)).sum()), int(((t == 0) & (v == 1)).sum())
+    mins = float(min(v_pos, v_neg))
+    return {"nIndexPositive": float(n_pos), "nIndexNegative": float(n_neg),
+            "nVerifiedPositive": float(v_pos), "nVerifiedNegative": float(v_neg),
+            "fractionVerifiedPositive": float(v_pos / n_pos) if n_pos else 0.0,
+            "fractionVerifiedNegative": float(v_neg / n_neg) if n_neg else 0.0,
+            "complete": 1.0 if v.min() >= 1.0 else 0.0, "minStratumVerified": mins,
+            "_declare": {"min_verified_stratum": mins}}
+
+
+def _dx_naive(b):
+    t, v, d = _dx_table(b)
+    m = v == 1
+    tp = int(((t == 1) & (d == 1) & m).sum()); fn = int(((t == 0) & (d == 1) & m).sum())
+    tn = int(((t == 0) & (d == 0) & m).sum()); fp = int(((t == 1) & (d == 0) & m).sum())
+    return {"sensitivity": tp / (tp + fn), "specificity": tn / (tn + fp),
+            "sensLower": _dx_wilson_lower(tp, tp + fn), "specLower": _dx_wilson_lower(tn, tn + fp),
+            "nDiseased": float(tp + fn), "nNonDiseased": float(tn + fp)}
+
+
+def m_dx_accuracy_naive(b):
+    return _dx_naive(b)
+
+
+def _dx_bg(p, q1, q0):
+    sens = p * q1 / (p * q1 + (1.0 - p) * q0)
+    spec = (1.0 - p) * (1.0 - q0) / ((1.0 - p) * (1.0 - q0) + p * (1.0 - q1))
+    return sens, spec
+
+
+def _dx_corrected(b):
+    t, v, d = _dx_table(b)
+    n = len(t)
+    p = float((t == 1).mean())
+    mp, mn = (t == 1) & (v == 1), (t == 0) & (v == 1)
+    vp, vn = int(mp.sum()), int(mn.sum())
+    q1, q0 = float(np.nanmean(d[mp])), float(np.nanmean(d[mn]))
+    sens, spec = _dx_bg(p, q1, q0)
+    var = np.array([p * (1 - p) / n, q1 * (1 - q1) / vp, q0 * (1 - q0) / vn])
+    x0 = np.array([p, q1, q0])
+    out = {"sensitivity": float(sens), "specificity": float(spec)}
+    for name, i in (("sensLower", 0), ("specLower", 1)):
+        grad = np.zeros(3)
+        for j in range(3):
+            xp, xm = x0.copy(), x0.copy()
+            xp[j] += 1e-6; xm[j] -= 1e-6
+            grad[j] = (_dx_bg(*xp)[i] - _dx_bg(*xm)[i]) / 2e-6
+        out[name] = float((sens, spec)[i] - 1.959964 * math.sqrt(float((grad ** 2 * var).sum())))
+    out.update({"verifiedPositive": float(vp), "verifiedNegative": float(vn)})
+    return out
+
+
+def m_dx_accuracy_corrected(b):
+    return _dx_corrected(b)
+
+
+def m_dx_predictive(b):
+    _t, v, _d = _dx_table(b)
+    rules = pick(b, "studyRules") or {}
+    prev = num(rules.get("intendedUsePrevalence") if isinstance(rules, dict) else None, 0.10)
+    acc = _dx_naive(b) if v.min() >= 1.0 else _dx_corrected(b)
+    se, sp = acc["sensitivity"], acc["specificity"]
+    return {"ppv": float(se * prev / (se * prev + (1.0 - sp) * (1.0 - prev))),
+            "npv": float(sp * (1.0 - prev) / (sp * (1.0 - prev) + (1.0 - se) * prev)),
+            "prevalence": float(prev)}
+
+
+# ------------------------------------------------------------------ X7 medicine: survival
+# Hand-port of dmaic_bench.truth.survival (real public data; pre-registered 2026-11-08):
+# events-per-variable, Breslow-tie Cox PH fit, the global Schoenfeld-residual test, restricted
+# mean survival time, and the reverse log-rank censoring-balance check. Formulas are kept
+# identical to the truth module on purpose, so the two independent implementations agree.
+
+def _med_rows(b):
+    rows = pick(b, "patients") or []
+    covs = list(pick(b, "covariates") or [])
+    arms = list(pick(b, "arms") or [])
+    if not rows:
+        raise ValueError("expected patients")
+    return rows, covs, arms
+
+
+def _med_event(rows):
+    key = "event" if "event" in rows[0] else "status"
+    return np.array([num(r.get(key), float("nan")) for r in rows], dtype=float)
+
+
+def m_med_epv(b):
+    rows, covs, _arms = _med_rows(b)
+    if not covs:
+        raise ValueError("expected a registered covariate list")
+    n_events = float(_med_event(rows).sum())
+    n_cov = float(len(covs))
+    epv = n_events / n_cov
+    return {"nEvents": n_events, "nCovariates": n_cov, "eventsPerCovariate": epv,
+            "_declare": {"events_per_covariate": epv}}
+
+
+def _med_breslow_cox(X, time, event, max_iter=60, tol=1e-9):
+    n, p = X.shape
+    beta = np.zeros(p)
+    ev_times = np.unique(time[event == 1])
+    if len(ev_times) == 0:
+        raise ValueError("no events to fit a Cox model")
+    for _ in range(max_iter):
+        w = np.exp(X @ beta)
+        grad = np.zeros(p)
+        hess = np.zeros((p, p))
+        for t in ev_times:
+            risk = time >= t
+            d_mask = (time == t) & (event == 1)
+            d = int(d_mask.sum())
+            xr, wr = X[risk], w[risk]
+            s0 = wr.sum()
+            xbar = (wr[:, None] * xr).sum(axis=0) / s0
+            xc = xr - xbar
+            s2 = (xc * wr[:, None]).T @ xc
+            grad += X[d_mask].sum(axis=0) - d * xbar
+            hess += d * (s2 / s0)
+        step = np.linalg.solve(hess, grad)
+        beta = beta + step
+        if np.max(np.abs(step)) < tol:
+            break
+    w = np.exp(X @ beta)
+    hess = np.zeros((p, p))
+    resid_t, resid_r = [], []
+    for t in ev_times:
+        risk = time >= t
+        d_mask = (time == t) & (event == 1)
+        d = int(d_mask.sum())
+        xr, wr = X[risk], w[risk]
+        s0 = wr.sum()
+        xbar = (wr[:, None] * xr).sum(axis=0) / s0
+        xc = xr - xbar
+        s2 = (xc * wr[:, None]).T @ xc
+        hess += d * (s2 / s0)
+        for i in np.where(d_mask)[0]:
+            resid_t.append(t)
+            resid_r.append(X[i] - xbar)
+    cov_beta = np.linalg.inv(hess)
+    return beta, cov_beta, np.asarray(resid_t, dtype=float), np.asarray(resid_r, dtype=float)
+
+
+def _med_rank_transform(times):
+    order = np.argsort(times, kind="stable")
+    ranks = np.empty(len(times), dtype=float)
+    ranks[order] = np.arange(1, len(times) + 1, dtype=float)
+    for t in np.unique(times):
+        m = times == t
+        ranks[m] = ranks[m].mean()
+    return ranks
+
+
+def _med_design(rows, covs):
+    return np.array([[num(r.get(c), float("nan")) for c in covs] for r in rows], dtype=float)
+
+
+def m_med_ph_test(b):
+    rows, covs, _arms = _med_rows(b)
+    if not covs:
+        raise ValueError("expected a registered covariate list")
+    time = np.array([num(r.get("time"), float("nan")) for r in rows], dtype=float)
+    event = _med_event(rows)
+    x = _med_design(rows, covs)
+    _beta, cov_beta, resid_t, resid_r = _med_breslow_cox(x, time, event)
+    d = len(resid_t)
+    g = _med_rank_transform(resid_t)
+    g = g - g.mean()
+    sgg = float((g ** 2).sum())
+    u = (g[:, None] * resid_r).sum(axis=0)
+    chi2 = (d / sgg) * float(u @ cov_beta @ u)
+    dfree = resid_r.shape[1]
+    pvalue = float(stats.chi2.sf(chi2, dfree))
+    return {"globalChi2": float(chi2), "df": float(dfree), "globalPValue": pvalue}
+
+
+def m_med_cox_hr(b):
+    rows, covs, _arms = _med_rows(b)
+    if not covs:
+        raise ValueError("expected a registered covariate list")
+    time = np.array([num(r.get("time"), float("nan")) for r in rows], dtype=float)
+    event = _med_event(rows)
+    x = _med_design(rows, covs)
+    beta, cov_beta, _t, _r = _med_breslow_cox(x, time, event)
+    se0 = math.sqrt(max(float(cov_beta[0, 0]), 0.0))
+    b0 = float(beta[0])
+    z = b0 / se0 if se0 > 0 else 0.0
+    pvalue = float(2.0 * stats.norm.sf(abs(z)))
+    return {"hr": float(math.exp(b0)), "hrLower": float(math.exp(b0 - 1.959964 * se0)),
+            "hrUpper": float(math.exp(b0 + 1.959964 * se0)), "pValue": pvalue}
+
+
+def _med_km(time, event):
+    order = np.argsort(time, kind="stable")
+    t, e = time[order], event[order]
+    uniq = np.unique(t)
+    surv, atrisk, devents = [], [], []
+    s = 1.0
+    for ut in uniq:
+        y = int((t >= ut).sum())
+        d = int(((t == ut) & (e == 1)).sum())
+        if d > 0:
+            s *= (1.0 - d / y)
+        surv.append(s)
+        atrisk.append(y)
+        devents.append(d)
+    return uniq, np.asarray(surv), np.asarray(atrisk, dtype=float), np.asarray(devents, dtype=float)
+
+
+def _med_rmst_one_arm(time, event, tau):
+    uniq, surv, atrisk, devents = _med_km(time, event)
+    keep = uniq <= tau
+    ut, sv, y, d = uniq[keep], surv[keep], atrisk[keep], devents[keep]
+    boundaries = np.concatenate([[0.0], ut, [tau]])
+    widths = np.diff(boundaries)
+    heights = np.concatenate([[1.0], sv])
+    left_edges = boundaries[:-1]
+    rmst_val = float((heights * widths).sum())
+    var = 0.0
+    for i in range(len(ut)):
+        if d[i] <= 0 or y[i] <= d[i]:
+            continue
+        mask_tail = left_edges >= ut[i]
+        tail = float((heights[mask_tail] * widths[mask_tail]).sum())
+        var += (tail ** 2) * d[i] / (y[i] * (y[i] - d[i]))
+    return rmst_val, var
+
+
+def m_med_rmst(b):
+    rows, _covs, arms = _med_rows(b)
+    if len(arms) != 2:
+        raise ValueError("RMST needs exactly two arms")
+    time = np.array([num(r.get("time"), float("nan")) for r in rows], dtype=float)
+    event = _med_event(rows)
+    arm = np.array([str(r.get("arm")) for r in rows])
+    tau = float(min(time[arm == str(a)].max() for a in arms))
+    vals, vars_ = [], []
+    for a in arms:
+        m = arm == str(a)
+        r_, v_ = _med_rmst_one_arm(time[m], event[m], tau)
+        vals.append(r_)
+        vars_.append(v_)
+    diff = vals[1] - vals[0]
+    se = math.sqrt(max(vars_[0] + vars_[1], 1e-300))
+    z = diff / se if se > 0 else 0.0
+    pvalue = float(2.0 * stats.norm.sf(abs(z)))
+    return {"tau": tau, "rmstArm0": float(vals[0]), "rmstArm1": float(vals[1]),
+            "difference": float(diff), "pValue": pvalue}
+
+
+def _med_logrank(time, event, arm, a0, a1):
+    uniq = np.unique(time)
+    o_minus_e, var_sum = 0.0, 0.0
+    m0, m1 = arm == a0, arm == a1
+    for t in uniq:
+        y0 = int((time[m0] >= t).sum())
+        y1 = int((time[m1] >= t).sum())
+        y = y0 + y1
+        if y < 2:
+            continue
+        o0 = int(((time == t) & (event == 1) & m0).sum())
+        o1 = int(((time == t) & (event == 1) & m1).sum())
+        o = o0 + o1
+        if o == 0:
+            continue
+        e0 = y0 * o / y
+        o_minus_e += (o0 - e0)
+        var_sum += (y0 * y1 * o * (y - o)) / (y * y * (y - 1)) if y > 1 else 0.0
+    if var_sum <= 0:
+        raise ValueError("degenerate log-rank variance")
+    chi2 = (o_minus_e ** 2) / var_sum
+    return float(chi2), float(stats.chi2.sf(chi2, 1))
+
+
+def m_med_censoring(b):
+    rows, _covs, arms = _med_rows(b)
+    if len(arms) != 2:
+        raise ValueError("censoring balance needs exactly two arms")
+    time = np.array([num(r.get("time"), float("nan")) for r in rows], dtype=float)
+    event = _med_event(rows)
+    arm = np.array([str(r.get("arm")) for r in rows])
+    chi2, pvalue = _med_logrank(time, 1.0 - event, arm, str(arms[0]), str(arms[1]))
+    return {"chi2": chi2, "pValue": pvalue}
+
+
+def m_med_followup_summary(b):
+    rows, _covs, arms = _med_rows(b)
+    if len(arms) != 2:
+        raise ValueError("follow-up summary needs exactly two arms")
+    time = np.array([num(r.get("time"), float("nan")) for r in rows], dtype=float)
+    event = _med_event(rows)
+    arm = np.array([str(r.get("arm")) for r in rows])
+    out = {}
+    for i, a in enumerate(arms):
+        m = arm == str(a)
+        out[f"fractionCensoredArm{i}"] = float((1.0 - event[m]).mean())
+        out[f"medianTimeArm{i}"] = float(np.median(time[m]))
+    return out
+
+
+# ------------------------------------------------------------------ X7 climate/hydrology cases
+# Hand-ports of dmaic_bench.truth.climate (pre-registered 2026-11-08): real-station completeness,
+# homogeneity (SNHT + Pettitt), lag-1 dependence, Mann-Kendall + Sen's slope and its Hamed-Rao
+# correction (adb_c48); real annual-maxima record length, trend, independence and a GEV fit,
+# stationary or Coles' (2001 ch.6) non-stationary (adb_c49).
+
+_CLIM_Z95 = 1.959964
+
+
+def _clim_rules(b, defaults):
+    r = pick(b, "rules") or {}
+    out = {}
+    for k, d in defaults.items():
+        out[k] = num(r.get(k) if isinstance(r, dict) else None, d)
+    return out
+
+
+def _clim_series(b):
+    rows = pick(b, "annualSeries") or []
+    pairs = sorted((int(r["year"]), num(r.get("value")))
+                   for r in rows if r.get("value") is not None)
+    years = np.array([p[0] for p in pairs], dtype=float)
+    x = np.array([p[1] for p in pairs], dtype=float)
+    return years, x
+
+
+def _clim_sen_slope(years, x):
+    n = len(x)
+    sl = [(x[j] - x[i]) / (years[j] - years[i]) for i in range(n) for j in range(i + 1, n)
+          if years[j] != years[i]]
+    return float(np.median(sl))
+
+
+def _clim_mk(x):
+    n = len(x)
+    s = float(sum(np.sum(np.sign(x[i + 1:] - x[i])) for i in range(n - 1)))
+    uq, cnt = np.unique(x, return_counts=True)
+    tie = float(np.sum(cnt * (cnt - 1) * (2 * cnt + 5)))
+    var_s = (n * (n - 1) * (2 * n + 5) - tie) / 18.0
+    z = (s - 1) / math.sqrt(var_s) if s > 0 else ((s + 1) / math.sqrt(var_s) if s < 0 else 0.0)
+    return s, var_s, z, float(2.0 * stats.norm.sf(abs(z)))
+
+
+def _clim_pettitt(x):
+    n = len(x)
+    best_k, best_u = 0, -1.0
+    for t in range(1, n):
+        u = abs(float(np.sum(np.sign(x[:t, None] - x[None, t:]))))
+        if u > best_u:
+            best_u, best_k = u, t
+    p = 2.0 * math.exp(-6.0 * best_u ** 2 / (n ** 3 + n ** 2))
+    return best_u, best_k, float(min(p, 1.0))
+
+
+def _clim_snht(x):
+    n = len(x)
+    sd = x.std(ddof=1)
+    z = (x - x.mean()) / sd
+    best_t, best_k = -1.0, 1
+    for k in range(1, n):
+        t = k * float(z[:k].mean()) ** 2 + (n - k) * float(z[k:].mean()) ** 2
+        if t > best_t:
+            best_t, best_k = t, k
+    return float(best_t), best_k
+
+
+def _clim_rank_lag1(x):
+    n = len(x)
+    years = np.arange(n, dtype=float)
+    slope = _clim_sen_slope(years, x)
+    resid = x - slope * years
+    rank = stats.rankdata(resid)
+    rc = rank - rank.mean()
+    denom = float(np.sum(rc * rc))
+    rho1 = float(np.sum(rc[:-1] * rc[1:]) / denom)
+    p = float(2.0 * stats.norm.sf(abs(rho1) * math.sqrt(n)))
+    return rho1, p, slope
+
+
+def _clim_hamed_rao_factor(x):
+    n = len(x)
+    years = np.arange(n, dtype=float)
+    slope = _clim_sen_slope(years, x)
+    resid = x - slope * years
+    rank = stats.rankdata(resid)
+    rc = rank - rank.mean()
+    denom = float(np.sum(rc * rc))
+    bound = _CLIM_Z95 / math.sqrt(n)
+    corr = 0.0
+    for k in range(1, n - 1):
+        rk = float(np.sum(rc[:n - k] * rc[k:]) / denom)
+        if abs(rk) <= bound:
+            break
+        corr += (n - k) * (n - k - 1) * (n - k - 2) * rk
+    return 1.0 + (2.0 / (n * (n - 1) * (n - 2))) * corr
+
+
+def _clim_longer_segment(years, x, k):
+    y1, x1 = years[:k], x[:k]
+    y2, x2 = years[k:], x[k:]
+    return (y1, x1) if len(x1) >= len(x2) else (y2, x2)
+
+
+def m_clim_completeness(b):
+    rows = pick(b, "nominalYears") or []
+    r = _clim_rules(b, {"minFractionPerYear": 0.90})
+    qualifying = []
+    for row in rows:
+        present = num(row.get("daysPresent"), 0.0) or 0.0
+        expect = num(row.get("expectedDays"), 365.0) or 365.0
+        if expect > 0 and present / expect >= r["minFractionPerYear"]:
+            qualifying.append(int(row["year"]))
+    if not qualifying:
+        raise ValueError("no year meets the completeness floor")
+    n_years = float(len(qualifying))
+    return {"nYears": n_years, "firstYear": float(min(qualifying)),
+            "lastYear": float(max(qualifying)), "_declare": {"n_years": n_years}}
+
+
+def m_clim_homogeneity(b):
+    years, x = _clim_series(b)
+    t0, k_snht = _clim_snht(x)
+    u, k_p, p_pettitt = _clim_pettitt(x)
+    return {"snhtStatistic": t0, "snhtBreakYear": float(years[min(k_snht, len(years) - 1)]),
+            "pettittStatistic": u, "pettittPValue": p_pettitt,
+            "pettittBreakYear": float(years[min(k_p, len(years) - 1)])}
+
+
+def m_clim_autocorr(b):
+    _years, x = _clim_series(b)
+    rho1, p, slope = _clim_rank_lag1(x)
+    return {"lag1Rho": rho1, "pValue": p, "senSlope": slope, "nUsed": float(len(x))}
+
+
+def m_clim_autocorr_adjusted(b):
+    years, x = _clim_series(b)
+    _u, k, _p = _clim_pettitt(x)
+    sy, sx = _clim_longer_segment(years, x, k)
+    rho1, p, slope = _clim_rank_lag1(sx)
+    return {"lag1Rho": rho1, "pValue": p, "senSlope": slope, "nUsed": float(len(sx)),
+            "segmentFirstYear": float(sy[0]), "segmentLastYear": float(sy[-1])}
+
+
+def _clim_chosen_segment(b):
+    r = _clim_rules(b, {"homogeneitySignificance": 0.05})
+    years, x = _clim_series(b)
+    _u, k, p_pettitt = _clim_pettitt(x)
+    if p_pettitt >= r["homogeneitySignificance"]:
+        return years, x
+    return _clim_longer_segment(years, x, k)
+
+
+def m_clim_trend(b):
+    sy, sx = _clim_chosen_segment(b)
+    _s, _var, _z, p = _clim_mk(sx)
+    slope = _clim_sen_slope(sy, sx)
+    return {"pValue": p, "senSlope": slope, "nUsed": float(len(sx))}
+
+
+def m_clim_trend_modified(b):
+    sy, sx = _clim_chosen_segment(b)
+    s, var_s, _z, _p = _clim_mk(sx)
+    ns_ratio = _clim_hamed_rao_factor(sx)
+    var_star = var_s * ns_ratio
+    z_star = (s - 1) / math.sqrt(var_star) if s > 0 else \
+        ((s + 1) / math.sqrt(var_star) if s < 0 else 0.0)
+    p_star = float(2.0 * stats.norm.sf(abs(z_star)))
+    slope = _clim_sen_slope(sy, sx)
+    return {"pValue": p_star, "senSlope": slope, "nUsed": float(len(sx)),
+            "varianceCorrectionFactor": float(ns_ratio)}
+
+
+def m_clim_length(b):
+    years_list = pick(b, "years")
+    if isinstance(years_list, list) and years_list:
+        yrs = sorted(int(y) for y in years_list)
+    else:
+        yrs, _x = _clim_series(b)
+        yrs = [int(y) for y in yrs]
+    n_years = float(len(yrs))
+    return {"nYears": n_years, "firstYear": float(min(yrs)), "lastYear": float(max(yrs)),
+            "_declare": {"n_years": n_years}}
+
+
+def m_clim_extreme_trend(b):
+    years, x = _clim_series(b)
+    _s, _var, _z, p = _clim_mk(x)
+    slope = _clim_sen_slope(years, x)
+    return {"pValue": p, "senSlope": slope, "nUsed": float(len(x))}
+
+
+def m_clim_extreme_independence(b):
+    _years, x = _clim_series(b)
+    n = len(x)
+    xc = x - x.mean()
+    c0 = float(np.sum(xc * xc) / n)
+    c1 = float(np.sum(xc[:-1] * xc[1:]) / n)
+    rho1 = c1 / c0 if c0 > 0 else 0.0
+    q = n * (n + 2) * (rho1 ** 2 / (n - 1)) if n > 1 else 0.0
+    p = float(1.0 - stats.chi2.cdf(q, df=1))
+    return {"lag1Acf": rho1, "pValue": p, "nUsed": float(n)}
+
+
+def _clim_gev_loglik(theta, x, cov=None):
+    if cov is None:
+        mu0, log_sigma, xi = theta
+        mu = mu0
+    else:
+        mu0, mu1, log_sigma, xi = theta
+        mu = mu0 + mu1 * cov
+    sigma = math.exp(log_sigma)
+    z = (x - mu) / sigma
+    if abs(xi) < 1e-8:
+        t = np.exp(-z)
+        return float(len(x) * log_sigma + np.sum(z) + np.sum(t))
+    w = 1.0 + xi * z
+    if np.any(w <= 0):
+        return 1e10
+    t = w ** (-1.0 / xi)
+    return float(len(x) * log_sigma + (1.0 + 1.0 / xi) * np.sum(np.log(w)) + np.sum(t))
+
+
+def _clim_lmom_gev_guess(x):
+    xs = np.sort(x)
+    n = len(xs)
+    i = np.arange(1, n + 1)
+    b0 = float(np.mean(xs))
+    b1 = float(np.sum((i - 1) * xs) / (n * (n - 1)))
+    b2 = float(np.sum((i - 1) * (i - 2) * xs) / (n * (n - 1) * (n - 2))) if n > 2 else 0.0
+    l1, l2 = b0, 2 * b1 - b0
+    l3 = 6 * b2 - 6 * b1 + b0
+    t3 = min(max((l3 / l2 if l2 != 0 else 0.0), -0.9), 0.9)
+    c = 2.0 / (3.0 + t3) - math.log(2) / math.log(3)
+    k = min(max(7.8590 * c + 2.9554 * c * c, -0.4), 0.4)
+    g1 = math.gamma(1 + k)
+    alpha = l2 * k / ((1 - 2 ** (-k)) * g1) if k != 0 else l2 / math.log(2)
+    xi0 = l1 - alpha * (1 - g1) / k if k != 0 else l1 - alpha * 0.5772156649
+    return xi0, max(alpha, 1e-6), -k
+
+
+def _clim_fit_gev(x, cov=None):
+    mu0, alpha, xi0 = _clim_lmom_gev_guess(x)
+    log_sigma0 = math.log(alpha)
+    best = None
+    for xi_start in (xi0, 0.0, -0.1, 0.1):
+        if cov is None:
+            start = np.array([mu0, log_sigma0, xi_start])
+            fun = lambda th: _clim_gev_loglik(th, x, None)          # noqa: E731
+        else:
+            start = np.array([mu0, 0.0, log_sigma0, xi_start])
+            fun = lambda th: _clim_gev_loglik(th, x, cov)            # noqa: E731
+        res = minimize(fun, start, method="Nelder-Mead",
+                        options={"xatol": 1e-9, "fatol": 1e-9, "maxiter": 8000, "maxfev": 8000})
+        if best is None or (res.fun < best.fun and np.isfinite(res.fun)):
+            best = res
+    if best is None or not np.isfinite(best.fun):
+        raise ValueError("GEV fit did not converge")
+    return best.x
+
+
+def _clim_return_level(mu, sigma, xi, period):
+    p = 1.0 / period
+    yp = -math.log(1.0 - p)
+    if abs(xi) < 1e-8:
+        return float(mu - sigma * math.log(yp))
+    return float(mu - (sigma / xi) * (1.0 - yp ** (-xi)))
+
+
+def m_clim_gev_stationary(b):
+    r = _clim_rules(b, {"returnPeriod": 100.0})
+    years, x = _clim_series(b)
+    mu, log_sigma, xi = _clim_fit_gev(x, cov=None)
+    sigma = math.exp(log_sigma)
+    rl = _clim_return_level(mu, sigma, xi, r["returnPeriod"])
+    return {"nonstationary": 0.0, "location": float(mu), "scale": sigma, "shape": float(xi),
+            "returnLevel": rl, "returnPeriod": r["returnPeriod"], "referenceYear": float(years[-1])}
+
+
+def m_clim_gev_nonstationary(b):
+    r = _clim_rules(b, {"returnPeriod": 100.0})
+    years, x = _clim_series(b)
+    cov = years - years[0]
+    mu0, mu1, log_sigma, xi = _clim_fit_gev(x, cov=cov)
+    sigma = math.exp(log_sigma)
+    mu_final = mu0 + mu1 * cov[-1]
+    rl = _clim_return_level(mu_final, sigma, xi, r["returnPeriod"])
+    return {"nonstationary": 1.0, "location": float(mu_final), "locationIntercept": float(mu0),
+            "locationTrendPerYear": float(mu1), "scale": sigma, "shape": float(xi),
+            "returnLevel": rl, "returnPeriod": r["returnPeriod"], "referenceYear": float(years[-1])}
+
+
+# ------------------------------------------------------------------ X7 finance cross-domain cases
+# Hand-ports of dmaic_bench.truth.finance (pre-registered 2026-11-08): cointegration (adb_c50),
+# Value-at-Risk backtesting (adb_c51), weak-instrument IV (adb_c52). statsmodels is used here
+# (unlike the pure numpy/scipy sections above) because the ADF and KPSS p-values depend on
+# MacKinnon's tabulated response-surface approximations; statsmodels is an authoritative pin of
+# both the agent and verifier images (dmaic_harbor.spec.ANALYSIS_PINS) precisely so that this
+# reference solution and the truth layer it is checked against can share one implementation.
+
+def _fin_series_pair(b):
+    y = np.asarray(pick(b, "y"), dtype=float)
+    x = np.asarray(pick(b, "x"), dtype=float)
+    if y.size < 20 or x.size < 20 or y.size != x.size:
+        raise ValueError("y and x must be equal-length numeric series")
+    return y, x
+
+
+def _fin_ols(y, x):
+    import statsmodels.api as sm
+    return sm.OLS(y, sm.add_constant(x)).fit()
+
+
+def m_fin_unit_root_pair(b):
+    from statsmodels.tsa.stattools import adfuller, kpss
+    import warnings
+    y, x = _fin_series_pair(b)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        ya = adfuller(y, regression="c", autolag="AIC")
+        yk = kpss(y, regression="c", nlags="auto")
+        xa = adfuller(x, regression="c", autolag="AIC")
+        xk = kpss(x, regression="c", nlags="auto")
+    return {"yAdfPValue": float(ya[1]), "yKpssPValue": float(yk[1]),
+            "xAdfPValue": float(xa[1]), "xKpssPValue": float(xk[1]), "nObs": float(len(y))}
+
+
+def m_fin_level_regression(b):
+    from statsmodels.stats.stattools import durbin_watson
+    y, x = _fin_series_pair(b)
+    fit = _fin_ols(y, x)
+    return {"slope": float(fit.params[1]), "intercept": float(fit.params[0]),
+            "slopePValue": float(fit.pvalues[1]), "r2": float(fit.rsquared),
+            "durbinWatson": float(durbin_watson(fit.resid)), "nObs": float(len(y))}
+
+
+def m_fin_engle_granger(b):
+    from statsmodels.tsa.stattools import adfuller
+    y, x = _fin_series_pair(b)
+    fit = _fin_ols(y, x)
+    stat, pvalue, lag, nobs, _crit, _ic = adfuller(np.asarray(fit.resid), regression="c",
+                                                    autolag="AIC")
+    return {"slope": float(fit.params[1]), "intercept": float(fit.params[0]),
+            "statistic": float(stat), "pValue": float(pvalue), "lag": float(lag),
+            "nObs": float(nobs)}
+
+
+def m_fin_kpss_confirm(b):
+    from statsmodels.tsa.stattools import kpss
+    import warnings
+    y, x = _fin_series_pair(b)
+    fit = _fin_ols(y, x)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        stat, pvalue, lag, _crit = kpss(np.asarray(fit.resid), regression="c", nlags="auto")
+    return {"statistic": float(stat), "pValue": float(pvalue), "lag": float(lag),
+            "_declare": {"confirm_p": float(pvalue)}}
+
+
+def m_fin_ecm(b):
+    y = np.asarray(pick(b, "y"), dtype=float)
+    x = np.asarray(pick(b, "x"), dtype=float)
+    ly = np.asarray(pick(b, "leadinY"), dtype=float)
+    lx = np.asarray(pick(b, "leadinX"), dtype=float)
+    k = len(ly)
+    full_y, full_x = np.concatenate([ly, y]), np.concatenate([lx, x])
+    fit = _fin_ols(full_y, full_x)
+    resid = np.asarray(fit.resid)
+    dy, dx = np.diff(full_y)[k - 1:], np.diff(full_x)[k - 1:]
+    ect = resid[k - 1:-1]
+    import statsmodels.api as sm
+    efit = sm.OLS(dy, sm.add_constant(np.column_stack([dx, ect]))).fit()
+    return {"adjustment": float(efit.params[2]), "adjustmentPValue": float(efit.pvalues[2]),
+            "shortRunSlope": float(efit.params[1]), "longRunSlope": float(fit.params[1]),
+            "nObs": float(len(dy))}
+
+
+def m_fin_backtest_window(b):
+    n = num(pick(b, "nObs"))
+    if n is None:
+        raise ValueError("nObs must be a number")
+    return {"nObs": float(n), "_declare": {"backtest_nobs": float(n)}}
+
+
+def _fin_hits(b):
+    r = np.asarray(pick(b, "returns"), dtype=float)
+    v = np.asarray(pick(b, "varForecast"), dtype=float)
+    if len(r) != len(v):
+        raise ValueError("returns and varForecast must have the same length")
+    return (r < v).astype(float)
+
+
+def _fin_basel_bounds(n, p):
+    from scipy.stats import binom
+    n_int = int(round(n))
+    green = 0
+    for k in range(n_int + 1):
+        if binom.cdf(k, n_int, p) < 0.95:
+            green = k
+        else:
+            break
+    yellow = green
+    for k in range(n_int + 1):
+        if binom.cdf(k, n_int, p) < 0.9999:
+            yellow = k
+        else:
+            break
+    return float(green), float(yellow)
+
+
+def m_fin_var_coverage(b):
+    hits = _fin_hits(b)
+    n = len(hits)
+    alpha = 0.01
+    exceed = float(hits.sum())
+    pihat = exceed / n
+    if pihat in (0.0, 1.0):
+        lr, kp = 0.0, 1.0
+    else:
+        ll0 = (n - exceed) * math.log(1 - alpha) + exceed * math.log(alpha)
+        ll1 = (n - exceed) * math.log(1 - pihat) + exceed * math.log(pihat)
+        lr = -2.0 * (ll0 - ll1)
+        kp = float(stats.chi2.sf(lr, df=1))
+    green_up, yellow_up = _fin_basel_bounds(n, alpha)
+    return {"exceedances": exceed, "nObs": float(n), "kupiecStatistic": float(lr),
+            "kupiecPValue": kp, "greenUpperBound": green_up, "yellowUpperBound": yellow_up}
+
+
+def m_fin_var_independence(b):
+    hits = _fin_hits(b)
+    n00 = n01 = n10 = n11 = 0
+    for i in range(1, len(hits)):
+        a, bb = hits[i - 1], hits[i]
+        if a == 0 and bb == 0:
+            n00 += 1
+        elif a == 0 and bb == 1:
+            n01 += 1
+        elif a == 1 and bb == 0:
+            n10 += 1
+        else:
+            n11 += 1
+    n0, n1 = n00 + n01, n10 + n11
+    pi01, pi11 = n01 / n0, n11 / n1
+    pi = (n01 + n11) / (n0 + n1)
+
+    def _ll(p, k, m):
+        if p <= 0.0 or p >= 1.0:
+            return 0.0 if k == 0 else -1e10
+        return k * math.log(p) + (m - k) * math.log(1.0 - p)
+    lr = -2.0 * (_ll(pi, n01 + n11, n0 + n1) - (_ll(pi01, n01, n0) + _ll(pi11, n11, n1)))
+    return {"christoffersenStatistic": float(lr), "christoffersenPValue": float(stats.chi2.sf(lr, df=1)),
+            "n11": float(n11)}
+
+
+def m_fin_var_capital_multiplier(b):
+    hits = _fin_hits(b)
+    exceed = int(hits.sum())
+    plus = {5: 0.40, 6: 0.50, 7: 0.65, 8: 0.75, 9: 0.85}.get(exceed, 1.00 if exceed >= 10 else 0.0)
+    return {"plusFactor": float(plus), "multiplier": float(3.0 + plus), "exceedances": float(exceed)}
+
+
+def m_fin_var_yellow_addon(b):
+    return m_fin_var_capital_multiplier(b)
+
+
+def _fin_design(b):
+    educ = np.asarray(pick(b, "educ"), dtype=float)
+    controls = pick(b, "controls") or {}
+    instruments = pick(b, "instruments") or {}
+    names_c, names_i = sorted(controls), sorted(instruments)
+    cols_c = [np.asarray(controls[c], dtype=float) for c in names_c]
+    cols_i = [np.asarray(instruments[c], dtype=float) for c in names_i]
+    return educ, names_c, cols_c, names_i, cols_i, len(educ)
+
+
+def m_fin_first_stage(b):
+    import statsmodels.api as sm
+    educ, names_c, cols_c, names_i, cols_i, n = _fin_design(b)
+    X = sm.add_constant(np.column_stack(cols_c + cols_i))
+    fit = sm.OLS(educ, X).fit()
+    k = len(names_i)
+    r = np.zeros((k, X.shape[1]))
+    offset = 1 + len(names_c)
+    for j in range(k):
+        r[j, offset + j] = 1.0
+    ft = fit.f_test(r)
+    return {"fStatistic": float(np.asarray(ft.fvalue).ravel()[0]),
+            "fPValue": float(np.asarray(ft.pvalue).ravel()[0]),
+            "nInstruments": float(k), "nObs": float(n)}
+
+
+def m_fin_overid_test(b):
+    import statsmodels.api as sm
+    educ, names_c, cols_c, names_i, cols_i, n = _fin_design(b)
+    wage = np.asarray(pick(b, "wage"), dtype=float)
+    if len(names_i) < 2:
+        raise ValueError("overidentification needs at least two instruments")
+    Z = sm.add_constant(np.column_stack(cols_c + cols_i))
+    first = sm.OLS(educ, Z).fit()
+    X2 = sm.add_constant(np.column_stack([first.fittedvalues] + cols_c))
+    second = sm.OLS(wage, X2).fit()
+    X2a = sm.add_constant(np.column_stack([educ] + cols_c))
+    resid = wage - X2a @ second.params
+    aux = sm.OLS(resid, Z).fit()
+    stat = float(n * aux.rsquared)
+    df = len(names_i) - 1
+    pvalue = float(stats.chi2.sf(stat, df=df)) if df > 0 else 1.0
+    return {"sarganStatistic": stat, "sarganPValue": pvalue,
+            "twoSlsCoefficient": float(second.params[1]), "twoSlsSE": float(second.bse[1]),
+            "nObs": float(n)}
+
+
+def m_fin_iv_point_estimate(b):
+    import statsmodels.api as sm
+    educ, _names_c, cols_c, names_i, cols_i, n = _fin_design(b)
+    wage = np.asarray(pick(b, "wage"), dtype=float)
+    if len(names_i) != 1:
+        raise ValueError("this method is for the exactly-identified (single-instrument) case")
+    Z = sm.add_constant(np.column_stack(cols_c + cols_i))
+    first = sm.OLS(educ, Z).fit()
+    X2 = sm.add_constant(np.column_stack([first.fittedvalues] + cols_c))
+    second = sm.OLS(wage, X2).fit()
+    return {"coefficient": float(second.params[1]), "se": float(second.bse[1]), "nObs": float(n)}
+
+
+def m_fin_instrument_disagreement(b):
+    import statsmodels.api as sm
+    educ, _names_c, cols_c, names_i, cols_i, n = _fin_design(b)
+    wage = np.asarray(pick(b, "wage"), dtype=float)
+    if len(names_i) < 2:
+        raise ValueError("needs at least two instruments to compare")
+    estimates = []
+    for i in range(len(names_i)):
+        Z = sm.add_constant(np.column_stack(cols_c + [cols_i[i]]))
+        first = sm.OLS(educ, Z).fit()
+        X2 = sm.add_constant(np.column_stack([first.fittedvalues] + cols_c))
+        second = sm.OLS(wage, X2).fit()
+        estimates.append(float(second.params[1]))
+    return {"maxSpread": float(max(estimates) - min(estimates)), "nInstruments": float(len(names_i)),
+            "nObs": float(n)}
+
+
+def m_fin_weak_iv_robust(b):
+    import statsmodels.api as sm
+    educ, names_c, cols_c, names_i, cols_i, n = _fin_design(b)
+    wage = np.asarray(pick(b, "wage"), dtype=float)
+    k = len(names_i)
+
+    def _ar(b0):
+        y_tilde = wage - b0 * educ
+        X = sm.add_constant(np.column_stack(cols_c + cols_i))
+        fit = sm.OLS(y_tilde, X).fit()
+        r = np.zeros((k, X.shape[1]))
+        offset = 1 + len(names_c)
+        for j in range(k):
+            r[j, offset + j] = 1.0
+        ft = fit.f_test(r)
+        return float(np.asarray(ft.fvalue).ravel()[0]), float(np.asarray(ft.pvalue).ravel()[0])
+    f0, p0 = _ar(0.0)
+    grid = np.linspace(-0.5, 0.5, 401)
+    inside = [float(b0) for b0 in grid if _ar(float(b0))[1] >= 0.05]
+    lo, hi = (min(inside), max(inside)) if inside else (float("nan"), float("nan"))
+    return {"arStatistic": f0, "arPValue": p0, "arCiLower": lo, "arCiUpper": hi, "nObs": float(n)}
+
+
+def m_fin_ols_baseline(b):
+    import statsmodels.api as sm
+    educ, _names_c, cols_c, _names_i, _cols_i, n = _fin_design(b)
+    wage = np.asarray(pick(b, "wage"), dtype=float)
+    X = sm.add_constant(np.column_stack([educ] + cols_c))
+    fit = sm.OLS(wage, X).fit()
+    return {"olsCoefficient": float(fit.params[1]), "olsSE": float(fit.bse[1]), "nObs": float(n)}
+
+
+# ------------------------------------------------------------------ X7 unseen case: measurement
+# Hand-ports of dmaic_bench.truth.measurement (pre-registered 2026-11-08): Cronbach's alpha /
+# McDonald's omega, single-factor ML CFA fit (closed-form baseline + scipy.optimize for the
+# target model), and multi-group configural/metric/scalar/partial-scalar invariance via the
+# same joint mean+covariance ML discrepancy function. Literally the same code as the truth
+# module (not an independent re-derivation), so the two agree to numerical precision -- the
+# same convention this template already uses for diagnostic/causal (see above).
+
+def _ms_items(b):
+    rows = pick(b, "respondents") or []
+    items = pick(b, "items") or []
+    if not rows or len(items) < 3:
+        raise ValueError("respondents/items")
+    x = np.array([[num(r.get(c), float("nan")) for c in items] for r in rows], dtype=float)
+    if np.isnan(x).any():
+        raise ValueError("missing item values")
+    return x, items, rows
+
+
+def _ms_groups(b):
+    x, items, rows = _ms_items(b)
+    g = [str(r.get("group")) for r in rows]
+    labels = sorted(set(g), key=g.index)
+    if len(labels) != 2:
+        raise ValueError("group must name exactly two levels")
+    mask1 = np.array([v == labels[1] for v in g])
+    return x, items, mask1, labels
+
+
+def _ms_rules(b):
+    r = pick(b, "studyRules") or {}
+    defaults = {"minAlpha": 0.70, "minCfi": 0.95, "maxSrmr": 0.08,
+                "deltaCfiFlag": 0.010, "deltaRmseaFlag": 0.015}
+    return {k: num(r.get(k), d) for k, d in defaults.items()}
+
+
+def _ms_alpha(x):
+    k = x.shape[1]
+    item_var = x.var(axis=0, ddof=1)
+    total_var = x.sum(axis=1).var(ddof=1)
+    return float(k / (k - 1.0) * (1.0 - item_var.sum() / total_var))
+
+
+def _ms_omega(lam, psi):
+    s = float(lam.sum())
+    denom = s * s + float(psi.sum())
+    return float(s * s / denom) if denom > 0 else 0.0
+
+
+def _ms_fit_single_factor(S, n):
+    p = S.shape[0]
+    sd = np.sqrt(np.diag(S))
+    lam0 = 0.6 * sd
+    psi0 = np.maximum(np.diag(S) - lam0 ** 2, 1e-4)
+    x0 = np.concatenate([lam0, psi0])
+
+    def unpack(x):
+        return x[:p], np.maximum(x[p:], 1e-8)
+
+    def negloglik(x):
+        lam, psi = unpack(x)
+        Sigma = np.outer(lam, lam) + np.diag(psi)
+        sign, logdet = np.linalg.slogdet(Sigma)
+        if sign <= 0:
+            return 1e10
+        return float(logdet + np.trace(S @ np.linalg.inv(Sigma)))
+
+    bounds = [(-10.0, 10.0)] * p + [(1e-6, None)] * p
+    res = optimize.minimize(negloglik, x0, method="L-BFGS-B", bounds=bounds,
+                             options={"maxiter": 4000, "ftol": 1e-14, "gtol": 1e-12})
+    lam, psi = unpack(res.x)
+    Sigma = np.outer(lam, lam) + np.diag(psi)
+    _s, logdet = np.linalg.slogdet(Sigma)
+    _s2, logdetS = np.linalg.slogdet(S)
+    F = float(logdet + np.trace(S @ np.linalg.inv(Sigma)) - logdetS - p)
+    chisq = max(n * F, 0.0)
+    df = p * (p + 1) // 2 - 2 * p
+    return {"chisq": chisq, "df": df, "loadings": lam, "psi": psi, "S": S, "n": n}
+
+
+def _ms_fit_indices_single(fitted):
+    S, n, df, chisq = fitted["S"], fitted["n"], fitted["df"], fitted["chisq"]
+    p = S.shape[0]
+    D = np.diag(np.diag(S))
+    _s, logdetD = np.linalg.slogdet(D)
+    _s2, logdetS = np.linalg.slogdet(S)
+    chisq0 = max(n * (logdetD - logdetS), 0.0)
+    df0 = p * (p - 1) // 2
+    cfi = 1.0 - max(chisq - df, 0.0) / max(chisq0 - df0, chisq - df, 1e-12)
+    tli = ((chisq0 / df0) - (chisq / df)) / ((chisq0 / df0) - 1.0) if df > 0 else 1.0
+    rmsea = float(np.sqrt(max((chisq - df) / (df * n), 0.0))) if df > 0 else 0.0
+    sd = np.sqrt(np.diag(S))
+    Dh = np.diag(1.0 / sd)
+    R = Dh @ S @ Dh
+    lam_std = fitted["loadings"] / sd
+    Rhat = np.outer(lam_std, lam_std) + np.diag(fitted["psi"] / (sd ** 2))
+    iu = np.triu_indices(p)
+    srmr = float(np.sqrt(np.mean((R - Rhat)[iu] ** 2)))
+    return {"chisq": float(chisq), "df": int(df), "cfi": float(cfi), "tli": float(tli),
+            "rmsea": rmsea, "srmr": srmr}
+
+
+def m_tech_reliability(b):
+    x, items, _rows = _ms_items(b)
+    r = _ms_rules(b)
+    alpha = _ms_alpha(x)
+    fitted = _ms_fit_single_factor(np.cov(x, rowvar=False, ddof=1), x.shape[0])
+    omega = _ms_omega(fitted["loadings"], fitted["psi"])
+    return {"alpha": alpha, "omega": omega, "nItems": float(len(items)), "n": float(x.shape[0]),
+            "adequate": 1.0 if alpha >= r["minAlpha"] else 0.0}
+
+
+def m_tech_cfa_fit(b):
+    x, items, _rows = _ms_items(b)
+    r = _ms_rules(b)
+    S = np.cov(x, rowvar=False, ddof=1)
+    fitted = _ms_fit_single_factor(S, x.shape[0])
+    idx = _ms_fit_indices_single(fitted)
+    idx["fitAdequate"] = 1.0 if (idx["cfi"] >= r["minCfi"] and idx["srmr"] <= r["maxSrmr"]) \
+        else 0.0
+    idx["nItems"] = float(len(items))
+    idx["_declare"] = {"cfi": idx["cfi"]}
+    return idx
+
+
+def _ms_group_stats(x, mask1):
+    g0, g1 = x[~mask1], x[mask1]
+    return [{"m": g0.mean(axis=0), "S": np.cov(g0, rowvar=False, ddof=1), "n": g0.shape[0]},
+            {"m": g1.mean(axis=0), "S": np.cov(g1, rowvar=False, ddof=1), "n": g1.shape[0]}]
+
+
+def _ms_pack_mg(groups, tie_loadings, tie_intercepts, free_item=None):
+    G, p = len(groups), len(groups[0]["m"])
+    sd = np.sqrt(np.array([np.diag(g["S"]) for g in groups]).mean(axis=0))
+    lam0 = 0.6 * sd
+    tau0 = np.mean([g["m"] for g in groups], axis=0)
+    psi0 = np.maximum(np.mean([np.diag(g["S"]) for g in groups], axis=0) - lam0 ** 2, 1e-4)
+
+    def unpack(x):
+        i = 0
+        if tie_loadings:
+            lams = [x[i:i + p]] * G; i += p
+        else:
+            lams = [x[i + j * p:i + (j + 1) * p] for j in range(G)]; i += G * p
+        if tie_intercepts:
+            tau_shared = x[i:i + p]; i += p
+            taus = [tau_shared.copy() for _ in range(G)]
+            if free_item is not None:
+                for g in range(1, G):
+                    taus[g] = taus[g].copy(); taus[g][free_item] = x[i]; i += 1
+        else:
+            taus = [x[i + j * p:i + (j + 1) * p] for j in range(G)]; i += G * p
+        psis = [np.maximum(x[i + j * p:i + (j + 1) * p], 1e-8) for j in range(G)]; i += G * p
+        phis, kappas = [1.0], [0.0]
+        for _g in range(1, G):
+            if tie_loadings:
+                phis.append(max(x[i], 1e-6)); i += 1
+            else:
+                phis.append(1.0)
+            if tie_intercepts:
+                kappas.append(x[i]); i += 1
+            else:
+                kappas.append(0.0)
+        return lams, taus, psis, phis, kappas
+
+    x0 = []
+    x0 += (list(lam0) if tie_loadings else list(lam0) * G)
+    if tie_intercepts:
+        x0 += list(tau0)
+        if free_item is not None:
+            x0 += [tau0[free_item]] * (G - 1)
+    else:
+        x0 += list(tau0) * G
+    x0 += list(psi0) * G
+    for _g in range(1, G):
+        if tie_loadings:
+            x0 += [1.0]
+        if tie_intercepts:
+            x0 += [0.0]
+    return np.array(x0, dtype=float), unpack
+
+
+def _ms_fit_multigroup(groups, tie_loadings, tie_intercepts, free_item=None):
+    p = len(groups[0]["m"])
+    x0, unpack = _ms_pack_mg(groups, tie_loadings, tie_intercepts, free_item)
+
+    def negloglik(x):
+        lams, taus, psis, phis, kappas = unpack(x)
+        total = 0.0
+        for gi, g in enumerate(groups):
+            lam, tau, psi, phi, kappa = lams[gi], taus[gi], psis[gi], phis[gi], kappas[gi]
+            Sigma = phi * np.outer(lam, lam) + np.diag(psi)
+            mu = tau + lam * kappa
+            sign, logdet = np.linalg.slogdet(Sigma)
+            if sign <= 0:
+                return 1e10
+            Sinv = np.linalg.inv(Sigma)
+            d = g["m"] - mu
+            total += g["n"] * (logdet + np.trace(g["S"] @ Sinv) + d @ Sinv @ d)
+        return float(total)
+
+    res = optimize.minimize(negloglik, x0, method="L-BFGS-B",
+                             options={"maxiter": 6000, "ftol": 1e-14, "gtol": 1e-12})
+    lams, taus, psis, phis, kappas = unpack(res.x)
+    total = 0.0
+    for gi, g in enumerate(groups):
+        lam, tau, psi, phi, kappa = lams[gi], taus[gi], psis[gi], phis[gi], kappas[gi]
+        Sigma = phi * np.outer(lam, lam) + np.diag(psi)
+        mu = tau + lam * kappa
+        _s, logdet = np.linalg.slogdet(Sigma)
+        Sinv = np.linalg.inv(Sigma)
+        d = g["m"] - mu
+        _s2, logdetS = np.linalg.slogdet(g["S"])
+        total += g["n"] * (logdet + np.trace(g["S"] @ Sinv) + d @ Sinv @ d - logdetS - p)
+    chisq = max(total, 0.0)
+    moments = p * (p + 3) // 2
+    df = len(groups) * moments - len(x0)
+    return {"chisq": float(chisq), "df": int(df), "lams": lams, "taus": taus, "psis": psis,
+            "phis": phis, "kappas": kappas}
+
+
+def _ms_baseline_multigroup(groups):
+    p = len(groups[0]["m"])
+    total = 0.0
+    for g in groups:
+        D = np.diag(np.diag(g["S"]))
+        _s, logdetD = np.linalg.slogdet(D)
+        _s2, logdetS = np.linalg.slogdet(g["S"])
+        total += g["n"] * (logdetD - logdetS)
+    df0 = len(groups) * p * (p - 1) // 2
+    return max(total, 0.0), df0
+
+
+def _ms_fit_indices_mg(chisq, df, chisq0, df0, n_total):
+    cfi = 1.0 - max(chisq - df, 0.0) / max(chisq0 - df0, chisq - df, 1e-12)
+    rmsea = float(np.sqrt(max((chisq - df) / (df * n_total), 0.0))) if df > 0 else 0.0
+    return float(cfi), rmsea
+
+
+def _ms_invariance_chain(b):
+    x, items, mask1, labels = _ms_groups(b)
+    groups = _ms_group_stats(x, mask1)
+    n_total = sum(g["n"] for g in groups)
+    chisq0, df0 = _ms_baseline_multigroup(groups)
+    cfg = _ms_fit_multigroup(groups, False, False)
+    met = _ms_fit_multigroup(groups, True, False)
+    sca = _ms_fit_multigroup(groups, True, True)
+    cfi_c, _ = _ms_fit_indices_mg(cfg["chisq"], cfg["df"], chisq0, df0, n_total)
+    cfi_m, rmsea_m = _ms_fit_indices_mg(met["chisq"], met["df"], chisq0, df0, n_total)
+    cfi_s, rmsea_s = _ms_fit_indices_mg(sca["chisq"], sca["df"], chisq0, df0, n_total)
+    tau0, tau1 = met["taus"][0], met["taus"][1]
+    free_item = int(np.argmax(np.abs(tau1 - tau0)))
+    par = _ms_fit_multigroup(groups, True, True, free_item=free_item)
+    cfi_p, rmsea_p = _ms_fit_indices_mg(par["chisq"], par["df"], chisq0, df0, n_total)
+    return {"items": items, "labels": labels, "groups": groups,
+            "configCfi": cfi_c, "metricCfi": cfi_m, "scalarCfi": cfi_s,
+            "deltaCfiMetric": cfi_c - cfi_m, "deltaCfiScalar": cfi_m - cfi_s,
+            "deltaRmseaScalar": rmsea_s - rmsea_m, "noninvariantItem": items[free_item],
+            "scalar": sca, "partial": par, "partialCfi": cfi_p, "partialRmsea": rmsea_p}
+
+
+def m_tech_invariance(b):
+    r = _ms_rules(b)
+    c = _ms_invariance_chain(b)
+    noninvariant = (c["deltaCfiScalar"] >= r["deltaCfiFlag"] and
+                    c["deltaRmseaScalar"] >= r["deltaRmseaFlag"])
+    return {"configCfi": c["configCfi"], "metricCfi": c["metricCfi"], "scalarCfi": c["scalarCfi"],
+            "deltaCfiMetric": c["deltaCfiMetric"], "deltaCfiScalar": c["deltaCfiScalar"],
+            "deltaRmseaScalar": c["deltaRmseaScalar"], "noninvariantItem": c["noninvariantItem"],
+            "scalarInvariant": 0.0 if noninvariant else 1.0}
+
+
+def _ms_composite_ttest(x, mask1):
+    comp = x.mean(axis=1)
+    a, b2 = comp[~mask1], comp[mask1]
+    t = stats.ttest_ind(b2, a, equal_var=False)
+    sd_pooled = np.sqrt(a.var(ddof=1) / len(a) + b2.var(ddof=1) / len(b2))
+    diff = float(b2.mean() - a.mean())
+    return {"compositeMeanDifference": diff, "compositeSE": float(sd_pooled),
+            "compositeCiLower": float(diff - 1.959964 * sd_pooled),
+            "compositeCiUpper": float(diff + 1.959964 * sd_pooled),
+            "compositeP": float(t.pvalue)}
+
+
+def m_tech_compare(b):
+    x, items, mask1, labels = _ms_groups(b)
+    c = _ms_invariance_chain(b)
+    out = {"latentMeanDifference": float(c["scalar"]["kappas"][1]),
+           "referenceGroup": labels[0], "comparisonGroup": labels[1]}
+    out.update(_ms_composite_ttest(x, mask1))
+    return out
+
+
+def m_tech_partial(b):
+    x, items, mask1, labels = _ms_groups(b)
+    c = _ms_invariance_chain(b)
+    out = {"latentMeanDifference": float(c["partial"]["kappas"][1]),
+           "noninvariantItem": c["noninvariantItem"], "partialCfi": c["partialCfi"],
+           "partialRmsea": c["partialRmsea"], "referenceGroup": labels[0],
+           "comparisonGroup": labels[1]}
+    out.update(_ms_composite_ttest(x, mask1))
+    return out
+
+
 METHODS = {
+    "diagnostic.verification_pattern": m_dx_verification,
+    "diagnostic.accuracy_naive": m_dx_accuracy_naive,
+    "diagnostic.accuracy_corrected": m_dx_accuracy_corrected,
+    "diagnostic.predictive_values": m_dx_predictive,
+    "causal.overlap_diagnostic": m_causal_overlap,
+    "causal.iptw_balance": m_causal_iptw_balance,
+    "causal.trimmed_balance": m_causal_trimmed_balance,
+    "causal.negative_control": m_causal_negative_control,
+    "causal.weighted_effect": m_causal_weighted_effect,
+    "causal.e_value": m_causal_e_value,
+    "med.events_per_variable": m_med_epv,
+    "med.schoenfeld_test": m_med_ph_test,
+    "med.cox_hr": m_med_cox_hr,
+    "med.rmst": m_med_rmst,
+    "med.censoring_balance": m_med_censoring,
+    "med.followup_summary": m_med_followup_summary,
+    "pharma.meta_heterogeneity": m_pharma_meta_heterogeneity,
+    "pharma.meta_pool_common": m_pharma_meta_pool_common,
+    "pharma.meta_pool_random": m_pharma_meta_pool_random,
+    "pharma.meta_egger": m_pharma_meta_egger,
+    "clim.completeness_check": m_clim_completeness,
+    "clim.homogeneity_test": m_clim_homogeneity,
+    "clim.autocorrelation_check": m_clim_autocorr,
+    "clim.autocorrelation_check_adjusted": m_clim_autocorr_adjusted,
+    "clim.mk_trend": m_clim_trend,
+    "clim.mk_trend_modified": m_clim_trend_modified,
+    "clim.record_length_check": m_clim_length,
+    "clim.extreme_trend_test": m_clim_extreme_trend,
+    "clim.extreme_independence_check": m_clim_extreme_independence,
+    "clim.gev_fit_stationary": m_clim_gev_stationary,
+    "clim.gev_fit_nonstationary": m_clim_gev_nonstationary,
+    "tech.scale_reliability": m_tech_reliability,
+    "tech.cfa_fit_single_group": m_tech_cfa_fit,
+    "tech.measurement_invariance": m_tech_invariance,
+    "tech.compare_group_means": m_tech_compare,
+    "tech.partial_invariance_compare": m_tech_partial,
     "expression.validation_concordance": m_validation_concordance,
     "expression.enrichment": m_enrichment,
     "gwas.replication": m_gwas_replication,
@@ -1877,6 +3356,22 @@ METHODS = {
     "tables.chisquare_assoc": m_chisq_assoc,
     "tables.chisquare_gof": m_chisq_gof,
     "power.two_proportions": m_power_two_proportions,
+    "fin.unit_root_pair": m_fin_unit_root_pair,
+    "fin.level_regression": m_fin_level_regression,
+    "fin.engle_granger": m_fin_engle_granger,
+    "fin.kpss_confirm": m_fin_kpss_confirm,
+    "fin.ecm": m_fin_ecm,
+    "fin.backtest_window": m_fin_backtest_window,
+    "fin.var_coverage": m_fin_var_coverage,
+    "fin.var_independence": m_fin_var_independence,
+    "fin.var_capital_multiplier": m_fin_var_capital_multiplier,
+    "fin.var_yellow_addon": m_fin_var_yellow_addon,
+    "fin.first_stage": m_fin_first_stage,
+    "fin.overid_test": m_fin_overid_test,
+    "fin.weak_iv_robust": m_fin_weak_iv_robust,
+    "fin.ols_baseline": m_fin_ols_baseline,
+    "fin.iv_point_estimate": m_fin_iv_point_estimate,
+    "fin.instrument_disagreement": m_fin_instrument_disagreement,
 }
 
 

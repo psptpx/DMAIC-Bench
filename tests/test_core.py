@@ -31,7 +31,27 @@ class TestTaxonomy:
         # apart so the quality-engineering vocabulary the paper describes stays pinned at 50.
         pilot = {m for m in tax.methods if m.split(".")[0] in ("qc", "design", "expression", "gwas")}
         assert len(pilot) == 14
-        assert len(tax.methods) - len(pilot) == 50
+        # The X6 unseen cross-domain cases (pre-registered 2026-11-07) add ten more, in the
+        # causal and diagnostic families, counted apart for the same reason.
+        x6 = {m for m in tax.methods if m.split(".")[0] in ("causal", "diagnostic")}
+        assert len(x6) == 10
+        # The X7 cross-domain cases (pre-registered 2026-11-08), merged from five independent
+        # builder copies, add forty-two more, each in its own builder-prefixed family, counted
+        # apart for the same reason: medicine (med, real public survival data, 6), pharma
+        # (pharma, evidence synthesis / meta-analysis, 4), climate/hydrology (clim, 11),
+        # finance (fin, 16), tech/measurement (tech, 5).
+        x7_medicine = {m for m in tax.methods if m.split(".")[0] == "med"}
+        assert len(x7_medicine) == 6
+        x7_pharma = {m for m in tax.methods if m.split(".")[0] == "pharma"}
+        assert len(x7_pharma) == 4
+        x7_climate = {m for m in tax.methods if m.split(".")[0] == "clim"}
+        assert len(x7_climate) == 11
+        x7_fin = {m for m in tax.methods if m.split(".")[0] == "fin"}
+        assert len(x7_fin) == 16
+        x7_tech = {m for m in tax.methods if m.split(".")[0] == "tech"}
+        assert len(x7_tech) == 5
+        assert (len(tax.methods) - len(pilot) - len(x6) - len(x7_medicine) - len(x7_pharma)
+                - len(x7_climate) - len(x7_fin) - len(x7_tech)) == 50
         assert not tax.get("anova.welch").spec_keys
         spec_keys = {k for m in tax.methods.values() for k in m.spec_keys}
         assert len(spec_keys) == 49  # one spec key per solver method, no dangling keys

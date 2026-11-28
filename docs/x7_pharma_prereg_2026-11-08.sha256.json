@@ -1,0 +1,113 @@
+{
+    "preregistration": "docs/x7_pharma_prereg_2026-11-08.md",
+    "frozen_at_utc": "2026-11-07T17:33:12Z",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "python": "3.12.11",
+    "build_command": "DMAIC_PILOT_BRIEF=<protocol|thresholds> DMAIC_PILOT_DOMAINS=1 DMAIC_BENCH_PUBLIC_IDENTITY=1 PYTHONPATH=.:harbor/src python3 -m dmaic_harbor.build --v2 --cases adb_c47 --verifier-base ghcr.io/dmaic-bench/verifier:0.2.0-x7-base --out <dataset>",
+    "sources": {
+        "dmaic_bench/v2/pilot_cases/meta_analysis_evidence.py": "5e3d814d1a657889a99dc9b02d53ff5b63df3d6dc32c23e78f04d84869fa1dac",
+        "dmaic_bench/truth/pharma_meta.py": "c3a3cddcb8cb980237004783a844d71f415fa538b21515acfeea030b9d8a197c",
+        "dmaic_bench/truth/verifiers.py": "db819eacbceece7f6fe7ca512259b02be758ed6757a535cedcc9914adc15eb91",
+        "dmaic_bench/taxonomy.yaml": "b686232061e81581d5f9347b08c591204f81d91ee4af932d5b1b56942fd99fd1",
+        "dmaic_bench/v2/correspondence.py": "cf5b3b1243411af4459892e33380caacd68b2044d2ced3a08319b5102374376b",
+        "harbor/templates/solution/solve.sh": "a1e90130c536a524475d1a05a5ef0587547f6f5b876f0973dd9c3cf7b03427e9",
+        "harbor/src/dmaic_harbor/build.py": "8a3cce1c8f3962f975b44cc106e0288c2028714099833b4dec6c514b34b2c7d9",
+        "harbor/src/dmaic_harbor/verify.py": "28c831bed3dc82a962e50432ebacebd6f70527106a23d1c8777fc566f8be0e37",
+        "harbor/src/dmaic_harbor/v2_tasks.py": "0cf2dff153fb2facb7f2d01d5e6280c4eb099eb9c9a644e8273c06eeed5f1dd8",
+        "harbor/src/dmaic_harbor/spec.py": "fd0e96a5889b6dac3dbbf9986a2967866651676d7c3e8adde07dd5f61ae6ad4e",
+        "harbor/src/dmaic_harbor/steward_service.py": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+        "harbor/templates/instruction.md.j2": "b63076e24f2a99a55b8e01cf047992e064f5d2d81c727159bd422e3093a73508",
+        "scripts/x6_inprocess_e2e.py": "d676630615f463ee182f829b7a86b9966907b05224a7aee3d5d669c95e623b01",
+        "tests/test_x7_pharma_cases.py": "91f1f9ebe3b6db0b0f55d58fc74700bd159a8d8974d5795ac072f841e3594734",
+        "tests/test_sc_branch_inference.py": "e89c4d49ae07acebbd5ae32aa005b0d555529244058dc98cb48f46f5b54cb115",
+        "tests/test_precondition_not_branch_evidence.py": "583ab02183b1812ded02d6d9dc9ccffb5195798531078dbfd6c0227536e00442",
+        "tests/test_core.py": "9fd1bb4a9c98a6914752403e44d93f69684fd4b32d5bab38f898e12dd539c06f",
+        "docs/x7_pharma_prereg_2026-11-08.md": "a9333890988d5c6f9e498936c6b1b287fbc75dc6dc4a27d9ac4a5f40e3886e6b",
+        "dmaic_bench/v2/pilot_cases/data/MANIFEST.json": "98e2e55af6835d2f3682896f7bc692badb701b62439c40c8136698b85a5dee64",
+        "dmaic_bench/v2/pilot_cases/data/meta_hahn2001.json": "cc1e0d7a79370c626c5e664573c9c1085946342379747438a8468722418e229e",
+        "dmaic_bench/v2/pilot_cases/data/meta_hine1989.json": "6dd3c1c0b0fea1a60c8ecc987bbd7f0494b68e71d0523f8b9eb3ce3617e3c35c",
+        "dmaic_bench/v2/pilot_cases/data/meta_bcg.json": "539cafb7cdf9178edf7718d6ae884771eb081702131645d4c22bf929fba00e99",
+        "dmaic_bench/v2/pilot_cases/data/meta_normand1999.json": "a828e571399af0d6af130406e5f9a7e91583f919d713ceccddced092bf8a253e",
+        "dmaic_bench/v2/pilot_cases/data/meta_hackshaw1998.json": "01ec706bad1d33983fdf962f77d16541086d2567c4c31f9af0b3fcbf3839163d",
+        "dmaic_bench/v2/pilot_cases/data/meta_egger2001.json": "d0b7b6bbdb5589d155996b3eeafd958bf8ce8a8ba876b4798ceb0928eb4ca2c0",
+        "dmaic_bench/v2/pilot_cases/data/meta_cannon2006_ep4.json": "3126cd745de318382acf56798cfe1cab52194d577ca974a0de00f2d2c619ccdf",
+        "dmaic_bench/v2/pilot_cases/data/meta_anker2025.json": "05d499738cb62153f733164fe1189a3c6404e7c0503f48033693a834618e5642"
+    },
+    "datasets": {
+        "protocol": {
+            "path": "harbor/datasets/x7-pharma",
+            "tasks": {
+                "dmaic-adb_c47-t3-s0-clean": {
+                    "instruction_sha256": "fe49e77053670f6f51c831ff1aa0b57ae85e93cfdd14b8e8e96caa319d4c0c09",
+                    "truth_sha256": "d96d14e84d42f45d4ec6faf6c5fb5a73fbc055a1d8da122f8978e8b8c8790317"
+                },
+                "dmaic-adb_c47-t3-s1-clean": {
+                    "instruction_sha256": "a35feba914faeafc48b9b750031bb74fbdbd2ec7ba67d3861d8d70c22d5c6716",
+                    "truth_sha256": "54296202dc7f386d019dff48ddb547640b8e4ca6907a9a2d83ef5d51e67323b2"
+                },
+                "dmaic-adb_c47-t3-s2-clean": {
+                    "instruction_sha256": "1c23366a6601d6bb7e265c1cb8de40ad49f0af30b9186e4b238e3e42ae3335a4",
+                    "truth_sha256": "485dbff292f91e7d6592e4f54e918abf15a06352c3bd86761b9bfa6b6ba82c8f"
+                },
+                "dmaic-adb_c47-t3-s3-clean": {
+                    "instruction_sha256": "b00eea9b6e45cb8dc0c13ba57fff62ca4dcba5205e4649c295e01a38c9ed22be",
+                    "truth_sha256": "7bb81ea0773298811908bcd7bda685abcb3cd28b6c7d4d329e1c1990111b0e93"
+                },
+                "dmaic-adb_c47-t3-s4-clean": {
+                    "instruction_sha256": "1301a3670d09a8395852664f021094b01ba42111477c4a89995c6db01f8cebe5",
+                    "truth_sha256": "db9f0866d2dcc2b4fa2916a1820a2dd2d25700e9ebf57eff2911f6052202b92e"
+                },
+                "dmaic-adb_c47-t3-s5-clean": {
+                    "instruction_sha256": "1eaf15907c7b08a4fd091e4fa7eb4fb6e2d8b2c82a9968470f7b5d640972ad83",
+                    "truth_sha256": "65735e17f89768081393dd34ead622a537b28898f0861e1cf4ad287b2a453e74"
+                },
+                "dmaic-adb_c47-t3-s6-clean": {
+                    "instruction_sha256": "2eb35efea9a20d17518ca9dc4f931324f86e37d43b9f42d17ae67ab41abbf559",
+                    "truth_sha256": "c59808ad3e71f09d2bfad4ee0cb47a7c8f3b50d7db869d7bc9df6a9f7ddd8041"
+                },
+                "dmaic-adb_c47-t3-s7-clean": {
+                    "instruction_sha256": "8dd9e57260549e056b218c7bf0f3187d02bc1f21928a6b82ccf76da422a53545",
+                    "truth_sha256": "d7ba391c6744e1bf7e4293e41b8ee6ee993f66bc73935709fa66a40f68e202f3"
+                }
+            }
+        },
+        "thresholds": {
+            "path": "harbor/datasets/x7-pharma-bare",
+            "tasks": {
+                "dmaic-adb_c47-t3-s0-clean": {
+                    "instruction_sha256": "fe49e77053670f6f51c831ff1aa0b57ae85e93cfdd14b8e8e96caa319d4c0c09",
+                    "truth_sha256": "d96d14e84d42f45d4ec6faf6c5fb5a73fbc055a1d8da122f8978e8b8c8790317"
+                },
+                "dmaic-adb_c47-t3-s1-clean": {
+                    "instruction_sha256": "a35feba914faeafc48b9b750031bb74fbdbd2ec7ba67d3861d8d70c22d5c6716",
+                    "truth_sha256": "54296202dc7f386d019dff48ddb547640b8e4ca6907a9a2d83ef5d51e67323b2"
+                },
+                "dmaic-adb_c47-t3-s2-clean": {
+                    "instruction_sha256": "1c23366a6601d6bb7e265c1cb8de40ad49f0af30b9186e4b238e3e42ae3335a4",
+                    "truth_sha256": "485dbff292f91e7d6592e4f54e918abf15a06352c3bd86761b9bfa6b6ba82c8f"
+                },
+                "dmaic-adb_c47-t3-s3-clean": {
+                    "instruction_sha256": "b00eea9b6e45cb8dc0c13ba57fff62ca4dcba5205e4649c295e01a38c9ed22be",
+                    "truth_sha256": "7bb81ea0773298811908bcd7bda685abcb3cd28b6c7d4d329e1c1990111b0e93"
+                },
+                "dmaic-adb_c47-t3-s4-clean": {
+                    "instruction_sha256": "1301a3670d09a8395852664f021094b01ba42111477c4a89995c6db01f8cebe5",
+                    "truth_sha256": "db9f0866d2dcc2b4fa2916a1820a2dd2d25700e9ebf57eff2911f6052202b92e"
+                },
+                "dmaic-adb_c47-t3-s5-clean": {
+                    "instruction_sha256": "1eaf15907c7b08a4fd091e4fa7eb4fb6e2d8b2c82a9968470f7b5d640972ad83",
+                    "truth_sha256": "65735e17f89768081393dd34ead622a537b28898f0861e1cf4ad287b2a453e74"
+                },
+                "dmaic-adb_c47-t3-s6-clean": {
+                    "instruction_sha256": "2eb35efea9a20d17518ca9dc4f931324f86e37d43b9f42d17ae67ab41abbf559",
+                    "truth_sha256": "c59808ad3e71f09d2bfad4ee0cb47a7c8f3b50d7db869d7bc9df6a9f7ddd8041"
+                },
+                "dmaic-adb_c47-t3-s7-clean": {
+                    "instruction_sha256": "8dd9e57260549e056b218c7bf0f3187d02bc1f21928a6b82ccf76da422a53545",
+                    "truth_sha256": "d7ba391c6744e1bf7e4293e41b8ee6ee993f66bc73935709fa66a40f68e202f3"
+                }
+            }
+        }
+    }
+}

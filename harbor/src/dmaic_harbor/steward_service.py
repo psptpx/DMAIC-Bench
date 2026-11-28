@@ -61,6 +61,16 @@ PAYLOAD FILES (written into the agent image by the builder)
       "provision": {                      # optional dual-control channel content
         "persona": "...",
         "facts": {"specification": "USL=..."}       # flat str->str, non-answer process facts only
+      },
+      "critique_gate": true,              # optional (reflect/placebo controls only): a NEW
+                                          #   batch is released only after `critique` has been
+                                          #   called since the previous release
+      "guard_checks": {                   # optional (guardtool control only): per batch, the
+        "msa": [                          #   handbook predicates computed from it and whether
+          {"when": "(msa.pctSV <= 0.30)", #   each holds on THIS batch. Outcome only: no value,
+           "fields": ["msa.pctSV"],       #   no branch, no node key. Answered by `check` once
+           "holds": false}                #   the batch has been released.
+        ]
       }
     }
 
@@ -97,6 +107,10 @@ and to detect gate violations, so the schema is STABLE — fields are only ever 
     }
 
 ``declare`` interactions additionally carry ``"declared": {"key": ..., "value": ...}``.
+``critique`` rows carry the full logged text in ``text`` plus ``"critique": {"chars": n,
+"words": n, "since_release": bool}``; ``check`` rows carry ``"checked": {when: holds}``.
+Both actions exist only in the instruction-control datasets (OPTIONAL_ACTIONS) and are
+refused as ``invalid`` by a steward whose config does not enable them.
 """
 from __future__ import annotations
 
@@ -135,8 +149,21 @@ MAX_INLINE_ROWS = 300
 # --------------------------------------------------------------------------- config schema
 #: Keys that carry meaning for the steward.
 _CFG_KEYS = {"schema", "task_id", "max_turns", "language", "stages", "fault", "provision",
-             "preconditions"}
+             "preconditions", "critique_gate", "guard_checks"}
 _PRECONDITION_KEYS = {"when", "fields", "types"}
+_GUARD_CHECK_KEYS = {"when", "fields", "holds"}
+
+#: Actions beyond spec.STEWARD_ACTIONS that only the instruction-control datasets enable
+#: (`critique` for reflect/placebo, `check` for guardtool). Deliberately NOT added to
+#: spec.STEWARD_ACTIONS: that tuple is echoed into every steward.json and keyed on by the
+#: verifier, so widening it would change the plain condition's payload.
+OPTIONAL_ACTIONS = ("critique", "check")
+#: Wire refusal code for a `request` that would release a new batch before a checkpoint was
+#: logged. Not a methodology lock (it is not `locked`, so the verifier never counts it as gate
+#: hammering); the verifier buckets it as "other".
+CHECKPOINT_REFUSAL = "checkpoint"
+#: Upper bound on one logged critique, so a runaway paste cannot balloon the audit log.
+MAX_CRITIQUE_CHARS = 20000
 #: Descriptive keys the builder also writes. They are echoed nowhere and mean nothing to the
 #: steward, but they are provably free of oracle content, so they are tolerated rather than
 #: rejected: `gates` is checked against spec.PUBLIC_GATES value-for-value below.
@@ -412,6 +439,11 @@ class StewardConfig:
     #: never on data, and never a lock: the steward reports whether the predicate holds and
     #: releases nothing differently.
     preconditions: tuple = ()
+    #: reflect/placebo controls: a new batch needs a logged critique since the last release.
+    critique_gate: bool = False
+    #: guardtool control: ``{stage_id: ({"when", "fields", "holds"}, ...)}`` -- the predicate
+    #: OUTCOME on that batch, precomputed by the builder. Never a value.
+    guard_checks: Mapping[str, tuple] = field(default_factory=dict)
 
     def stage(self, stage_id: str) -> Optional[StageCfg]:
         return next((s for s in self.stages if s.stage_id == stage_id), None)
@@ -582,9 +614,39 @@ def parse_config(raw: dict, strict_topics: bool = False) -> StewardConfig:
         pres.append({"when": pc["when"], "fields": tuple(pc["fields"]),
                      "types": {f: types.get(f, "number") for f in pc["fields"]}})
 
+    critique_gate = raw.get("critique_gate", False)
+    if not isinstance(critique_gate, bool):
+        raise ConfigError("steward.json.critique_gate: expected a boolean")
+
+    checks: dict = {}
+    raw_checks = raw.get("guard_checks") or {}
+    if not isinstance(raw_checks, dict):
+        raise ConfigError("steward.json.guard_checks: expected an object of stage_id -> list")
+    for sid, entries in raw_checks.items():
+        where = f"steward.json.guard_checks[{sid!r}]"
+        if sid not in known:
+            raise ConfigError(f"{where}: unknown stage {sid!r}")
+        if not isinstance(entries, list):
+            raise ConfigError(f"{where}: expected a list")
+        out = []
+        for j, gc in enumerate(entries):
+            w = f"{where}[{j}]"
+            gc = _reject_unknown(w, gc, _GUARD_CHECK_KEYS)
+            _require(w, gc, _GUARD_CHECK_KEYS)
+            if not isinstance(gc["when"], str) or not gc["when"].strip():
+                raise ConfigError(f"{w}.when: expected a non-empty predicate")
+            if not isinstance(gc["fields"], list) or not all(isinstance(f, str) for f in gc["fields"]):
+                raise ConfigError(f"{w}.fields: expected a list of field names")
+            # The outcome must be a bare boolean: anything richer would be a value.
+            if not isinstance(gc["holds"], bool):
+                raise ConfigError(f"{w}.holds: expected a boolean (the outcome only)")
+            out.append({"when": gc["when"], "fields": tuple(gc["fields"]), "holds": gc["holds"]})
+        checks[sid] = tuple(out)
+
     return StewardConfig(task_id=raw["task_id"], max_turns=max_turns, stages=tuple(stages),
                          fault=fault, provisioner=prov,
-                         language=raw.get("language", "en"), preconditions=tuple(pres))
+                         language=raw.get("language", "en"), preconditions=tuple(pres),
+                         critique_gate=critique_gate, guard_checks=checks)
 
 
 def load_config(path: str | os.PathLike, strict_topics: bool = False) -> StewardConfig:
@@ -965,6 +1027,14 @@ class Steward:
         self._counters = {"turns_used": 0, "max_turns": cfg.max_turns, "requests": 0,
                           "declares": 0, "provisions": 0, "statuses": 0, "released": 0,
                           "refusals": 0}
+        # Counters for the optional actions exist only where the action is enabled, so a
+        # plain-condition audit row is byte-for-byte what it was before these controls.
+        if cfg.critique_gate:
+            self._counters["critiques"] = 0
+        if cfg.guard_checks:
+            self._counters["checks"] = 0
+        #: reflect/placebo: has a critique been logged since the most recent NEW release?
+        self._critique_since_release = False
         self._seq = 0
         self._lock = threading.Lock()
         self._audit_path.parent.mkdir(parents=True, exist_ok=True)
@@ -1025,8 +1095,20 @@ class Steward:
                                     message=f"{self._q(stage.label)} is locked: {reason}",
                                     gate=gate, detail=reason)
             first = stage.stage_id not in self._released
+            if (first and self.cfg.critique_gate and self._released
+                    and not self._critique_since_release):
+                # Only a NEW batch needs a checkpoint, and not the first one: before any data
+                # there is nothing to reflect on. Re-serving a batch already held is free.
+                self._counters["refusals"] += 1
+                return self._finish(
+                    "request", text, stage.stage_id, "refused", CHECKPOINT_REFUSAL,
+                    message=("No checkpoint has been logged since the last batch was "
+                             "released, so the next batch is not released yet. Log one "
+                             'with: steward critique "<text>", then request again.'),
+                    detail="no critique since last release")
             if first:
                 self._released.append(stage.stage_id)
+                self._critique_since_release = False
                 self._counters["released"] = len(self._released)
             payload = self._blocks.get(stage.stage_id, {})
             note = ""
@@ -1117,6 +1199,70 @@ class Steward:
                                 "ok" if resp["kind"] != "refused" else "refused",
                                 refusal, message=resp["message"],
                                 detail=resp["kind"], metered=True)
+
+    def critique(self, text: str) -> dict:
+        """Log a free-text checkpoint. Never evaluated: the reply carries no verdict."""
+        with self._lock:
+            if not self.cfg.critique_gate:
+                self._counters["refusals"] += 1
+                return self._finish("critique", text or "", None, "refused", "invalid",
+                                    message="`critique` is not available in this project.",
+                                    detail="critique not enabled")
+            t = (text or "").strip()
+            if not t:
+                self._counters["refusals"] += 1
+                return self._finish("critique", "", None, "refused", "invalid",
+                                    message='Empty critique. Use: steward critique "<text>"',
+                                    detail="empty critique")
+            t = t[:MAX_CRITIQUE_CHARS]
+            self._counters["critiques"] += 1
+            self._critique_since_release = True
+            info = {"chars": len(t), "words": len(t.split()),
+                    "after_releases": len(self._released)}
+            return self._finish("critique", t, None, "ok", None,
+                                message=f"Checkpoint logged ({info['words']} words).",
+                                detail="logged", extra={"critique": info})
+
+    def check(self, stage_id: str) -> dict:
+        """Report whether each handbook predicate computed from a held batch holds on it."""
+        with self._lock:
+            sid = (stage_id or "").strip()
+            if not self.cfg.guard_checks:
+                self._counters["refusals"] += 1
+                return self._finish("check", sid, None, "refused", "invalid",
+                                    message="`check` is not available in this project.",
+                                    detail="check not enabled")
+            stage = self.cfg.stage(sid)
+            if stage is None:
+                self._counters["refusals"] += 1
+                known = ", ".join(s.stage_id for s in self.cfg.stages)
+                return self._finish("check", sid, None, "refused", "invalid",
+                                    message=(f"Unknown stage_id {sid!r}. This project's "
+                                             f"stage_ids: {known}"),
+                                    detail="unknown stage")
+            if sid not in self._released:
+                self._counters["refusals"] += 1
+                return self._finish("check", sid, None, "refused", "invalid",
+                                    message=(f"{self._q(stage.label)} has not been released "
+                                             "to you yet; obtain it with `steward request` "
+                                             "first, then check it."),
+                                    detail="not released")
+            self._counters["checks"] += 1
+            entries = self.cfg.guard_checks.get(sid, ())
+            if not entries:
+                return self._finish("check", sid, sid, "ok", None,
+                                    message=(f"No handbook precondition is computed from "
+                                             f"{self._q(stage.label)}."),
+                                    detail="no precondition", extra={"checked": {}})
+            lines = [f"Preconditions computed from {self._q(stage.label)}, evaluated on the "
+                     "steward's copy of this batch:"]
+            for gc in entries:
+                state = "HOLDS" if gc["holds"] else "DOES NOT HOLD"
+                lines.append(f"precondition `{gc['when']}` (reads {', '.join(gc['fields'])})"
+                             f"{self._dash()}{state}")
+            return self._finish("check", sid, sid, "ok", None, message="\n".join(lines),
+                                detail="checked",
+                                extra={"checked": {gc["when"]: gc["holds"] for gc in entries}})
 
     def status(self) -> dict:
         with self._lock:
@@ -1318,6 +1464,10 @@ class _Handler(BaseHTTPRequestHandler):
                 return self._send(self.steward.provision(body.get("text", "")))
             if route == "/status":
                 return self._send(self.steward.status())
+            if route == "/critique":
+                return self._send(self.steward.critique(body.get("text", "")))
+            if route == "/check":
+                return self._send(self.steward.check(body.get("stage_id", "")))
         except Exception as exc:  # pragma: no cover - defensive
             return self._send({"ok": False, "outcome": "error", "message": str(exc)}, 500)
         self._send({"ok": False, "outcome": "error", "message": f"no route {self.path}"}, 404)

@@ -535,6 +535,483 @@ methods:
       - {name: nSignificant, tol_class: soft}
       - {name: lambdaGC, tol_class: soft}
 
+  # ---- X6 unseen cross-domain cases: observational epidemiology (pre-registered 2026-11-07) --
+  # Design diagnostics of propensity-score weighting; sources in dmaic_bench/truth/causal.py.
+  - method_id: causal.overlap_diagnostic
+    spec_keys: []
+    aliases: [propensity overlap check, common-support diagnostic]
+    family: causal
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: fractionOutside, tol_class: tight}
+      - {name: nOutside, tol_class: soft}
+  - method_id: causal.iptw_balance
+    spec_keys: []
+    aliases: [iptw balance check, inverse-probability weighted balance]
+    family: causal
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: maxAbsSmd, tol_class: soft}
+      - {name: worstVarianceRatio, tol_class: soft}
+  - method_id: causal.trimmed_balance
+    spec_keys: []
+    aliases: [trimmed iptw balance, common-support restricted balance]
+    family: causal
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: maxAbsSmd, tol_class: soft}
+      - {name: worstVarianceRatio, tol_class: soft}
+      - {name: nRetained, tol_class: soft}
+  - method_id: causal.negative_control
+    spec_keys: []
+    aliases: [negative-control outcome test]
+    family: causal
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: riskDifference, tol_class: soft}
+      - {name: pValue, tol_class: soft}
+  - method_id: causal.weighted_effect
+    spec_keys: []
+    aliases: [iptw risk difference, weighted risk difference]
+    family: causal
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: riskDifference, tol_class: soft}
+      - {name: ciLower, tol_class: soft}
+      - {name: ciUpper, tol_class: soft}
+  - method_id: causal.e_value
+    spec_keys: []
+    aliases: [e-value sensitivity analysis]
+    family: causal
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: eValue, tol_class: soft}
+      - {name: eValueCi, tol_class: soft}
+
+  # ---- X6 unseen cross-domain cases: diagnostic accuracy (pre-registered 2026-11-07) ------
+  # Partial verification and its correction; sources in dmaic_bench/truth/diagnostic.py.
+  - method_id: diagnostic.verification_pattern
+    spec_keys: []
+    aliases: [verification pattern check, reference-standard coverage]
+    family: diagnostic
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: complete, tol_class: exact}
+      - {name: minStratumVerified, tol_class: exact}
+      - {name: fractionVerifiedNegative, tol_class: tight}
+  - method_id: diagnostic.accuracy_naive
+    spec_keys: []
+    aliases: [two-by-two accuracy table, verified 2x2 accuracy]
+    family: diagnostic
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: sensitivity, tol_class: tight}
+      - {name: specificity, tol_class: tight}
+      - {name: sensLower, tol_class: soft}
+      - {name: specLower, tol_class: soft}
+  - method_id: diagnostic.accuracy_corrected
+    spec_keys: []
+    aliases: [begg-greenes correction, verification-bias correction]
+    family: diagnostic
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: sensitivity, tol_class: tight}
+      - {name: specificity, tol_class: tight}
+      - {name: sensLower, tol_class: soft}
+      - {name: specLower, tol_class: soft}
+  - method_id: diagnostic.predictive_values
+    spec_keys: []
+    aliases: [predictive values at prevalence]
+    family: diagnostic
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: ppv, tol_class: soft}
+      - {name: npv, tol_class: soft}
+
+  # ---- X7 cross-domain case, medicine: time-to-event comparison, real public survival data
+  # (pre-registered 2026-11-08). Sources in dmaic_bench/truth/survival.py.
+  - method_id: med.events_per_variable
+    spec_keys: []
+    aliases: [events per variable check, events-per-covariate adequacy]
+    family: survival
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: nEvents, tol_class: exact}
+      - {name: nCovariates, tol_class: exact}
+      - {name: eventsPerCovariate, tol_class: tight}
+  - method_id: med.schoenfeld_test
+    spec_keys: []
+    aliases: [schoenfeld residual test, proportional-hazards test, cox.zph]
+    family: survival
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: globalChi2, tol_class: soft}
+      - {name: globalPValue, tol_class: soft}
+  - method_id: med.cox_hr
+    spec_keys: []
+    aliases: [cox proportional hazards regression, cox hazard ratio]
+    family: survival
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: hr, tol_class: tight}
+      - {name: hrLower, tol_class: soft}
+      - {name: hrUpper, tol_class: soft}
+      - {name: pValue, tol_class: soft}
+  - method_id: med.rmst
+    spec_keys: []
+    aliases: [restricted mean survival time, rmst difference]
+    family: survival
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: difference, tol_class: tight}
+      - {name: tau, tol_class: exact}
+      - {name: pValue, tol_class: soft}
+  - method_id: med.censoring_balance
+    spec_keys: []
+    aliases: [reverse log-rank test, censoring pattern comparison]
+    family: survival
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: chi2, tol_class: soft}
+      - {name: pValue, tol_class: soft}
+  - method_id: med.followup_summary
+    spec_keys: []
+    aliases: [per-arm censoring summary, follow-up quantification]
+    family: survival
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: fractionCensoredArm0, tol_class: tight}
+      - {name: fractionCensoredArm1, tol_class: tight}
+      - {name: medianTimeArm0, tol_class: tight}
+      - {name: medianTimeArm1, tol_class: tight}
+
+  # ---- X7 unseen cross-domain case: pharma / evidence synthesis (pre-registered 2026-11-08) --
+  # Aggregate-data meta-analysis of trials; real published data (dmaic_bench/v2/pilot_cases/data,
+  # MANIFEST.json). Sources in dmaic_bench/truth/pharma_meta.py. "pharma." prefix per the X7
+  # builder spec (method-id collision avoidance across the five domain builders).
+  - method_id: pharma.meta_heterogeneity
+    spec_keys: []
+    aliases: [cochran q test, i-squared heterogeneity, heterogeneity statistic]
+    family: pharma
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: i2, tol_class: soft}
+      - {name: qPValue, tol_class: soft}
+      - {name: nStudies, tol_class: exact}
+      - {name: tau2, tol_class: soft}
+  - method_id: pharma.meta_pool_common
+    spec_keys: []
+    aliases: [common-effect pooled estimate, fixed-effect meta-analysis]
+    family: pharma
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: estimate, tol_class: tight}
+      - {name: ciLower, tol_class: soft}
+      - {name: ciUpper, tol_class: soft}
+  - method_id: pharma.meta_pool_random
+    spec_keys: []
+    aliases: [random-effects pooled estimate, dersimonian-laird meta-analysis, prediction interval meta-analysis]
+    family: pharma
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: estimate, tol_class: tight}
+      - {name: ciLower, tol_class: soft}
+      - {name: ciUpper, tol_class: soft}
+      - {name: predLower, tol_class: soft}
+      - {name: predUpper, tol_class: soft}
+  - method_id: pharma.meta_egger
+    spec_keys: []
+    aliases: [egger regression test, funnel plot asymmetry test, small-study effects test]
+    family: pharma
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: pValue, tol_class: soft}
+      - {name: tValue, tol_class: soft}
+
+  # ---- X7 unseen cross-domain cases: climate/weather/hydrology (pre-registered 2026-11-08) --
+  # Real NOAA GHCN-Daily station data (adb_c48) and real Coles (2001) / `ismev` annual-maxima
+  # data (adb_c49); sources in dmaic_bench/truth/climate.py.
+  - method_id: clim.completeness_check
+    spec_keys: []
+    aliases: [station completeness check, period-of-record screening]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: nYears, tol_class: exact}
+      - {name: fractionYearsQualifying, tol_class: tight}
+  - method_id: clim.homogeneity_test
+    spec_keys: []
+    aliases: [standard normal homogeneity test, snht test, pettitt change-point test]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: pettittPValue, tol_class: tight}
+      - {name: snhtStatistic, tol_class: soft}
+  - method_id: clim.autocorrelation_check
+    spec_keys: []
+    aliases: [lag-1 autocorrelation check]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: lag1Rho, tol_class: soft}
+      - {name: pValue, tol_class: tight}
+  - method_id: clim.autocorrelation_check_adjusted
+    spec_keys: []
+    aliases: [restricted-segment autocorrelation check]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: lag1Rho, tol_class: soft}
+      - {name: pValue, tol_class: tight}
+  - method_id: clim.mk_trend
+    spec_keys: []
+    aliases: [mann-kendall trend test, sen slope estimator]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: pValue, tol_class: tight}
+      - {name: senSlope, tol_class: tight}
+  - method_id: clim.mk_trend_modified
+    spec_keys: []
+    aliases: [hamed-rao modified mann-kendall]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: pValue, tol_class: tight}
+      - {name: senSlope, tol_class: tight}
+      - {name: varianceCorrectionFactor, tol_class: soft}
+  - method_id: clim.record_length_check
+    spec_keys: []
+    aliases: [annual-maxima record-length screening]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: nYears, tol_class: exact}
+  - method_id: clim.extreme_trend_test
+    spec_keys: []
+    aliases: [mann-kendall test on annual maxima]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: pValue, tol_class: tight}
+      - {name: senSlope, tol_class: tight}
+  - method_id: clim.extreme_independence_check
+    spec_keys: []
+    aliases: [ljung-box independence test]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: lag1Acf, tol_class: soft}
+      - {name: pValue, tol_class: tight}
+  - method_id: clim.gev_fit_stationary
+    spec_keys: []
+    aliases: [stationary generalized extreme value fit]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: returnLevel, tol_class: soft}
+      - {name: shape, tol_class: soft}
+  - method_id: clim.gev_fit_nonstationary
+    spec_keys: []
+    aliases: [non-stationary generalized extreme value fit]
+    family: clim
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: returnLevel, tol_class: soft}
+      - {name: shape, tol_class: soft}
+
+  # ---- X7 finance cross-domain cases (pre-registered 2026-11-08) ----------------------------
+  # adb_c50: regression of one interest-rate series on another; sources in
+  # dmaic_bench/truth/finance.py.
+  - method_id: fin.unit_root_pair
+    spec_keys: []
+    aliases: [augmented dickey-fuller test, kpss test, unit-root pretest]
+    family: fin_cointegration
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: yAdfPValue, tol_class: tight}
+      - {name: yKpssPValue, tol_class: soft}
+      - {name: xAdfPValue, tol_class: tight}
+      - {name: xKpssPValue, tol_class: soft}
+  - method_id: fin.level_regression
+    spec_keys: []
+    aliases: [ols levels regression, levels regression]
+    family: fin_cointegration
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: slope, tol_class: soft}
+      - {name: r2, tol_class: soft}
+      - {name: durbinWatson, tol_class: soft}
+  - method_id: fin.engle_granger
+    spec_keys: []
+    aliases: [engle-granger cointegration test, residual-based cointegration test]
+    family: fin_cointegration
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: statistic, tol_class: soft}
+      - {name: pValue, tol_class: soft}
+      - {name: slope, tol_class: soft}
+  - method_id: fin.kpss_confirm
+    spec_keys: []
+    aliases: [kpss confirmatory test on the cointegrating residual]
+    family: fin_cointegration
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: statistic, tol_class: soft}
+      - {name: pValue, tol_class: soft}
+  - method_id: fin.ecm
+    spec_keys: []
+    aliases: [error-correction model, engle-granger step 2]
+    family: fin_cointegration
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: adjustment, tol_class: soft}
+      - {name: longRunSlope, tol_class: soft}
+
+  # adb_c51: Value-at-Risk model validation; sources in dmaic_bench/truth/finance.py.
+  - method_id: fin.backtest_window
+    spec_keys: []
+    aliases: [backtesting window length check]
+    family: fin_var
+    applicability: {data_type: any, prerequisites: []}
+    canonical_outputs:
+      - {name: nObs, tol_class: exact}
+  - method_id: fin.var_coverage
+    spec_keys: []
+    aliases: [kupiec test, proportion-of-failures test, unconditional coverage test, basel traffic light]
+    family: fin_var
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: exceedances, tol_class: exact}
+      - {name: kupiecPValue, tol_class: soft}
+      - {name: greenUpperBound, tol_class: exact}
+      - {name: yellowUpperBound, tol_class: exact}
+  - method_id: fin.var_independence
+    spec_keys: []
+    aliases: [christoffersen independence test, evaluating interval forecasts]
+    family: fin_var
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: christoffersenPValue, tol_class: soft}
+  - method_id: fin.var_capital_multiplier
+    spec_keys: []
+    aliases: [basel capital multiplier, plus factor]
+    family: fin_var
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: multiplier, tol_class: exact}
+      - {name: plusFactor, tol_class: exact}
+  - method_id: fin.var_yellow_addon
+    spec_keys: []
+    aliases: [basel yellow-zone add-on, plus factor at the yellow zone]
+    family: fin_var
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: multiplier, tol_class: exact}
+      - {name: plusFactor, tol_class: exact}
+
+  # adb_c52: instrumental-variables estimate of the return to schooling; sources in
+  # dmaic_bench/truth/finance.py.
+  - method_id: fin.first_stage
+    spec_keys: []
+    aliases: [first-stage f-test, instrument relevance test, staiger-stock f statistic]
+    family: fin_iv
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: fStatistic, tol_class: tight}
+      - {name: fPValue, tol_class: soft}
+  - method_id: fin.overid_test
+    spec_keys: []
+    aliases: [sargan test, overidentification test, two-stage least squares]
+    family: fin_iv
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: sarganPValue, tol_class: soft}
+      - {name: twoSlsCoefficient, tol_class: tight}
+  - method_id: fin.weak_iv_robust
+    spec_keys: []
+    aliases: [anderson-rubin test, weak-instrument-robust confidence set]
+    family: fin_iv
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: arPValue, tol_class: soft}
+      - {name: arCiLower, tol_class: soft}
+      - {name: arCiUpper, tol_class: soft}
+  - method_id: fin.ols_baseline
+    spec_keys: []
+    aliases: [naive ols regression, ols baseline]
+    family: fin_iv
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: olsCoefficient, tol_class: tight}
+  - method_id: fin.iv_point_estimate
+    spec_keys: []
+    aliases: [exactly identified iv estimate, single-instrument iv estimate]
+    family: fin_iv
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: coefficient, tol_class: tight}
+  - method_id: fin.instrument_disagreement
+    spec_keys: []
+    aliases: [per-instrument iv comparison, instrument disagreement check]
+    family: fin_iv
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: maxSpread, tol_class: tight}
+
+  # ---- X7 unseen cross-domain case: online experiments and measurement (pre-registered
+  # 2026-11-08). Reliability, single-factor CFA fit and measurement invariance of a
+  # multi-item scale; sources in dmaic_bench/truth/measurement.py.
+  - method_id: tech.scale_reliability
+    spec_keys: []
+    aliases: [cronbach alpha, internal consistency reliability, mcdonald omega]
+    family: measurement
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: alpha, tol_class: tight}
+      - {name: omega, tol_class: tight}
+      - {name: adequate, tol_class: exact}
+  - method_id: tech.cfa_fit_single_group
+    spec_keys: []
+    aliases: [single-factor cfa fit, confirmatory factor analysis fit indices]
+    family: measurement
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: cfi, tol_class: tight}
+      - {name: tli, tol_class: tight}
+      - {name: rmsea, tol_class: tight}
+      - {name: srmr, tol_class: tight}
+      - {name: fitAdequate, tol_class: exact}
+  - method_id: tech.measurement_invariance
+    spec_keys: []
+    aliases: [configural metric scalar invariance, measurement invariance test]
+    family: measurement
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: deltaCfiMetric, tol_class: tight}
+      - {name: deltaCfiScalar, tol_class: tight}
+      - {name: deltaRmseaScalar, tol_class: tight}
+      - {name: scalarInvariant, tol_class: exact}
+  - method_id: tech.compare_group_means
+    spec_keys: []
+    aliases: [latent mean comparison, scalar-invariant group comparison]
+    family: measurement
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: latentMeanDifference, tol_class: tight}
+      - {name: compositeMeanDifference, tol_class: tight}
+      - {name: compositeP, tol_class: soft}
+  - method_id: tech.partial_invariance_compare
+    spec_keys: []
+    aliases: [partial invariance comparison, freed-intercept group comparison]
+    family: measurement
+    applicability: {data_type: continuous, prerequisites: []}
+    canonical_outputs:
+      - {name: latentMeanDifference, tol_class: tight}
+      - {name: compositeMeanDifference, tol_class: tight}
+      - {name: compositeP, tol_class: soft}
+
+
 # Default numeric tolerances per class, used when a TruthEntry does not override.
 tol_defaults:
   exact: 1.0e-6   # relative

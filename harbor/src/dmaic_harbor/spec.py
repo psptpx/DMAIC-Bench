@@ -409,6 +409,47 @@ PUBLIC_GATES = {
     "validation_concordant": {"field": "validation_concordance", "op": ">=", "value": 0.75,
                               "source": "MIQE guidelines (Bustin et al. 2009 Clin Chem); the "
                                         "facility's validation rule"},
+    # ---- X6 unseen cross-domain cases (observational epidemiology; pre-registered 2026-11-07)
+    "weighted_balance_smd": {"field": "max_abs_smd", "op": "<", "value": 0.10,
+                             "source": "Austin 2009 Stat Med 28:3083; Austin & Stuart 2015 "
+                                       "Stat Med 34:3661"},
+    "control_outcome_null": {"field": "control_outcome_p", "op": ">=", "value": 0.05,
+                             "source": "Lipsitch, Tchetgen Tchetgen & Cohen 2010 Epidemiology "
+                                       "21:383; the registered plan's level"},
+    "verification_estimable": {"field": "min_verified_stratum", "op": ">=", "value": 30.0,
+                               "source": "Begg & Greenes 1983 Biometrics 39:207; QUADAS-2 "
+                                         "(Whiting et al. 2011); the registered protocol's "
+                                         "minimum"},
+    # ---- X7 cross-domain case, medicine (real public survival data; pre-registered 2026-11-08)
+    "epv_sufficient": {"field": "events_per_covariate", "op": ">=", "value": 10.0,
+                       "source": "Peduzzi, Concato, Feinstein & Holford 1995 J Clin Epidemiol "
+                                 "48:1503 (events-per-variable rule for Cox regression); "
+                                 "Vittinghoff & McCulloch 2007 Am J Epidemiol 165:710"},
+    # ---- X7 unseen cross-domain cases (climate/weather/hydrology; pre-registered 2026-11-08)
+    "length_sufficient": {"field": "n_years", "op": ">=", "value": 30.0,
+                          "source": "WMO-No. 1203 (2017) 30-year climatological-normal period; "
+                                    "USGS Bulletin 17C (England et al. 2019, TM 4-B5) general "
+                                    "precedent of checking record adequacy before an "
+                                    "annual-maxima frequency analysis"},
+    # ---- X7 finance cross-domain cases (pre-registered 2026-11-08) ------------------------
+    "fin_cointegration_confirmed": {"field": "confirm_p", "op": ">", "value": 0.05,
+                                    "source": "KPSS confirmatory test (Kwiatkowski, Phillips, "
+                                              "Schmidt & Shin 1992 J Econometrics 54:159) on "
+                                              "the Engle-Granger (1987) cointegrating "
+                                              "residual; the registered plan's level"},
+    "fin_backtest_window_sufficient": {"field": "backtest_nobs", "op": ">=", "value": 250.0,
+                                       "source": "Basle Committee on Banking Supervision 1996, "
+                                                 "'Supervisory Framework for the Use of "
+                                                 "Backtesting...' (BCBS 22): a full year of "
+                                                 "daily backtesting observations"},
+    # ---- X7 unseen cross-domain case: online experiments and measurement (adb_c54;
+    # pre-registered 2026-11-08). Prefixed tech_ to avoid cross-builder collisions.
+    "tech_reliability_pass": {"field": "alpha", "op": ">=", "value": 0.70,
+                              "source": "Nunnally 1978 Psychometric Theory 2e (McGraw-Hill); "
+                                        "Vandenberg & Lance 2000 Organ Res Methods 3:4"},
+    "tech_cfa_fit_pass": {"field": "cfi", "op": ">=", "value": 0.95,
+                          "source": "Hu & Bentler 1999 Struct Equ Modeling 6:1 "
+                                    "(CFI+SRMR two-index combinatorial rule)"},
 }
 
 # --------------------------------------------------------------------------- exit codes

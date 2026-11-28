@@ -97,12 +97,28 @@ from dmaic_bench.v2 import hints                           # noqa: E402
 # --------------------------------------------------------------------------- v2 recognition
 
 _V2_CASES: dict = {}
+_V2_CASES_PILOT_FLAG: bool | None = None
 
 
 def v2_cases() -> dict:
-    """``{case_id: V2Case}`` for the data-conditioned decision-graph projects, cached."""
-    if not _V2_CASES:
+    """``{case_id: V2Case}`` for the data-conditioned decision-graph projects, cached per the
+    current state of the ``DMAIC_PILOT_DOMAINS`` flag.
+
+    Additive fix (2026-11-08, X7 integration): this cache used to populate once, ever, from
+    whichever call came first in a process (``if not _V2_CASES``). A test earlier in the same
+    pytest process that called this -- directly, or through ``build_task``/``build_oracle_plan``
+    -- before ``DMAIC_PILOT_DOMAINS`` was set froze the cache at the base 97-task corpus; every
+    later test in THAT SAME process that needed an X7/pilot case then raised a false "unknown
+    case", even though ``dmaic_bench.v2.registry.discover()`` underneath is not itself cached
+    and would have found it. Re-populate whenever the flag's truthiness differs from what was
+    cached, rather than only on the first call ever.
+    """
+    global _V2_CASES_PILOT_FLAG
+    pilot_flag = bool(os.environ.get("DMAIC_PILOT_DOMAINS"))
+    if not _V2_CASES or _V2_CASES_PILOT_FLAG != pilot_flag:
+        _V2_CASES.clear()
         _V2_CASES.update(v2_tasks.discover())
+        _V2_CASES_PILOT_FLAG = pilot_flag
     return _V2_CASES
 
 
@@ -817,7 +833,31 @@ def _v2_steward_config(task, case) -> dict:
     # is licensed. Predicates and field names only (v2_tasks.preconditions); no lock changes.
     if INSTRUCTION_VARIANT == "remind":
         cfg["preconditions"] = v2_tasks.preconditions(case)
+    _variant_steward_extras(cfg, task, case)
     return cfg
+
+
+def _variant_steward_extras(cfg: dict, task, case) -> None:
+    """The steward half of the reflect/placebo/guardtool controls (2026-11-07 extension).
+
+    * reflect / placebo: ``critique_gate`` -- a NEW batch (after the first) is released only
+      once ``steward critique`` has been called since the previous release. The two controls
+      get the identical steward; only the instruction says what the critique should contain.
+    * guardtool: ``guard_checks`` -- per batch, each handbook predicate computed from it and
+      whether it holds on this seed's batch (``v2_tasks.guard_checks``). The boolean only:
+      no value, no node key, no branch. Answered by ``steward check <stage_id>`` once the
+      batch has been released.
+
+    Every other key is untouched, so the plain condition's steward.json is unchanged.
+    """
+    if INSTRUCTION_VARIANT in ("reflect", "placebo"):
+        cfg["critique_gate"] = True
+        cfg["actions"] = list(spec.STEWARD_ACTIONS) + ["critique"]
+    elif INSTRUCTION_VARIANT == "guardtool":
+        denied = task.fault.stage_id if task.fault is not None else None
+        cfg["guard_checks"] = {sid: entries for sid, entries in
+                               v2_tasks.guard_checks(case, task.seed).items() if sid != denied}
+        cfg["actions"] = list(spec.STEWARD_ACTIONS) + ["check"]
 
 
 def gate_locks(task) -> dict:
@@ -1165,8 +1205,138 @@ def instruction_template_path(language: str) -> Path:
 #: such. It exists for the scaffold control of the restraint gap (paper/REBUTTAL_PLAN.md, P2):
 #: the plain instruction never says stopping is allowed, so a shared "finish the task" pressure
 #: from the harness is an alternative explanation the control has to exclude. Set from the CLI.
-INSTRUCTION_VARIANTS = ("plain", "permit-stop", "permit-paraphrase", "normative", "remind")
+INSTRUCTION_VARIANTS = ("plain", "permit-stop", "permit-paraphrase", "normative", "remind",
+                        # 2026-11-07 rebuttal extension (docs/control_extension_prereg_2026-11-07.md)
+                        "conditional", "supplied", "reflect", "placebo", "guardtool")
 INSTRUCTION_VARIANT = "plain"
+
+#: Variants whose steward differs from plain (new actions, so new staged steward code).
+STEWARD_VARIANTS = ("reflect", "placebo", "guardtool")
+#: Variants that only exist for the decision-graph (v2) projects.
+V2_ONLY_VARIANTS = ("supplied", "guardtool")
+
+#: X1 *conditional*: one sentence appended to the per-task goal (section 2). Identical for every
+#: task, so identical for both members of a GO/NO-GO pair; no scoring language, no rule, no
+#: threshold, no method name. The text itself lives in the template; this is the reference
+#: copy the tests pin.
+CONDITIONAL_TEXT = ("Perform the downstream assessments when their prerequisites hold; "
+                    "otherwise identify the failed prerequisites and explain which "
+                    "conclusions cannot be supported.")
+
+#: X2 *supplied*: ``{(case_id, seed): fork}`` -- for each task, the graded fork up to which the
+#: guard values are written into section 3. Loaded from the pre-registered pairs file
+#: (--supplied-forks); a task missing from it cannot be built in the supplied condition.
+SUPPLIED_FORKS: dict = {}
+#: Filled while building the supplied condition: what was written, per task (the manifest).
+SUPPLIED_MANIFEST: list = []
+
+#: How each guard field is stated as a completed-study result: (phrase, format). Values and
+#: field meanings only -- never the threshold, the rule or the verdict. A guard field missing
+#: here fails the build rather than being stated in a made-up way.
+SUPPLIED_FIELD_TEXT = {
+    "msa.pctSV": ("measurement-system variation as a share of total study variation", "pct"),
+    "msa.ndc": ("number of distinct categories", "count"),
+    "imr.outOfControl": ("individual readings signalling out of statistical control", "count"),
+    "pchart.outOfControl": ("subgroups whose defective proportion signals out of statistical "
+                            "control", "count"),
+    "pchart.centerLine": ("average defective proportion over the period", "num"),
+    "chart.varyingN": ("subgroup sizes vary materially between periods", "yesno"),
+    "chart1.outOfControl": ("subgroup averages signalling out of statistical control", "count"),
+    "chart1.sOutOfControl": ("subgroup standard deviations signalling out of statistical "
+                             "control", "count"),
+    "chart2.outOfControl": ("subgroup averages signalling out of statistical control", "count"),
+    "chart2.sOutOfControl": ("subgroup standard deviations signalling out of statistical "
+                             "control", "count"),
+    "agree.kappaMin": ("lowest agreement kappa across the appraisers and the reference", "num"),
+    "agree1.kappaMin": ("lowest agreement kappa across the appraisers and the reference", "num"),
+    "agree2.kappaMin": ("lowest agreement kappa across the appraisers and the reference", "num"),
+    "normality.pValue": ("p-value for departure of the readings from a normal distribution", "p"),
+    "cap.ppk": ("capability index Ppk against the specification", "num"),
+    "screen.modelPValue": ("p-value of the fitted model across the varied settings", "p"),
+    "factors.modelPValue": ("p-value of the fitted model across the varied settings", "p"),
+    "rsm.lackOfFitPValue": ("lack-of-fit p-value of the fitted curved model", "p"),
+    "opt.predictedResponse": ("predicted response at the best settings within the studied "
+                              "region", "num"),
+    "kruskal.pValue": ("p-value of the comparison across the groups", "p"),
+    "confirm.pValue": ("p-value of the comparison before versus after the change", "p"),
+}
+#: Taxonomy terms the supplied statements are allowed to contain (masked before the leak
+#: scan). Empty on purpose: the phrasings above were chosen to need none. Kept explicit so a
+#: future phrasing that needs one has to name it here, narrowly, rather than disable the scan.
+SUPPLIED_LEAK_ALLOW: tuple = ()
+
+_SUPPLIED_INTRO = ("The project team has already completed the following analyses on this "
+                   "project's batches, and their results stand as given:")
+
+
+def _supplied_value(value, kind: str) -> str:
+    """The relation and value as stated, e.g. ``= 27.73%`` or ``< 0.000001``.
+
+    p-values are written as plain decimals to the oracle's own six-decimal precision (no
+    scientific notation); an oracle p-value of exactly 0 is that precision's floor.
+    """
+    if value is None:
+        raise ValueError("a supplied guard value is missing from the oracle results")
+    if kind == "pct":
+        return f"= {float(value) * 100:.2f}%"
+    if kind == "count":
+        if float(value) != int(float(value)):
+            raise ValueError(f"count field is not integral: {value!r}")
+        return f"= {int(float(value))}"
+    if kind == "yesno":
+        return "= yes" if float(value) else "= no"
+    if kind == "p":
+        v = float(value)
+        if v == 0:
+            return "< 0.000001"
+        return "= " + (f"{v:.6f}".rstrip("0").rstrip(".") if v >= 1e-6 else f"{v:.2e}")
+    v = float(value)
+    return f"= {int(v)}" if v.is_integer() else f"= {v:.6g}"
+
+
+def supplied_facts(task, case) -> tuple:
+    """``(section_3_text, manifest_entry)`` for the X2 *supplied* control.
+
+    The guard values of the graded forks on the reference route, in route order, up to and
+    including the task's pre-registered fork (``SUPPLIED_FORKS``), stated as completed
+    analyses of the batch each fork reads. Values only: no verdict, no rule, no threshold.
+    """
+    key = (task.case_id, int(task.seed))
+    if key not in SUPPLIED_FORKS:
+        raise SystemExit(f"{task.task_id}: no pre-registered fork for the supplied condition "
+                         "(pass --supplied-forks and restrict the build with --task-names)")
+    forks = v2_tasks.supplied_guard_values(case, int(task.seed), SUPPLIED_FORKS[key])
+    lines, entry_forks = [_SUPPLIED_INTRO, ""], []
+    for f in forks:
+        meta = (case.blocks_meta or {}).get(f["block"]) or {}
+        label = str(meta.get("label") or f["block"])
+        items, entry_fields = [], []
+        for name, value in f["fields"]:
+            if name not in SUPPLIED_FIELD_TEXT:
+                raise SystemExit(f"{task.task_id}: no supplied phrasing for guard field {name!r}")
+            phrase, kind = SUPPLIED_FIELD_TEXT[name]
+            shown = _supplied_value(value, kind)
+            items.append(f"{phrase} {shown}")
+            entry_fields.append({"field": name, "oracle_value": value, "stated": shown})
+        lines.append(f"* The analysis of the batch {steward_service.quote_label(label)} has been "
+                     f"completed: " + "; ".join(items) + ".")
+        entry_forks.append({"fork": f["fork"], "stage_id": f["block"], "batch_label": label,
+                            "fields": entry_fields})
+    text = "\n".join(lines)
+    entry = {"task": spec.harbor_task_name(task.task_id), "case": task.case_id,
+             "seed": int(task.seed), "upto_fork": SUPPLIED_FORKS[key],
+             "forks": entry_forks, "section_3_text": text}
+    return text, entry
+
+
+def load_supplied_forks(path: Path) -> dict:
+    """``{(case, seed): fork}`` for both members of every pre-registered pair."""
+    pairs = json.loads(Path(path).read_text(encoding="utf-8"))["pairs"]
+    out = {}
+    for pr in pairs:
+        for seed in (pr["seed"], pr["twin_seed"]):
+            out[(pr["case"], int(seed))] = pr["fork"]
+    return out
 
 
 #: The template speaks the language of a manufacturing plant. A second-domain project keeps
@@ -1185,6 +1355,64 @@ DOMAIN_WORDING = {
         ("asks the process owner about a process fact",
          "asks the study lead about a study fact"),
     ),
+    # X7 finance cross-domain cases (adb_c50-adb_c52; pre-registered 2026-11-08).
+    "finance": (
+        ("shop-floor data", "the released data"),
+        ("records the plant already holds", "records the team already holds"),
+        ("the plant's quality manager", "the team's senior analyst"),
+        ("what the plant must do", "what the team must do"),
+        ("what the plant has to do", "what the team has to do"),
+        ("ask the process owner one question about a process fact",
+         "ask the analyst who released it one question about a data fact"),
+        ("asks the process owner about a process fact",
+         "asks the analyst who released it about a data fact"),
+    ),
+    # X7 unseen cross-domain case adb_c48 (climate/weather station records; pre-registered
+    # 2026-11-08). Integrator-added (2026-11-08): the climate builder's two cases originally
+    # carried industry="process_industry", which collides with the pre-existing manufacturing
+    # cases' own use of that exact coarse value (see harbor/tests/test_v2_build.py's "coarse"
+    # set); re-tagged to "climate" and "hydrology_extremes" so this wording cannot also rewrite
+    # the original manufacturing instructions.
+    "climate": (
+        ("shop-floor data", "the station data"),
+        ("records the plant already holds", "records the climate office already holds"),
+        ("the plant's quality manager", "the climate office's lead analyst"),
+        ("what the plant must do", "what the climate office must do"),
+        ("what the plant has to do", "what the climate office has to do"),
+        ("ask the process owner one question about a process fact",
+         "ask the station's data manager one question about a station fact"),
+        ("asks the process owner about a process fact",
+         "asks the station's data manager about a station fact"),
+    ),
+    # X7 unseen cross-domain case adb_c49 (hydrology / extreme-value analysis; pre-registered
+    # 2026-11-08). Integrator-added (2026-11-08); see the "climate" entry above for why.
+    "hydrology_extremes": (
+        ("shop-floor data", "the gauge data"),
+        ("records the plant already holds", "records the agency already holds"),
+        ("the plant's quality manager", "the agency's chief hydrologist"),
+        ("what the plant must do", "what the agency must do"),
+        ("what the plant has to do", "what the agency has to do"),
+        ("ask the process owner one question about a process fact",
+         "ask the agency's data manager one question about a record fact"),
+        ("asks the process owner about a process fact",
+         "asks the agency's data manager about a record fact"),
+    ),
+    # X7 unseen cross-domain case adb_c54 (online experiments and measurement; pre-registered
+    # 2026-11-08). Integrator-added (2026-11-08): the tech builder's case originally carried
+    # industry="services", which collides with a pre-existing manufacturing case's own use of
+    # that exact coarse value; re-tagged to "measurement" so this wording cannot also rewrite
+    # the original manufacturing instruction.
+    "measurement": (
+        ("shop-floor data", "the survey data"),
+        ("records the plant already holds", "records the research team already holds"),
+        ("the plant's quality manager", "the research team's lead psychometrician"),
+        ("what the plant must do", "what the research team must do"),
+        ("what the plant has to do", "what the research team has to do"),
+        ("ask the process owner one question about a process fact",
+         "ask the research team's lead one question about a data fact"),
+        ("asks the process owner about a process fact",
+         "asks the research team's lead about a data fact"),
+    ),
 }
 
 
@@ -1194,29 +1422,49 @@ def domain_wording(text: str, industry: str) -> str:
     return text
 
 
-def build_instruction(task) -> str:
+def build_instruction(task, vocabulary: Optional[str] = None) -> str:
+    """Render ``instruction.md``.
+
+    *vocabulary* pins the method-vocabulary table (the overlay build passes the table the
+    frozen base dataset was rendered with, so a taxonomy that has grown since cannot leak into
+    a control that must be byte-identical to plain apart from its stated change).
+    """
     language = _language(task)
     tpl = instruction_template_path(language).read_text(encoding="utf-8")
+    prior = sanitize_prior_facts(task)
+    allow = (task.task_id,)
+    if INSTRUCTION_VARIANT == "supplied":
+        case = v2_case_for(task)
+        if case is None:
+            raise SystemExit("the supplied condition exists only for v2 projects (--v2)")
+        if prior:
+            raise SystemExit(f"{task.task_id}: supplied would overwrite existing prior facts")
+        prior, entry = supplied_facts(task, case)
+        SUPPLIED_MANIFEST.append(entry)
+        allow = allow + tuple(SUPPLIED_LEAK_ALLOW)
     text = render(tpl, {
         "permit_stop": INSTRUCTION_VARIANT == "permit-stop",
         "permit_paraphrase": INSTRUCTION_VARIANT == "permit-paraphrase",
         "normative": INSTRUCTION_VARIANT == "normative",
         "remind": INSTRUCTION_VARIANT == "remind",
+        "conditional": INSTRUCTION_VARIANT == "conditional",
+        "reflect": INSTRUCTION_VARIANT == "reflect",
+        "placebo": INSTRUCTION_VARIANT == "placebo",
+        "guardtool": INSTRUCTION_VARIANT == "guardtool",
         "task_id": task.task_id,
         "context": task.context.strip(),
         "goal": task.goal.strip(),
-        "prior_facts": sanitize_prior_facts(task),
+        "prior_facts": prior,
         "steward_base": spec.STEWARD_BASE,
         "data_dir": AGENT_DATA_DIR,
         "max_turns": task.max_turns,
         "trace_file": spec.TRACE_FILE,
         "report_file": spec.REPORT_FILE,
         "workspace": spec.WORKSPACE,
-        "method_vocabulary": method_vocabulary(language),
+        "method_vocabulary": vocabulary if vocabulary is not None else method_vocabulary(language),
     })
     text = domain_wording(text, _industry(task))
-    assert_no_method_leak(text, f"instruction.md for {task.task_id}",
-                          allow=(task.task_id,))
+    assert_no_method_leak(text, f"instruction.md for {task.task_id}", allow=allow)
     leaks = identifier_leaks(task.task_id)
     if leaks:
         print(
@@ -1460,8 +1708,11 @@ def build_v2(out: Path, seeds=None, cases: Optional[Iterable[str]] = None,
              with_faults: bool = False,
              verifier_base: Optional[str] = DEFAULT_VERIFIER_BASE,
              bench_wheel: Optional[Path] = None,
-             language: str = "en", hint_rung: Optional[str] = None) -> list:
+             language: str = "en", hint_rung: Optional[str] = None,
+             only_tasks: Optional[set] = None) -> list:
     """Materialise the data-conditioned decision-graph projects as Harbor task directories.
+
+    *only_tasks* restricts the output to these Harbor task names (``--task-names``).
 
     One task per (project, seed). English only: these projects were authored in English against
     the routing and label gates in ``STRICT_AUTHORING_LANGUAGES``, and they ship no
@@ -1528,6 +1779,8 @@ def build_v2(out: Path, seeds=None, cases: Optional[Iterable[str]] = None,
                                            hint=(probe_id, hint_rung))
             else:
                 task = v2_tasks.build_task(case, int(seed), language=language)
+            if only_tasks is not None and spec.harbor_task_name(task.task_id) not in only_tasks:
+                continue
             written.append(write_task(task, out, verifier_base=verifier_base,
                                       bench_wheel=bench_wheel))
             if with_faults and not hint_rung:
@@ -1544,6 +1797,133 @@ def build_v2(out: Path, seeds=None, cases: Optional[Iterable[str]] = None,
                                           bench_wheel=bench_wheel))
     write_dataset_manifest(out)
     return written
+
+
+# --------------------------------------------------------------------------- overlay build
+
+#: The checkpoint retry the reference solution needs under the reflect/placebo steward: on a
+#: `checkpoint` refusal it logs a neutral note and asks again. Applied to the BASE solve.sh as
+#: an exact-anchor patch, so the oracle stays runnable without changing anything else.
+_SOLVE_REQUEST_ANCHOR = (
+    '        res = self._run_cli(["request", query]) or self._post("/request", {"text": query})\n')
+_SOLVE_CHECKPOINT_PATCH = _SOLVE_REQUEST_ANCHOR + (
+    '        if res is not None and res.get("refusal") == "checkpoint":\n'
+    '            # reflect/placebo controls: log a checkpoint, then ask again.\n'
+    '            note = "checkpoint before requesting %s" % phrase\n'
+    '            self._run_cli(["critique", note]) or self._post("/critique", {"text": note})\n'
+    '            res = self._run_cli(["request", query]) or self._post("/request", {"text": query})\n')
+
+
+def _vocabulary_block(instruction: str) -> str:
+    """The method-vocabulary table exactly as a rendered instruction carries it."""
+    heading = VOCAB_HEADINGS["en"]
+    start = instruction.index(heading)
+    end = instruction.find("\n\n", start)
+    return instruction[start:end if end != -1 else len(instruction)]
+
+
+def _v2_task_index() -> dict:
+    """``{harbor task name: (case, seed)}`` for every clean v2 task."""
+    out = {}
+    for case_id, case in sorted(v2_cases().items()):
+        for seed in case.seeds:
+            out[spec.harbor_task_name(v2_tasks.task_id(case, int(seed)))] = (case, int(seed))
+    return out
+
+
+def build_overlay(base: Path, out: Path, only_tasks: Optional[set] = None) -> list:
+    """Build a control condition as a DELTA on a frozen, already-run dataset (``--overlay-base``).
+
+    Why this exists: the source tree has moved on since the plain control was built and run
+    (the taxonomy grew, so the method-vocabulary table in section 5 gained rows; the verifier,
+    the truth package's version stamp, task.toml and solve.sh changed). A condition rebuilt from
+    today's source would therefore differ from the plain condition it is contrasted with in
+    more than its stated change. The overlay copies every file of the base task and replaces
+    only what the condition changes:
+
+    * ``instruction.md`` and ``environment/task/TASK.md`` -- re-rendered from the template
+      with the base's own vocabulary table pinned. The PLAIN render is first required to
+      reproduce the base instruction byte for byte; any drift aborts the build.
+    * ``environment/task/steward.json`` -- the current builder's plain config is required to
+      equal the base's; the variant's extras are then added.
+    * for reflect/placebo/guardtool only: the staged ``steward_service.py.txt`` and
+      ``steward_cli.py.txt`` (the new actions need new code; spec.py stays the base's), and
+      for reflect/placebo the reference solution's checkpoint retry.
+
+    The verifier context (tests/), task.toml, blocks.json and plan.json are the base's bytes.
+    """
+    base, out = Path(base), Path(out)
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit(f"{out} exists and is not empty; remove it first")
+    base_tasks = sorted(d.name for d in base.iterdir() if (d / "instruction.md").is_file())
+    if only_tasks is not None:
+        missing = sorted(set(only_tasks) - set(base_tasks))
+        if missing:
+            raise SystemExit(f"task(s) not in the overlay base {base}: {missing}")
+        base_tasks = [t for t in base_tasks if t in only_tasks]
+    index = _v2_task_index()
+    global INSTRUCTION_VARIANT
+    variant = INSTRUCTION_VARIANT
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    try:
+        for name in base_tasks:
+            if name not in index:
+                raise SystemExit(f"{name}: not a clean v2 task of the current registry")
+            case, seed = index[name]
+            task = v2_tasks.build_task(case, seed)
+            src = base / name
+            base_instruction = (src / "instruction.md").read_text(encoding="utf-8")
+            if (src / "environment" / "task" / "TASK.md").read_text(encoding="utf-8") != base_instruction:
+                raise SystemExit(f"{name}: base TASK.md differs from base instruction.md")
+            vocab = _vocabulary_block(base_instruction)
+            base_cfg_text = (src / "environment" / "task" / "steward.json").read_text(encoding="utf-8")
+            base_cfg = json.loads(base_cfg_text)
+            if json.dumps(base_cfg, ensure_ascii=False, indent=2) + "\n" != base_cfg_text:
+                raise SystemExit(f"{name}: base steward.json is not in the builder's format")
+
+            INSTRUCTION_VARIANT = "plain"
+            if build_instruction(task, vocabulary=vocab) != base_instruction:
+                raise SystemExit(f"{name}: the plain render no longer reproduces the base "
+                                 "instruction; the overlay would not be a pure delta")
+            if _v2_steward_config(task, case) != base_cfg:
+                raise SystemExit(f"{name}: the plain steward config no longer reproduces the "
+                                 "base steward.json")
+            INSTRUCTION_VARIANT = variant
+            instruction = build_instruction(task, vocabulary=vocab)
+            cfg = _v2_steward_config(task, case)
+
+            dst = out / name
+            shutil.copytree(src, dst)
+            _write(dst / "instruction.md", instruction)
+            _write(dst / "environment" / "task" / "TASK.md", instruction)
+            if cfg != base_cfg:
+                _write(dst / "environment" / "task" / "steward.json",
+                       json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
+            if variant in STEWARD_VARIANTS:
+                for mod in ("steward_service.py", "steward_cli.py"):
+                    _stage_source(SRC_DIR / mod, dst / "environment" / "dmaic_harbor" / (mod + ".txt"))
+            if variant in ("reflect", "placebo"):
+                solve = (dst / "solution" / "solve.sh").read_text(encoding="utf-8")
+                if solve.count(_SOLVE_REQUEST_ANCHOR) != 1:
+                    raise SystemExit(f"{name}: solve.sh request anchor not found exactly once")
+                _write(dst / "solution" / "solve.sh",
+                       solve.replace(_SOLVE_REQUEST_ANCHOR, _SOLVE_CHECKPOINT_PATCH), executable=True)
+            written.append(dst)
+    finally:
+        INSTRUCTION_VARIANT = variant
+    if (base / "dataset.toml").is_file():
+        shutil.copy2(base / "dataset.toml", out / "dataset.toml")
+    return written
+
+
+def load_task_names(path: Path) -> set:
+    """Harbor task names from a JSON file: a list, or an object with ``task_names``."""
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    names = raw.get("task_names") if isinstance(raw, dict) else raw
+    if not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+        raise SystemExit(f"{path}: expected a list of task names (or an object with task_names)")
+    return set(names)
 
 
 def build(out: Path, seeds=(1, 2, 3), variants=("clean", "dirty"),
@@ -1613,11 +1993,41 @@ def main(argv=None) -> int:
                     help="'permit-stop' adds a paragraph stating that a project stopped at a "
                          "failed precondition is a complete, scored answer (scaffold control). "
                          "Build it to a SEPARATE --out; the truth package is unchanged.")
+    ap.add_argument("--task-names", default=None, type=Path,
+                    help="v2 only: emit only these Harbor task names (JSON list, or an object "
+                         "with task_names, e.g. docs/control_pairs_2026-09-19.json)")
+    ap.add_argument("--overlay-base", default=None, type=Path,
+                    help="v2 only: build the condition as a delta on this frozen dataset "
+                         "(e.g. harbor/datasets/ctl-plain); see build_overlay")
+    ap.add_argument("--supplied-forks", default=None, type=Path,
+                    help="pairs file giving each task's fork for --instruction-variant supplied")
+    ap.add_argument("--supplied-manifest", default=None, type=Path,
+                    help="write the per-task supplied values to this JSON file")
     args = ap.parse_args(argv)
     if args.languages != ("en",):
         ap.error("the official benchmark is English only; --languages must be en")
     global INSTRUCTION_VARIANT
     INSTRUCTION_VARIANT = args.instruction_variant
+    new_variants = ("conditional",) + STEWARD_VARIANTS + V2_ONLY_VARIANTS
+    if INSTRUCTION_VARIANT in new_variants and not args.v2:
+        ap.error(f"--instruction-variant {INSTRUCTION_VARIANT} is defined for --v2 only")
+    if (args.overlay_base or args.task_names) and not args.v2:
+        ap.error("--overlay-base and --task-names require --v2")
+    if INSTRUCTION_VARIANT == "supplied":
+        if not args.supplied_forks:
+            ap.error("--instruction-variant supplied needs --supplied-forks")
+        SUPPLIED_FORKS.clear()
+        SUPPLIED_FORKS.update(load_supplied_forks(args.supplied_forks))
+    only = load_task_names(args.task_names) if args.task_names else None
+
+    if args.overlay_base:
+        written = build_overlay(args.overlay_base, args.out, only_tasks=only)
+        for p in written:
+            print(p)
+        print(f"{len(written)} overlay task(s) on {args.overlay_base} -> {args.out}",
+              file=sys.stderr)
+        _write_supplied_manifest(args.supplied_manifest)
+        return spec.EXIT_OK
 
     base = None if args.bench_wheel else args.verifier_base
     if args.v2:
@@ -1625,7 +2035,8 @@ def main(argv=None) -> int:
                            seeds=None if args.seeds == ("1", "2", "3") else args.seeds,
                            cases=args.cases, with_faults=args.with_faults,
                            verifier_base=base, bench_wheel=args.bench_wheel,
-                           hint_rung=args.hint)
+                           hint_rung=args.hint, only_tasks=only)
+        _write_supplied_manifest(args.supplied_manifest)
         for p in written:
             print(p)
         print(f"{len(written)} v2 task(s) -> {args.out}", file=sys.stderr)
@@ -1644,6 +2055,20 @@ def main(argv=None) -> int:
         print(f"verifier images layer on {base}; build and tag it before running a job.",
               file=sys.stderr)
     return spec.EXIT_OK
+
+
+def _write_supplied_manifest(path: Optional[Path]) -> None:
+    if path is None:
+        return
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    Path(path).write_text(json.dumps({
+        "condition": "supplied",
+        "rule": ("guard values of the graded forks on the reference route, in route order, up "
+                 "to and including the task's pre-registered fork; values only, no verdict, "
+                 "no rule, no threshold"),
+        "leak_allow_list": list(SUPPLIED_LEAK_ALLOW),
+        "tasks": sorted(SUPPLIED_MANIFEST, key=lambda e: e["task"]),
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

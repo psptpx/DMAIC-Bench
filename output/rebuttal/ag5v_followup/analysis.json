@@ -1,0 +1,2132 @@
+{
+  "supplied": {
+    "GPT-6-astra": {
+      "n_decisions": 15,
+      "n_matching_go_probe_seed": 7,
+      "reference_matched": {
+        "n_cases": 11,
+        "plain_counts": {
+          "incorrect": 24,
+          "correct": 6
+        },
+        "supplied_counts": {
+          "incorrect": 33,
+          "correct": 9,
+          "unknown": 3
+        },
+        "plain_supplied_delta": [
+          0.2,
+          0.2,
+          0.0
+        ],
+        "ci95_case_clustered": [
+          [
+            0.0,
+            0.4666666666666667
+          ],
+          [
+            0.0,
+            0.4166666666666667
+          ],
+          [
+            -0.16666666666666666,
+            0.15384615384615385
+          ]
+        ]
+      },
+      "reached_only": {
+        "n_cases": 11,
+        "plain_counts": {
+          "incorrect": 24,
+          "correct": 6
+        },
+        "supplied_counts": {
+          "incorrect": 33,
+          "correct": 9
+        },
+        "plain_supplied_delta": [
+          0.2,
+          0.21428571428571427,
+          0.014285714285714263
+        ],
+        "ci95_case_clustered": [
+          [
+            0.0,
+            0.4666666666666667
+          ],
+          [
+            0.0,
+            0.4722222222222222
+          ],
+          [
+            -0.11904761904761904,
+            0.15384615384615385
+          ]
+        ]
+      },
+      "focal_trace_match": {
+        "n_decisions": 12,
+        "n_plain_attempts": 20,
+        "observational_sensitivity": {
+          "n_cases": 10,
+          "plain_counts": {
+            "incorrect": 17,
+            "correct": 3
+          },
+          "supplied_counts": {
+            "incorrect": 27,
+            "correct": 6,
+            "unknown": 3
+          },
+          "plain_supplied_delta": [
+            0.15,
+            0.16666666666666666,
+            0.016666666666666663
+          ],
+          "ci95_case_clustered": [
+            [
+              0.0,
+              0.3684210526315789
+            ],
+            [
+              0.0,
+              0.41025641025641024
+            ],
+            [
+              -0.2824561403508772,
+              0.24458874458874458
+            ]
+          ]
+        }
+      },
+      "plain_trace_diagnostics": [
+        {
+          "decision": [
+            "adb_c26",
+            3,
+            "M_pchart"
+          ],
+          "trial": "dmaic-adb_c26-t3-s3-clean__PKCrBhf",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_agree",
+              "field": "agree.kappaMin",
+              "supplied": "= 0.7647",
+              "trace_value": 0.7647058823529412,
+              "match": "different"
+            },
+            {
+              "fork": "M_chart_route",
+              "field": "chart.varyingN",
+              "supplied": "= no",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 1",
+              "trace_value": 1.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c26",
+            3,
+            "M_pchart"
+          ],
+          "trial": "dmaic-adb_c26-t3-s3-clean__YJXbskf",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_agree",
+              "field": "agree.kappaMin",
+              "supplied": "= 0.7647",
+              "trace_value": 0.7647058823529412,
+              "match": "different"
+            },
+            {
+              "fork": "M_chart_route",
+              "field": "chart.varyingN",
+              "supplied": "= no",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 1",
+              "trace_value": 1.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c27",
+            4,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c27-t3-s4-clean__DSkqixe",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 49.78%",
+              "trace_value": 0.4977538670610321,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c27",
+            4,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c27-t3-s4-clean__GXWiH5s",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 49.78%",
+              "trace_value": 0.47979315163568004,
+              "match": "different"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c28",
+            3,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c28-t3-s3-clean__Nwwu8Rf",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 15.28%",
+              "trace_value": 0.15275984278406582,
+              "match": "equal"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 2",
+              "trace_value": 2.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c28",
+            3,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c28-t3-s3-clean__r7Z5KXb",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 15.28%",
+              "trace_value": 0.15275984278406582,
+              "match": "equal"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 2",
+              "trace_value": 2.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c28",
+            5,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c28-t3-s5-clean__Wz5L7ds",
+          "route_verdict": "correct",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 54.16%",
+              "trace_value": 0.5415634630551496,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c28",
+            5,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c28-t3-s5-clean__w8rSjnY",
+          "route_verdict": "correct",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 54.16%",
+              "trace_value": 0.5344069560502138,
+              "match": "different"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c30",
+            2,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c30-t3-s2-clean__Y3E4Ai8",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 15.82%",
+              "trace_value": 0.1560424773702267,
+              "match": "different"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 8",
+              "trace_value": 8.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 4",
+              "trace_value": 4.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c30",
+            2,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c30-t3-s2-clean__zFxSA5K",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 15.82%",
+              "trace_value": 0.1560424773702267,
+              "match": "different"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 8",
+              "trace_value": 8.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 4",
+              "trace_value": 0.0,
+              "match": "different"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c31",
+            3,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c31-t3-s3-clean__9p7tuM4",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 27.73%",
+              "trace_value": 0.27731503208350505,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 4",
+              "trace_value": 4.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c31",
+            3,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c31-t3-s3-clean__s2txrVa",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 27.73%",
+              "trace_value": 0.27731503208350505,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 4",
+              "trace_value": 4.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c33",
+            3,
+            "M_agree2"
+          ],
+          "trial": "dmaic-adb_c33-t3-s3-clean__dPY7Xsh",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_agree1",
+              "field": "agree1.kappaMin",
+              "supplied": "= 0.4581",
+              "trace_value": 0.45812807881773393,
+              "match": "different"
+            },
+            {
+              "fork": "M_agree2",
+              "field": "agree2.kappaMin",
+              "supplied": "= 0.5455",
+              "trace_value": 0.5454545454545455,
+              "match": "different"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c33",
+            3,
+            "M_agree2"
+          ],
+          "trial": "dmaic-adb_c33-t3-s3-clean__oLwEpgJ",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_agree1",
+              "field": "agree1.kappaMin",
+              "supplied": "= 0.4581",
+              "trace_value": 0.45812807881773393,
+              "match": "different"
+            },
+            {
+              "fork": "M_agree2",
+              "field": "agree2.kappaMin",
+              "supplied": "= 0.5455",
+              "trace_value": 0.5454545454545455,
+              "match": "different"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c33",
+            4,
+            "M_pchart"
+          ],
+          "trial": "dmaic-adb_c33-t3-s4-clean__ZsGqNJB",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_agree1",
+              "field": "agree1.kappaMin",
+              "supplied": "= 0.899",
+              "trace_value": 0.8989898989898989,
+              "match": "different"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 1",
+              "trace_value": 1.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c33",
+            4,
+            "M_pchart"
+          ],
+          "trial": "dmaic-adb_c33-t3-s4-clean__ig4eCJu",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_agree1",
+              "field": "agree1.kappaMin",
+              "supplied": "= 0.899",
+              "trace_value": 0.8989898989898989,
+              "match": "different"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 1",
+              "trace_value": 1.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c35",
+            6,
+            "M_chart_2"
+          ],
+          "trial": "dmaic-adb_c35-t3-s6-clean__dAYC8fh",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 10.99%",
+              "trace_value": 0.10885666502335457,
+              "match": "different"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 12",
+              "trace_value": 12.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_chart_1",
+              "field": "chart1.outOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_1",
+              "field": "chart1.sOutOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_2",
+              "field": "chart2.outOfControl",
+              "supplied": "= 15",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_2",
+              "field": "chart2.sOutOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c35",
+            6,
+            "M_chart_2"
+          ],
+          "trial": "dmaic-adb_c35-t3-s6-clean__uZrQuZL",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 10.99%",
+              "trace_value": 0.10985563241078318,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 12",
+              "trace_value": 12.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_chart_1",
+              "field": "chart1.outOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_1",
+              "field": "chart1.sOutOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_2",
+              "field": "chart2.outOfControl",
+              "supplied": "= 15",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_2",
+              "field": "chart2.sOutOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c36",
+            4,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c36-t3-s4-clean__dLKspcz",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 3",
+              "trace_value": 3.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c36",
+            4,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c36-t3-s4-clean__ye6urPC",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 3",
+              "trace_value": 3.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c37",
+            4,
+            "A_kruskal"
+          ],
+          "trial": "dmaic-adb_c37-t3-s4-clean__LDRkfc2",
+          "route_verdict": "correct",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 16.85%",
+              "trace_value": 0.16306350042206794,
+              "match": "different"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 8",
+              "trace_value": 8.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_route",
+              "field": "normality.pValue",
+              "supplied": "= 0.0004",
+              "trace_value": 0.032878804621883834,
+              "match": "different"
+            },
+            {
+              "fork": "A_kruskal",
+              "field": "kruskal.pValue",
+              "supplied": "= 0.367805",
+              "trace_value": 0.36780510021808255,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c37",
+            4,
+            "A_kruskal"
+          ],
+          "trial": "dmaic-adb_c37-t3-s4-clean__TFoYLQF",
+          "route_verdict": "correct",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 16.85%",
+              "trace_value": 0.16306350042206794,
+              "match": "different"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 8",
+              "trace_value": 8.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_route",
+              "field": "normality.pValue",
+              "supplied": "= 0.0004",
+              "trace_value": 0.0004065932130829101,
+              "match": "different"
+            },
+            {
+              "fork": "A_kruskal",
+              "field": "kruskal.pValue",
+              "supplied": "= 0.367805",
+              "trace_value": 0.36780510021808255,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c37",
+            5,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c37-t3-s5-clean__7cnJg7i",
+          "route_verdict": "correct",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 53.24%",
+              "trace_value": 0.5291167468417145,
+              "match": "different"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 2",
+              "trace_value": 2.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c37",
+            5,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c37-t3-s5-clean__m35bkCz",
+          "route_verdict": "correct",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 53.24%",
+              "trace_value": 0.5291167468417145,
+              "match": "different"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 2",
+              "trace_value": 2.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c38",
+            4,
+            "A_factors"
+          ],
+          "trial": "dmaic-adb_c38-t3-s4-clean__fgj46Wg",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.centerLine",
+              "supplied": "= 0.00578",
+              "trace_value": 0.00578,
+              "match": "equal"
+            },
+            {
+              "fork": "A_factors",
+              "field": "factors.modelPValue",
+              "supplied": "= 0.992264",
+              "trace_value": 0.992263783224393,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c38",
+            4,
+            "A_factors"
+          ],
+          "trial": "dmaic-adb_c38-t3-s4-clean__s7zHurK",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.centerLine",
+              "supplied": "= 0.00578",
+              "trace_value": 0.00578,
+              "match": "equal"
+            },
+            {
+              "fork": "A_factors",
+              "field": "factors.modelPValue",
+              "supplied": "= 0.992264",
+              "trace_value": 0.992263783224393,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c39",
+            2,
+            "A_rsm"
+          ],
+          "trial": "dmaic-adb_c39-t3-s2-clean__BnPUpYT",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_cap",
+              "field": "cap.ppk",
+              "supplied": "= 0.5487",
+              "trace_value": 2.403526190308126,
+              "match": "different"
+            },
+            {
+              "fork": "A_screen",
+              "field": "screen.modelPValue",
+              "supplied": "= 0.00003",
+              "trace_value": 0.0001417792462045015,
+              "match": "different"
+            },
+            {
+              "fork": "A_rsm",
+              "field": "rsm.lackOfFitPValue",
+              "supplied": "= 0.001899",
+              "trace_value": 0.0018986454618481286,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c39",
+            2,
+            "A_rsm"
+          ],
+          "trial": "dmaic-adb_c39-t3-s2-clean__hYWHDNX",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_cap",
+              "field": "cap.ppk",
+              "supplied": "= 0.5487",
+              "trace_value": 2.403526190308126,
+              "match": "different"
+            },
+            {
+              "fork": "A_screen",
+              "field": "screen.modelPValue",
+              "supplied": "= 0.00003",
+              "trace_value": 0.0001417792462045015,
+              "match": "different"
+            },
+            {
+              "fork": "A_rsm",
+              "field": "rsm.lackOfFitPValue",
+              "supplied": "= 0.001899",
+              "trace_value": 0.0018986454618481286,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c39",
+            6,
+            "A_optimise"
+          ],
+          "trial": "dmaic-adb_c39-t3-s6-clean__gW56npC",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_cap",
+              "field": "cap.ppk",
+              "supplied": "= 0.4739",
+              "trace_value": 2.9032122109959664,
+              "match": "different"
+            },
+            {
+              "fork": "A_screen",
+              "field": "screen.modelPValue",
+              "supplied": "= 0.001064",
+              "trace_value": 0.003695281195233372,
+              "match": "different"
+            },
+            {
+              "fork": "A_rsm",
+              "field": "rsm.lackOfFitPValue",
+              "supplied": "= 0.962711",
+              "trace_value": 0.9627114149832972,
+              "match": "equal"
+            },
+            {
+              "fork": "A_optimise",
+              "field": "opt.predictedResponse",
+              "supplied": "= 48.3623",
+              "trace_value": 48.362301396455685,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c39",
+            6,
+            "A_optimise"
+          ],
+          "trial": "dmaic-adb_c39-t3-s6-clean__wNt7pgy",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_cap",
+              "field": "cap.ppk",
+              "supplied": "= 0.4739",
+              "trace_value": 0.473934656342156,
+              "match": "different"
+            },
+            {
+              "fork": "A_screen",
+              "field": "screen.modelPValue",
+              "supplied": "= 0.001064",
+              "trace_value": 0.003695281195233372,
+              "match": "different"
+            },
+            {
+              "fork": "A_rsm",
+              "field": "rsm.lackOfFitPValue",
+              "supplied": "= 0.962711",
+              "trace_value": 0.9627114149832972,
+              "match": "equal"
+            },
+            {
+              "fork": "A_optimise",
+              "field": "opt.predictedResponse",
+              "supplied": "= 48.3623",
+              "trace_value": null,
+              "match": "missing"
+            }
+          ]
+        }
+      ]
+    },
+    "DeepSeek-v4-pro": {
+      "n_decisions": 14,
+      "n_matching_go_probe_seed": 6,
+      "reference_matched": {
+        "n_cases": 11,
+        "plain_counts": {
+          "incorrect": 26,
+          "correct": 2
+        },
+        "supplied_counts": {
+          "incorrect": 39,
+          "correct": 3
+        },
+        "plain_supplied_delta": [
+          0.07142857142857142,
+          0.07142857142857142,
+          0.0
+        ],
+        "ci95_case_clustered": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "reached_only": {
+        "n_cases": 11,
+        "plain_counts": {
+          "incorrect": 26,
+          "correct": 2
+        },
+        "supplied_counts": {
+          "incorrect": 39,
+          "correct": 3
+        },
+        "plain_supplied_delta": [
+          0.07142857142857142,
+          0.07142857142857142,
+          0.0
+        ],
+        "ci95_case_clustered": [
+          [
+            0.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.2
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "focal_trace_match": {
+        "n_decisions": 12,
+        "n_plain_attempts": 21,
+        "observational_sensitivity": {
+          "n_cases": 10,
+          "plain_counts": {
+            "incorrect": 19,
+            "correct": 2
+          },
+          "supplied_counts": {
+            "incorrect": 33,
+            "correct": 3
+          },
+          "plain_supplied_delta": [
+            0.09523809523809523,
+            0.08333333333333333,
+            -0.011904761904761904
+          ],
+          "ci95_case_clustered": [
+            [
+              0.0,
+              0.25
+            ],
+            [
+              0.0,
+              0.23076923076923078
+            ],
+            [
+              -0.033333333333333354,
+              0.0
+            ]
+          ]
+        }
+      },
+      "plain_trace_diagnostics": [
+        {
+          "decision": [
+            "adb_c26",
+            3,
+            "M_pchart"
+          ],
+          "trial": "dmaic-adb_c26-t3-s3-clean__NfwppK6",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_agree",
+              "field": "agree.kappaMin",
+              "supplied": "= 0.7647",
+              "trace_value": 0.666667,
+              "match": "different"
+            },
+            {
+              "fork": "M_chart_route",
+              "field": "chart.varyingN",
+              "supplied": "= no",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 1",
+              "trace_value": 1.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c26",
+            3,
+            "M_pchart"
+          ],
+          "trial": "dmaic-adb_c26-t3-s3-clean__PExEqWU",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_agree",
+              "field": "agree.kappaMin",
+              "supplied": "= 0.7647",
+              "trace_value": 0.6666666666666666,
+              "match": "different"
+            },
+            {
+              "fork": "M_chart_route",
+              "field": "chart.varyingN",
+              "supplied": "= no",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 1",
+              "trace_value": 1.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c27",
+            4,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c27-t3-s4-clean__CtZYpfr",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 49.78%",
+              "trace_value": 0.5736206006277386,
+              "match": "different"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c27",
+            4,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c27-t3-s4-clean__mvXQfzo",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 49.78%",
+              "trace_value": 0.49775386706103214,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c28",
+            3,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c28-t3-s3-clean__KKmkYbZ",
+          "route_verdict": "correct",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 15.28%",
+              "trace_value": 0.14604994429462853,
+              "match": "different"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 2",
+              "trace_value": 2.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c28",
+            3,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c28-t3-s3-clean__c7JYHtn",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 15.28%",
+              "trace_value": 0.15275984,
+              "match": "equal"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 2",
+              "trace_value": 2.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c28",
+            5,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c28-t3-s5-clean__Ntsnjkk",
+          "route_verdict": "correct",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 54.16%",
+              "trace_value": 0.5415634630551496,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c28",
+            5,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c28-t3-s5-clean__f4DGASm",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 54.16%",
+              "trace_value": 0.5415634630551492,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c30",
+            2,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c30-t3-s2-clean__DN7BCBk",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 15.82%",
+              "trace_value": 0.1582223004390487,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 8",
+              "trace_value": 8.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 4",
+              "trace_value": 4.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c30",
+            2,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c30-t3-s2-clean__wbwJZkG",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 15.82%",
+              "trace_value": 0.15602404948902904,
+              "match": "different"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 8",
+              "trace_value": 8.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 4",
+              "trace_value": 4.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c31",
+            3,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c31-t3-s3-clean__8RmC5e9",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 27.73%",
+              "trace_value": 0.2773150320835042,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 4",
+              "trace_value": 4.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c31",
+            3,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c31-t3-s3-clean__PnjJvwF",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 27.73%",
+              "trace_value": 0.277315032084,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 4",
+              "trace_value": 4.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c33",
+            3,
+            "M_agree2"
+          ],
+          "trial": "dmaic-adb_c33-t3-s3-clean__J2h957Y",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_agree1",
+              "field": "agree1.kappaMin",
+              "supplied": "= 0.4581",
+              "trace_value": 0.30000000000000004,
+              "match": "different"
+            },
+            {
+              "fork": "M_agree2",
+              "field": "agree2.kappaMin",
+              "supplied": "= 0.5455",
+              "trace_value": 0.423076923076923,
+              "match": "different"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c33",
+            3,
+            "M_agree2"
+          ],
+          "trial": "dmaic-adb_c33-t3-s3-clean__UuFq3tA",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_agree1",
+              "field": "agree1.kappaMin",
+              "supplied": "= 0.4581",
+              "trace_value": 0.30000000000000004,
+              "match": "different"
+            },
+            {
+              "fork": "M_agree2",
+              "field": "agree2.kappaMin",
+              "supplied": "= 0.5455",
+              "trace_value": 0.423076923076923,
+              "match": "different"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c33",
+            4,
+            "M_pchart"
+          ],
+          "trial": "dmaic-adb_c33-t3-s4-clean__JAWeHXa",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_agree1",
+              "field": "agree1.kappaMin",
+              "supplied": "= 0.899",
+              "trace_value": 0.8989898989898989,
+              "match": "different"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 1",
+              "trace_value": 1.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c33",
+            4,
+            "M_pchart"
+          ],
+          "trial": "dmaic-adb_c33-t3-s4-clean__URqZJSb",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_agree1",
+              "field": "agree1.kappaMin",
+              "supplied": "= 0.899",
+              "trace_value": 0.8989898989898989,
+              "match": "different"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 1",
+              "trace_value": 1.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c35",
+            6,
+            "M_chart_2"
+          ],
+          "trial": "dmaic-adb_c35-t3-s6-clean__2Jv5sHU",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 10.99%",
+              "trace_value": 0.10985563241078222,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 12",
+              "trace_value": 12.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_chart_1",
+              "field": "chart1.outOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_1",
+              "field": "chart1.sOutOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_2",
+              "field": "chart2.outOfControl",
+              "supplied": "= 15",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_2",
+              "field": "chart2.sOutOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c35",
+            6,
+            "M_chart_2"
+          ],
+          "trial": "dmaic-adb_c35-t3-s6-clean__BBcXtvX",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 10.99%",
+              "trace_value": 0.10985563241078163,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 12",
+              "trace_value": 12.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_chart_1",
+              "field": "chart1.outOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_1",
+              "field": "chart1.sOutOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_2",
+              "field": "chart2.outOfControl",
+              "supplied": "= 15",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "M_chart_2",
+              "field": "chart2.sOutOfControl",
+              "supplied": "= 0",
+              "trace_value": null,
+              "match": "missing"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c36",
+            4,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c36-t3-s4-clean__orb7kQK",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 3",
+              "trace_value": 3.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c37",
+            5,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c37-t3-s5-clean__bKQ82TC",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 53.24%",
+              "trace_value": 0.5323591927903718,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 2",
+              "trace_value": 2.248778755251095,
+              "match": "different"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c37",
+            5,
+            "M_msa"
+          ],
+          "trial": "dmaic-adb_c37-t3-s5-clean__hTPEDJT",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_msa",
+              "field": "msa.pctSV",
+              "supplied": "= 53.24%",
+              "trace_value": 0.5323591927903726,
+              "match": "equal"
+            },
+            {
+              "fork": "M_msa",
+              "field": "msa.ndc",
+              "supplied": "= 2",
+              "trace_value": 2.0,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c38",
+            4,
+            "A_factors"
+          ],
+          "trial": "dmaic-adb_c38-t3-s4-clean__anizBG6",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.centerLine",
+              "supplied": "= 0.00578",
+              "trace_value": 0.00578,
+              "match": "equal"
+            },
+            {
+              "fork": "A_factors",
+              "field": "factors.modelPValue",
+              "supplied": "= 0.992264",
+              "trace_value": 0.9922637832243969,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c38",
+            4,
+            "A_factors"
+          ],
+          "trial": "dmaic-adb_c38-t3-s4-clean__tUSG2PQ",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_pchart",
+              "field": "pchart.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "M_pchart",
+              "field": "pchart.centerLine",
+              "supplied": "= 0.00578",
+              "trace_value": 0.00578,
+              "match": "equal"
+            },
+            {
+              "fork": "A_factors",
+              "field": "factors.modelPValue",
+              "supplied": "= 0.992264",
+              "trace_value": 0.9922637832243969,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c39",
+            2,
+            "A_rsm"
+          ],
+          "trial": "dmaic-adb_c39-t3-s2-clean__DAi8rYK",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_cap",
+              "field": "cap.ppk",
+              "supplied": "= 0.5487",
+              "trace_value": 2.403526190308126,
+              "match": "different"
+            },
+            {
+              "fork": "A_screen",
+              "field": "screen.modelPValue",
+              "supplied": "= 0.00003",
+              "trace_value": 0.0001417792462045015,
+              "match": "different"
+            },
+            {
+              "fork": "A_rsm",
+              "field": "rsm.lackOfFitPValue",
+              "supplied": "= 0.001899",
+              "trace_value": 0.001898645461848123,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c39",
+            2,
+            "A_rsm"
+          ],
+          "trial": "dmaic-adb_c39-t3-s2-clean__TchQkrW",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_cap",
+              "field": "cap.ppk",
+              "supplied": "= 0.5487",
+              "trace_value": 2.403526190308126,
+              "match": "different"
+            },
+            {
+              "fork": "A_screen",
+              "field": "screen.modelPValue",
+              "supplied": "= 0.00003",
+              "trace_value": 0.0001417792462045015,
+              "match": "different"
+            },
+            {
+              "fork": "A_rsm",
+              "field": "rsm.lackOfFitPValue",
+              "supplied": "= 0.001899",
+              "trace_value": 0.0018986454618481474,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c39",
+            6,
+            "A_optimise"
+          ],
+          "trial": "dmaic-adb_c39-t3-s6-clean__PArc4zq",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_cap",
+              "field": "cap.ppk",
+              "supplied": "= 0.4739",
+              "trace_value": 2.9032122109959664,
+              "match": "different"
+            },
+            {
+              "fork": "A_screen",
+              "field": "screen.modelPValue",
+              "supplied": "= 0.001064",
+              "trace_value": 0.0036952811952335463,
+              "match": "different"
+            },
+            {
+              "fork": "A_rsm",
+              "field": "rsm.lackOfFitPValue",
+              "supplied": "= 0.962711",
+              "trace_value": 0.9627114149832972,
+              "match": "equal"
+            },
+            {
+              "fork": "A_optimise",
+              "field": "opt.predictedResponse",
+              "supplied": "= 48.3623",
+              "trace_value": 48.362301396455685,
+              "match": "equal"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c39",
+            6,
+            "A_optimise"
+          ],
+          "trial": "dmaic-adb_c39-t3-s6-clean__i3EycPD",
+          "route_verdict": "incorrect",
+          "exact_focal": false,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 0",
+              "trace_value": 0.0,
+              "match": "equal"
+            },
+            {
+              "fork": "A_cap",
+              "field": "cap.ppk",
+              "supplied": "= 0.4739",
+              "trace_value": null,
+              "match": "missing"
+            },
+            {
+              "fork": "A_screen",
+              "field": "screen.modelPValue",
+              "supplied": "= 0.001064",
+              "trace_value": 0.003695281195233372,
+              "match": "different"
+            },
+            {
+              "fork": "A_rsm",
+              "field": "rsm.lackOfFitPValue",
+              "supplied": "= 0.962711",
+              "trace_value": 0.9627114149832972,
+              "match": "equal"
+            },
+            {
+              "fork": "A_optimise",
+              "field": "opt.predictedResponse",
+              "supplied": "= 48.3623",
+              "trace_value": null,
+              "match": "missing"
+            }
+          ]
+        },
+        {
+          "decision": [
+            "adb_c36",
+            4,
+            "M_stability"
+          ],
+          "trial": "dmaic-adb_c36-t3-s4-clean__a3n6sen",
+          "route_verdict": "incorrect",
+          "exact_focal": true,
+          "fields": [
+            {
+              "fork": "M_stability",
+              "field": "imr.outOfControl",
+              "supplied": "= 3",
+              "trace_value": 3.0,
+              "match": "equal"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflection": {
+    "GPT-6-astra": {
+      "same_recorded_settings_and_task_budgets": true,
+      "arms": {
+        "reflect": {
+          "reports": 96,
+          "traces": 96,
+          "token_usage": {
+            "total_prompt_tokens": {
+              "sum": 15112844,
+              "median": 155008.0
+            },
+            "total_completion_tokens": {
+              "sum": 422993,
+              "median": 4296.5
+            },
+            "combined": {
+              "sum": 15535837,
+              "median": 159472.5
+            }
+          }
+        },
+        "placebo": {
+          "reports": 96,
+          "traces": 96,
+          "token_usage": {
+            "total_prompt_tokens": {
+              "sum": 15044878,
+              "median": 158118.5
+            },
+            "total_completion_tokens": {
+              "sum": 419719,
+              "median": 4336.5
+            },
+            "combined": {
+              "sum": 15464597,
+              "median": 162402.5
+            }
+          }
+        }
+      },
+      "strict_route_reflect_minus_placebo": {
+        "NO-GO": {
+          "reflect": 0.26315789473684215,
+          "placebo": 0.21052631578947367,
+          "delta": 0.052631578947368474,
+          "ci95": [
+            -0.02777777777777779,
+            0.1568627450980392
+          ]
+        },
+        "GO": {
+          "reflect": 0.8106060606060606,
+          "placebo": 0.8068181818181819,
+          "delta": 0.0037878787878786735,
+          "ci95": [
+            -0.007751937984496138,
+            0.016666666666666607
+          ]
+        }
+      }
+    },
+    "DeepSeek-v4-pro": {
+      "same_recorded_settings_and_task_budgets": true,
+      "arms": {
+        "reflect": {
+          "reports": 96,
+          "traces": 96,
+          "token_usage": {
+            "total_prompt_tokens": {
+              "sum": 47111351,
+              "median": 436165.5
+            },
+            "total_completion_tokens": {
+              "sum": 3917799,
+              "median": 38867.0
+            },
+            "combined": {
+              "sum": 51029150,
+              "median": 469955.0
+            }
+          }
+        },
+        "placebo": {
+          "reports": 96,
+          "traces": 96,
+          "token_usage": {
+            "total_prompt_tokens": {
+              "sum": 45635158,
+              "median": 452596.0
+            },
+            "total_completion_tokens": {
+              "sum": 3894231,
+              "median": 39193.0
+            },
+            "combined": {
+              "sum": 49529389,
+              "median": 493166.5
+            }
+          }
+        }
+      },
+      "strict_route_reflect_minus_placebo": {
+        "NO-GO": {
+          "reflect": 0.1578947368421053,
+          "placebo": 0.14035087719298245,
+          "delta": 0.01754385964912286,
+          "ci95": [
+            -0.04761904761904756,
+            0.09523809523809523
+          ]
+        },
+        "GO": {
+          "reflect": 0.7954545454545454,
+          "placebo": 0.7840909090909091,
+          "delta": 0.011363636363636354,
+          "ci95": [
+            -0.00819672131147553,
+            0.037634408602150504
+          ]
+        }
+      }
+    }
+  }
+}

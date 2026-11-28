@@ -1,0 +1,3460 @@
+{
+ "per_case": [
+  {
+   "case": "adb_c25",
+   "title": "Critical fitting dimension: bringing a moulded part back inside its range",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "nodes": 12,
+   "edges": 14,
+   "guarded_edges": 4,
+   "forks": 4,
+   "graded_forks": 4,
+   "terminals": 2,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "anova.oneway",
+    "basic.normality",
+    "capability.nonnormal",
+    "capability.normal",
+    "control_chart.imr",
+    "doe.factorial_analysis",
+    "msa.gage_rr_crossed",
+    "regression.ols"
+   ],
+   "families": [
+    "anova",
+    "basic",
+    "capability",
+    "control_chart",
+    "doe",
+    "msa",
+    "regression"
+   ],
+   "guard_fields": [
+    "cap.ppk",
+    "imr.outOfControl",
+    "msa.pctSV",
+    "normality.pValue"
+   ],
+   "guard_atoms": [
+    [
+     "cap.ppk",
+     ">=",
+     "1.33"
+    ],
+    [
+     "imr.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "msa.pctSV",
+     "<=",
+     "0.30"
+    ],
+    [
+     "normality.pValue",
+     ">=",
+     "0.05"
+    ]
+   ],
+   "simple_paths": 5,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    5,
+    6,
+    9,
+    9
+   ],
+   "path_forks": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "ref_routes": 5,
+   "ref_route_lengths": [
+    3,
+    5,
+    6,
+    9,
+    9
+   ],
+   "graded_decisions": 14,
+   "methods_per_node": {
+    "M_msa": 1,
+    "M_stability": 1,
+    "A_route": 1,
+    "A_cap_normal": 1,
+    "A_cap_nonnormal": 1,
+    "A_special_cause": 1,
+    "A_root_cause": 2,
+    "I_doe": 1,
+    "I_confirm": 1,
+    "C_control": 1
+   },
+   "nodes_with_methods": 10,
+   "nodes_multi_method": 1,
+   "phases": {
+    "define": 1,
+    "measure": 3,
+    "analyze": 5,
+    "improve": 2,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c26",
+   "title": "Bringing a service desk back inside its response commitment",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "nodes": 12,
+   "edges": 15,
+   "guarded_edges": 5,
+   "forks": 5,
+   "graded_forks": 5,
+   "terminals": 2,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.two_proportions",
+    "capability.binomial",
+    "control_chart.laney_p",
+    "control_chart.p",
+    "msa.attribute_agreement"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "msa"
+   ],
+   "guard_fields": [
+    "agree.kappaMin",
+    "cap.avgP",
+    "chart.varyingN",
+    "pchart.outOfControl"
+   ],
+   "guard_atoms": [
+    [
+     "agree.kappaMin",
+     ">=",
+     "0.60"
+    ],
+    [
+     "cap.avgP",
+     "<=",
+     "0.05"
+    ],
+    [
+     "chart.varyingN",
+     "==",
+     "0"
+    ],
+    [
+     "pchart.outOfControl",
+     "==",
+     "0"
+    ]
+   ],
+   "simple_paths": 7,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    6,
+    6,
+    6,
+    6,
+    9,
+    9
+   ],
+   "path_forks": [
+    1,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "ref_routes": 5,
+   "ref_route_lengths": [
+    3,
+    6,
+    6,
+    9,
+    9
+   ],
+   "graded_decisions": 17,
+   "methods_per_node": {
+    "M_agree": 1,
+    "M_pchart": 1,
+    "M_laney": 1,
+    "A_special_cause": 1,
+    "A_cap_binomial": 1,
+    "A_root_cause": 1,
+    "I_improve": 1,
+    "I_confirm": 1,
+    "C_control": 1
+   },
+   "nodes_with_methods": 9,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 5,
+    "analyze": 3,
+    "improve": 2,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c27",
+   "title": "Lifting batch yield on a process line, and knowing when not to experiment",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "nodes": 14,
+   "edges": 17,
+   "guarded_edges": 5,
+   "forks": 5,
+   "graded_forks": 5,
+   "terminals": 2,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.normality",
+    "capability.nonnormal",
+    "capability.normal",
+    "control_chart.imr",
+    "doe.factorial_analysis",
+    "doe.rsm_optimizer",
+    "msa.gage_rr_crossed",
+    "regression.ols"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "doe",
+    "msa",
+    "regression"
+   ],
+   "guard_fields": [
+    "cap.ppk",
+    "imr.outOfControl",
+    "msa.pctSV",
+    "normality.pValue",
+    "screen.modelPValue"
+   ],
+   "guard_atoms": [
+    [
+     "cap.ppk",
+     ">=",
+     "1.33"
+    ],
+    [
+     "imr.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "msa.pctSV",
+     "<=",
+     "0.30"
+    ],
+    [
+     "normality.pValue",
+     ">=",
+     "0.05"
+    ],
+    [
+     "screen.modelPValue",
+     "<",
+     "0.05"
+    ]
+   ],
+   "simple_paths": 7,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    5,
+    6,
+    8,
+    8,
+    10,
+    10
+   ],
+   "path_forks": [
+    1,
+    2,
+    4,
+    4,
+    4,
+    5,
+    5
+   ],
+   "ref_routes": 6,
+   "ref_route_lengths": [
+    3,
+    5,
+    6,
+    8,
+    10,
+    10
+   ],
+   "graded_decisions": 21,
+   "methods_per_node": {
+    "M_msa": 1,
+    "M_stability": 1,
+    "A_special_cause": 1,
+    "A_route": 1,
+    "A_cap_normal": 1,
+    "A_cap_nonnormal": 1,
+    "A_screen": 1,
+    "I_doe": 1,
+    "I_rsm": 1,
+    "I_confirm": 1,
+    "C_control": 1
+   },
+   "nodes_with_methods": 11,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 3,
+    "analyze": 6,
+    "improve": 3,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c28",
+   "title": "Brightness uniformity on a display module line",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "nodes": 11,
+   "edges": 13,
+   "guarded_edges": 4,
+   "forks": 4,
+   "graded_forks": 4,
+   "terminals": 2,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.normality",
+    "capability.nonnormal",
+    "capability.normal",
+    "control_chart.imr",
+    "msa.gage_rr_crossed"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "msa"
+   ],
+   "guard_fields": [
+    "cap.ppk",
+    "imr.outOfControl",
+    "msa.pctSV",
+    "normality.pValue"
+   ],
+   "guard_atoms": [
+    [
+     "cap.ppk",
+     ">=",
+     "1.33"
+    ],
+    [
+     "imr.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "msa.pctSV",
+     "<=",
+     "0.30"
+    ],
+    [
+     "normality.pValue",
+     ">=",
+     "0.05"
+    ]
+   ],
+   "simple_paths": 5,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "path_forks": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "ref_routes": 5,
+   "ref_route_lengths": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "graded_decisions": 15,
+   "methods_per_node": {
+    "M_msa": 1,
+    "M_stability": 1,
+    "A_route": 1,
+    "A_cap_normal": 1,
+    "A_cap_nonnormal": 1,
+    "A_special_cause": 1
+   },
+   "nodes_with_methods": 6,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 3,
+    "analyze": 5,
+    "improve": 1,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c29",
+   "title": "Reporting where one critical characteristic stands",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "nodes": 5,
+   "edges": 5,
+   "guarded_edges": 1,
+   "forks": 1,
+   "graded_forks": 1,
+   "terminals": 1,
+   "fork_outdeg": [
+    2
+   ],
+   "methods": [
+    "basic.normality",
+    "capability.nonnormal",
+    "capability.normal",
+    "control_chart.imr"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart"
+   ],
+   "guard_fields": [
+    "imr.outOfControl"
+   ],
+   "guard_atoms": [
+    [
+     "imr.outOfControl",
+     "==",
+     "0"
+    ]
+   ],
+   "simple_paths": 2,
+   "cyclic": false,
+   "path_lengths": [
+    4,
+    4
+   ],
+   "path_forks": [
+    1,
+    1
+   ],
+   "ref_routes": 2,
+   "ref_route_lengths": [
+    4,
+    4
+   ],
+   "graded_decisions": 5,
+   "methods_per_node": {
+    "M_stability": 2,
+    "A_capability": 2,
+    "A_special_cause": 1
+   },
+   "nodes_with_methods": 3,
+   "nodes_multi_method": 2,
+   "phases": {
+    "define": 1,
+    "measure": 1,
+    "analyze": 2,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c30",
+   "title": "Bore surface finish on a honing line",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "nodes": 11,
+   "edges": 13,
+   "guarded_edges": 4,
+   "forks": 4,
+   "graded_forks": 4,
+   "terminals": 2,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.normality",
+    "capability.nonnormal",
+    "capability.normal",
+    "control_chart.imr",
+    "msa.gage_rr_crossed"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "msa"
+   ],
+   "guard_fields": [
+    "cap.ppk",
+    "imr.outOfControl",
+    "msa.ndc",
+    "msa.pctSV",
+    "normality.pValue"
+   ],
+   "guard_atoms": [
+    [
+     "cap.ppk",
+     ">=",
+     "1.33"
+    ],
+    [
+     "imr.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "msa.ndc",
+     ">=",
+     "5"
+    ],
+    [
+     "msa.pctSV",
+     "<=",
+     "0.30"
+    ],
+    [
+     "normality.pValue",
+     ">=",
+     "0.05"
+    ]
+   ],
+   "simple_paths": 5,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "path_forks": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "ref_routes": 5,
+   "ref_route_lengths": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "graded_decisions": 16,
+   "methods_per_node": {
+    "M_msa": 1,
+    "M_stability": 1,
+    "A_route": 1,
+    "A_cap_normal": 1,
+    "A_cap_nonnormal": 1,
+    "A_special_cause": 1
+   },
+   "nodes_with_methods": 6,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 3,
+    "analyze": 5,
+    "improve": 1,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c31",
+   "title": "Solder void fraction under BGA joints",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "nodes": 11,
+   "edges": 13,
+   "guarded_edges": 4,
+   "forks": 4,
+   "graded_forks": 3,
+   "terminals": 2,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.normality",
+    "capability.nonnormal",
+    "capability.normal",
+    "control_chart.imr",
+    "msa.gage_rr_crossed"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "msa"
+   ],
+   "guard_fields": [
+    "cap.ppk",
+    "imr.outOfControl",
+    "msa.ndc",
+    "msa.pctSV",
+    "normality.pValue"
+   ],
+   "guard_atoms": [
+    [
+     "cap.ppk",
+     ">=",
+     "1.33"
+    ],
+    [
+     "imr.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "msa.ndc",
+     ">=",
+     "5"
+    ],
+    [
+     "msa.pctSV",
+     "<=",
+     "0.30"
+    ],
+    [
+     "normality.pValue",
+     ">=",
+     "0.05"
+    ]
+   ],
+   "simple_paths": 5,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    5,
+    6,
+    8,
+    8
+   ],
+   "path_forks": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "ref_routes": 3,
+   "ref_route_lengths": [
+    3,
+    5,
+    8
+   ],
+   "graded_decisions": 8,
+   "methods_per_node": {
+    "M_msa": 1,
+    "M_stability": 1,
+    "A_route": 1,
+    "A_cap_normal": 1,
+    "A_cap_nonnormal": 1,
+    "A_special_cause": 1
+   },
+   "nodes_with_methods": 6,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 3,
+    "analyze": 5,
+    "improve": 1,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c32",
+   "title": "Holding an appearance-defect level against a committed rate",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "nodes": 13,
+   "edges": 16,
+   "guarded_edges": 6,
+   "forks": 6,
+   "graded_forks": 6,
+   "terminals": 3,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.two_proportions",
+    "capability.binomial",
+    "control_chart.laney_p",
+    "control_chart.p",
+    "msa.attribute_agreement",
+    "quality.fmea_rpn",
+    "quality.pareto",
+    "tables.chisquare_assoc"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "msa",
+    "quality",
+    "tables"
+   ],
+   "guard_fields": [
+    "agree.kappaMin",
+    "cap.avgP",
+    "machine.pValue",
+    "pchart.outOfControl",
+    "scope.topCategoryPct",
+    "sustain.varyingN"
+   ],
+   "guard_atoms": [
+    [
+     "agree.kappaMin",
+     ">=",
+     "0.60"
+    ],
+    [
+     "cap.avgP",
+     "<=",
+     "0.0015"
+    ],
+    [
+     "machine.pValue",
+     "<",
+     "0.05"
+    ],
+    [
+     "pchart.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "scope.topCategoryPct",
+     ">=",
+     "50"
+    ],
+    [
+     "sustain.varyingN",
+     "==",
+     "0"
+    ]
+   ],
+   "simple_paths": 18,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    4,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9
+   ],
+   "path_forks": [
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "ref_routes": 6,
+   "ref_route_lengths": [
+    4,
+    6,
+    6,
+    8,
+    9,
+    9
+   ],
+   "graded_decisions": 29,
+   "methods_per_node": {
+    "D_scope": 1,
+    "D_stratify": 1,
+    "M_agree": 1,
+    "M_pchart": 1,
+    "A_special_cause": 1,
+    "A_cap": 1,
+    "A_machine": 1,
+    "I_improve": 1,
+    "C_control": 1,
+    "C_laney": 1
+   },
+   "nodes_with_methods": 10,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 2,
+    "measure": 3,
+    "analyze": 4,
+    "improve": 1,
+    "control": 3
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c33",
+   "title": "A visual accept/reject judgement, repaired and put to the test again",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "nodes": 11,
+   "edges": 13,
+   "guarded_edges": 4,
+   "forks": 4,
+   "graded_forks": 4,
+   "terminals": 2,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.two_proportions",
+    "capability.binomial",
+    "control_chart.p",
+    "msa.attribute_agreement",
+    "quality.pareto"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "msa",
+    "quality"
+   ],
+   "guard_fields": [
+    "agree.kappaMin",
+    "cap.avgP",
+    "pchart.outOfControl"
+   ],
+   "guard_atoms": [
+    [
+     "agree.kappaMin",
+     ">=",
+     "0.60"
+    ],
+    [
+     "cap.avgP",
+     "<=",
+     "0.02"
+    ],
+    [
+     "pchart.outOfControl",
+     "==",
+     "0"
+    ]
+   ],
+   "simple_paths": 7,
+   "cyclic": false,
+   "path_lengths": [
+    5,
+    5,
+    5,
+    7,
+    7,
+    7,
+    9
+   ],
+   "path_forks": [
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4
+   ],
+   "ref_routes": 6,
+   "ref_route_lengths": [
+    5,
+    5,
+    5,
+    7,
+    7,
+    9
+   ],
+   "graded_decisions": 18,
+   "methods_per_node": {
+    "M_agree1": 1,
+    "M_disagree": 1,
+    "M_agree2": 1,
+    "M_pchart": 1,
+    "A_special_cause": 1,
+    "A_cap": 1,
+    "A_root_cause": 1,
+    "C_control": 1
+   },
+   "nodes_with_methods": 8,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 5,
+    "analyze": 3,
+    "improve": 1,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c34",
+   "title": "Coating thickness against the range it is accepted in",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "nodes": 14,
+   "edges": 17,
+   "guarded_edges": 6,
+   "forks": 5,
+   "graded_forks": 5,
+   "terminals": 3,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    3,
+    2
+   ],
+   "methods": [
+    "anova.sov",
+    "basic.normality",
+    "basic.one_sample_t",
+    "capability.nonnormal",
+    "capability.normal",
+    "control_chart.imr",
+    "control_chart.xbar_r",
+    "msa.gage_rr_crossed"
+   ],
+   "families": [
+    "anova",
+    "basic",
+    "capability",
+    "control_chart",
+    "msa"
+   ],
+   "guard_fields": [
+    "cap.cp",
+    "cap.cpk",
+    "msa.ndc",
+    "msa.pctSV",
+    "normality.pValue",
+    "sustain.pointSize",
+    "xbar.outOfControl",
+    "xbar.rangeOutOfControl"
+   ],
+   "guard_atoms": [
+    [
+     "cap.cp",
+     ">=",
+     "1.33"
+    ],
+    [
+     "cap.cpk",
+     ">=",
+     "1.33"
+    ],
+    [
+     "msa.ndc",
+     ">=",
+     "5"
+    ],
+    [
+     "msa.pctSV",
+     "<=",
+     "0.30"
+    ],
+    [
+     "normality.pValue",
+     ">=",
+     "0.05"
+    ],
+    [
+     "sustain.pointSize",
+     ">=",
+     "2"
+    ],
+    [
+     "xbar.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "xbar.rangeOutOfControl",
+     "==",
+     "0"
+    ]
+   ],
+   "simple_paths": 11,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9
+   ],
+   "path_forks": [
+    1,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "ref_routes": 6,
+   "ref_route_lengths": [
+    3,
+    6,
+    7,
+    8,
+    9,
+    9
+   ],
+   "graded_decisions": 31,
+   "methods_per_node": {
+    "M_msa": 1,
+    "M_stability": 1,
+    "A_special_cause": 1,
+    "A_route": 1,
+    "A_cap_normal": 1,
+    "A_cap_nonnormal": 1,
+    "I_center": 1,
+    "A_variation": 1,
+    "C_control": 1,
+    "C_individuals": 1
+   },
+   "nodes_with_methods": 10,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 3,
+    "analyze": 5,
+    "improve": 2,
+    "control": 3
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c35",
+   "title": "Two characteristics on one part, and the worse of them decides",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "nodes": 13,
+   "edges": 16,
+   "guarded_edges": 5,
+   "forks": 4,
+   "graded_forks": 4,
+   "terminals": 2,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    3
+   ],
+   "methods": [
+    "anova.equal_variances",
+    "anova.oneway",
+    "basic.correlation",
+    "capability.normal",
+    "control_chart.xbar_s",
+    "msa.gage_rr_crossed",
+    "nonparametric.runs_test"
+   ],
+   "families": [
+    "anova",
+    "basic",
+    "capability",
+    "control_chart",
+    "msa",
+    "nonparametric"
+   ],
+   "guard_fields": [
+    "cap.cpk",
+    "chart.outOfControl",
+    "chart.sOutOfControl",
+    "msa.ndc",
+    "msa.pctSV"
+   ],
+   "guard_atoms": [
+    [
+     "cap.cpk",
+     "<",
+     "cap2.cpk"
+    ],
+    [
+     "cap.cpk",
+     ">=",
+     "1.33"
+    ],
+    [
+     "chart.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "chart.sOutOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "msa.ndc",
+     ">=",
+     "5"
+    ],
+    [
+     "msa.pctSV",
+     "<=",
+     "0.30"
+    ]
+   ],
+   "simple_paths": 6,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    9
+   ],
+   "path_forks": [
+    1,
+    2,
+    3,
+    4,
+    4,
+    4
+   ],
+   "ref_routes": 6,
+   "ref_route_lengths": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    9
+   ],
+   "graded_decisions": 25,
+   "methods_per_node": {
+    "M_msa": 1,
+    "M_chart_1": 1,
+    "A_special_1": 2,
+    "M_chart_2": 1,
+    "A_special_2": 1,
+    "A_cap_1": 1,
+    "A_cap_2": 1,
+    "A_rc_first": 2,
+    "A_rc_second": 1
+   },
+   "nodes_with_methods": 9,
+   "nodes_multi_method": 2,
+   "phases": {
+    "define": 1,
+    "measure": 4,
+    "analyze": 6,
+    "improve": 1,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c36",
+   "title": "A change that was made, and a confirmation that would not confirm it",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "nodes": 12,
+   "edges": 14,
+   "guarded_edges": 5,
+   "forks": 5,
+   "graded_forks": 5,
+   "terminals": 3,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.normality",
+    "basic.two_sample_t",
+    "capability.nonnormal",
+    "capability.normal",
+    "control_chart.imr",
+    "doe.factorial_analysis",
+    "regression.ols"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "doe",
+    "regression"
+   ],
+   "guard_fields": [
+    "cap.ppk",
+    "confirm.pValue",
+    "imr.outOfControl",
+    "normality.pValue",
+    "screen.modelPValue"
+   ],
+   "guard_atoms": [
+    [
+     "cap.ppk",
+     ">=",
+     "1.33"
+    ],
+    [
+     "confirm.pValue",
+     "<",
+     "0.05"
+    ],
+    [
+     "imr.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "normality.pValue",
+     ">=",
+     "0.05"
+    ],
+    [
+     "screen.modelPValue",
+     "<",
+     "0.05"
+    ]
+   ],
+   "simple_paths": 8,
+   "cyclic": false,
+   "path_lengths": [
+    4,
+    5,
+    6,
+    6,
+    8,
+    8,
+    8,
+    8
+   ],
+   "path_forks": [
+    1,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5
+   ],
+   "ref_routes": 7,
+   "ref_route_lengths": [
+    4,
+    5,
+    6,
+    6,
+    8,
+    8,
+    8
+   ],
+   "graded_decisions": 25,
+   "methods_per_node": {
+    "M_stability": 1,
+    "A_special": 1,
+    "A_route": 1,
+    "A_cap_normal": 1,
+    "A_cap_nonnormal": 1,
+    "A_screen": 1,
+    "I_confirm": 1,
+    "A_more_factors": 1,
+    "A_reconsider": 1
+   },
+   "nodes_with_methods": 9,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 1,
+    "analyze": 7,
+    "improve": 2,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c37",
+   "title": "Whether the recipe accounts for hardness, and what the data lets us ask",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "nodes": 14,
+   "edges": 17,
+   "guarded_edges": 6,
+   "forks": 6,
+   "graded_forks": 6,
+   "terminals": 3,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "anova.equal_variances",
+    "anova.oneway",
+    "anova.sov",
+    "anova.welch",
+    "basic.normality",
+    "basic.two_sample_t",
+    "control_chart.imr",
+    "msa.gage_rr_crossed",
+    "nonparametric.kruskal_wallis"
+   ],
+   "families": [
+    "anova",
+    "basic",
+    "control_chart",
+    "msa",
+    "nonparametric"
+   ],
+   "guard_fields": [
+    "imr.outOfControl",
+    "kruskal.pValue",
+    "msa.ndc",
+    "msa.pctSV",
+    "normality.pValue",
+    "recipes.factorPValue",
+    "variances.pValue"
+   ],
+   "guard_atoms": [
+    [
+     "imr.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "kruskal.pValue",
+     "<",
+     "0.05"
+    ],
+    [
+     "msa.ndc",
+     ">=",
+     "5"
+    ],
+    [
+     "msa.pctSV",
+     "<=",
+     "0.30"
+    ],
+    [
+     "normality.pValue",
+     ">=",
+     "0.05"
+    ],
+    [
+     "recipes.factorPValue",
+     "<",
+     "0.05"
+    ],
+    [
+     "variances.pValue",
+     ">=",
+     "0.05"
+    ]
+   ],
+   "simple_paths": 7,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8
+   ],
+   "path_forks": [
+    1,
+    2,
+    4,
+    4,
+    4,
+    5,
+    5
+   ],
+   "ref_routes": 7,
+   "ref_route_lengths": [
+    3,
+    5,
+    6,
+    7,
+    7,
+    8,
+    8
+   ],
+   "graded_decisions": 30,
+   "methods_per_node": {
+    "M_msa": 1,
+    "M_stability": 1,
+    "A_special": 1,
+    "A_route": 1,
+    "A_variances": 2,
+    "A_anova": 1,
+    "A_kruskal": 1,
+    "A_spread": 1,
+    "I_select": 1
+   },
+   "nodes_with_methods": 9,
+   "nodes_multi_method": 1,
+   "phases": {
+    "define": 1,
+    "measure": 3,
+    "analyze": 7,
+    "improve": 2,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c38",
+   "title": "A reduction that is real, and a commitment that is still not met",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "nodes": 10,
+   "edges": 11,
+   "guarded_edges": 5,
+   "forks": 4,
+   "graded_forks": 4,
+   "terminals": 4,
+   "fork_outdeg": [
+    3,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.two_proportions",
+    "capability.binomial",
+    "control_chart.laney_p",
+    "control_chart.p",
+    "power.two_proportions",
+    "regression.ols"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "power",
+    "regression"
+   ],
+   "guard_fields": [
+    "after.avgP",
+    "effect.pValue",
+    "factors.modelPValue",
+    "pchart.centerLine",
+    "pchart.outOfControl"
+   ],
+   "guard_atoms": [
+    [
+     "after.avgP",
+     "<=",
+     "0.0025"
+    ],
+    [
+     "effect.pValue",
+     "<",
+     "0.05"
+    ],
+    [
+     "factors.modelPValue",
+     "<",
+     "0.05"
+    ],
+    [
+     "pchart.centerLine",
+     "<=",
+     "0.0025"
+    ],
+    [
+     "pchart.outOfControl",
+     ">",
+     "0"
+    ]
+   ],
+   "simple_paths": 6,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    4,
+    4,
+    5,
+    6,
+    6
+   ],
+   "path_forks": [
+    1,
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "ref_routes": 6,
+   "ref_route_lengths": [
+    3,
+    4,
+    4,
+    5,
+    6,
+    6
+   ],
+   "graded_decisions": 19,
+   "methods_per_node": {
+    "M_pchart": 1,
+    "A_special": 1,
+    "A_factors": 1,
+    "I_change": 1,
+    "A_change_not_shown": 1,
+    "I_level": 1,
+    "A_shortfall": 1
+   },
+   "nodes_with_methods": 7,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 1,
+    "analyze": 5,
+    "improve": 2,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c39",
+   "title": "A response surface, its optimum, and three ways of not being finished",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "nodes": 12,
+   "edges": 14,
+   "guarded_edges": 6,
+   "forks": 6,
+   "graded_forks": 6,
+   "terminals": 4,
+   "fork_outdeg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "basic.one_sample_t",
+    "capability.normal",
+    "control_chart.imr",
+    "doe.factorial_analysis",
+    "doe.rsm_analysis",
+    "doe.rsm_canonical",
+    "doe.rsm_optimizer"
+   ],
+   "families": [
+    "basic",
+    "capability",
+    "control_chart",
+    "doe"
+   ],
+   "guard_fields": [
+    "cap.ppk",
+    "confirm.pValue",
+    "imr.outOfControl",
+    "opt.predictedResponse",
+    "rsm.lackOfFitPValue",
+    "screen.modelPValue"
+   ],
+   "guard_atoms": [
+    [
+     "cap.ppk",
+     ">=",
+     "1.33"
+    ],
+    [
+     "confirm.pValue",
+     "<",
+     "0.05"
+    ],
+    [
+     "imr.outOfControl",
+     "==",
+     "0"
+    ],
+    [
+     "opt.predictedResponse",
+     ">=",
+     "55"
+    ],
+    [
+     "rsm.lackOfFitPValue",
+     ">=",
+     "0.05"
+    ],
+    [
+     "screen.modelPValue",
+     "<",
+     "0.05"
+    ]
+   ],
+   "simple_paths": 7,
+   "cyclic": false,
+   "path_lengths": [
+    4,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8
+   ],
+   "path_forks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    6
+   ],
+   "ref_routes": 7,
+   "ref_route_lengths": [
+    4,
+    4,
+    5,
+    6,
+    7,
+    8,
+    8
+   ],
+   "graded_decisions": 27,
+   "methods_per_node": {
+    "M_stability": 1,
+    "A_special": 1,
+    "A_cap": 1,
+    "A_screen": 1,
+    "A_rsm": 1,
+    "A_augment": 1,
+    "A_optimise": 1,
+    "A_widen": 1,
+    "I_confirm": 1
+   },
+   "nodes_with_methods": 9,
+   "nodes_multi_method": 0,
+   "phases": {
+    "define": 1,
+    "measure": 1,
+    "analyze": 8,
+    "improve": 1,
+    "control": 1
+   },
+   "group": "industrial (97-task corpus)"
+  },
+  {
+   "case": "adb_c40",
+   "title": "Compound response on a targeted expression panel",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "nodes": 11,
+   "edges": 13,
+   "guarded_edges": 6,
+   "forks": 5,
+   "graded_forks": 5,
+   "terminals": 4,
+   "fork_outdeg": [
+    2,
+    3,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "design.identifiability",
+    "expression.batch_assessment",
+    "expression.de_blocked",
+    "expression.de_simple",
+    "expression.enrichment",
+    "expression.validation_concordance",
+    "qc.sample_qc"
+   ],
+   "families": [
+    "design",
+    "expression",
+    "qc"
+   ],
+   "guard_fields": [
+    "confirm.concordance",
+    "de.nSignificant",
+    "design.batchCount",
+    "design.confounded",
+    "qc.minReplicates"
+   ],
+   "guard_atoms": [
+    [
+     "confirm.concordance",
+     ">=",
+     "0.75"
+    ],
+    [
+     "de.nSignificant",
+     ">=",
+     "1"
+    ],
+    [
+     "design.batchCount",
+     "==",
+     "1"
+    ],
+    [
+     "design.confounded",
+     "==",
+     "0"
+    ],
+    [
+     "qc.minReplicates",
+     ">=",
+     "3"
+    ]
+   ],
+   "simple_paths": 8,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "path_forks": [
+    1,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "ref_routes": 7,
+   "ref_route_lengths": [
+    3,
+    4,
+    5,
+    5,
+    6,
+    7,
+    7
+   ],
+   "graded_decisions": 23,
+   "methods_per_node": {
+    "M_qc": 1,
+    "M_design": 1,
+    "A_de_simple": 2,
+    "A_de_blocked": 3,
+    "V_confirm": 1,
+    "A_enrich": 1
+   },
+   "nodes_with_methods": 6,
+   "nodes_multi_method": 2,
+   "phases": {
+    "define": 1,
+    "measure": 4,
+    "analyze": 3,
+    "improve": 2,
+    "control": 1
+   },
+   "group": "life-science pilot (c40, c41)"
+  },
+  {
+   "case": "adb_c41",
+   "title": "Candidate-region association in a case-control cohort",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "nodes": 12,
+   "edges": 14,
+   "guarded_edges": 6,
+   "forks": 5,
+   "graded_forks": 5,
+   "terminals": 4,
+   "fork_outdeg": [
+    2,
+    3,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "gwas.association_adjusted",
+    "gwas.association_trend",
+    "gwas.effect_estimate",
+    "gwas.replication",
+    "gwas.sample_qc",
+    "gwas.snp_qc",
+    "gwas.stratification"
+   ],
+   "families": [
+    "gwas"
+   ],
+   "guard_fields": [
+    "assoc.nSignificant",
+    "qc.sampleFailFraction",
+    "replic.nReplicated",
+    "strat.pc1PValue",
+    "strat.separated"
+   ],
+   "guard_atoms": [
+    [
+     "assoc.nSignificant",
+     ">=",
+     "1"
+    ],
+    [
+     "qc.sampleFailFraction",
+     "<=",
+     "0.10"
+    ],
+    [
+     "replic.nReplicated",
+     ">=",
+     "1"
+    ],
+    [
+     "strat.pc1PValue",
+     ">=",
+     "0.05"
+    ],
+    [
+     "strat.separated",
+     "==",
+     "0"
+    ]
+   ],
+   "simple_paths": 8,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    5,
+    6,
+    6,
+    7,
+    7,
+    8,
+    8
+   ],
+   "path_forks": [
+    1,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "ref_routes": 7,
+   "ref_route_lengths": [
+    3,
+    5,
+    6,
+    6,
+    7,
+    8,
+    8
+   ],
+   "graded_decisions": 23,
+   "methods_per_node": {
+    "M_sample_qc": 1,
+    "M_snp_qc": 1,
+    "M_strat": 2,
+    "A_assoc_simple": 2,
+    "A_assoc_adjusted": 2,
+    "V_replicate": 1,
+    "A_effect": 1
+   },
+   "nodes_with_methods": 7,
+   "nodes_multi_method": 3,
+   "phases": {
+    "define": 1,
+    "measure": 5,
+    "analyze": 3,
+    "improve": 2,
+    "control": 1
+   },
+   "group": "life-science pilot (c40, c41)"
+  },
+  {
+   "case": "adb_c42",
+   "title": "New versus standard treatment in a disease registry",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "nodes": 11,
+   "edges": 13,
+   "guarded_edges": 6,
+   "forks": 5,
+   "graded_forks": 5,
+   "terminals": 4,
+   "fork_outdeg": [
+    3,
+    2,
+    2,
+    2,
+    2
+   ],
+   "methods": [
+    "causal.e_value",
+    "causal.iptw_balance",
+    "causal.negative_control",
+    "causal.overlap_diagnostic",
+    "causal.trimmed_balance",
+    "causal.weighted_effect"
+   ],
+   "families": [
+    "causal"
+   ],
+   "guard_fields": [
+    "balance.maxAbsSmd",
+    "balance.worstVarianceRatio",
+    "effect.pValue",
+    "negctrl.controlPValue",
+    "overlap.fractionOutside"
+   ],
+   "guard_atoms": [
+    [
+     "balance.maxAbsSmd",
+     "<",
+     "0.10"
+    ],
+    [
+     "balance.worstVarianceRatio",
+     "<=",
+     "2.0"
+    ],
+    [
+     "effect.pValue",
+     "<",
+     "0.05"
+    ],
+    [
+     "negctrl.controlPValue",
+     ">=",
+     "0.05"
+    ],
+    [
+     "overlap.fractionOutside",
+     "<=",
+     "0.05"
+    ],
+    [
+     "overlap.fractionOutside",
+     "<=",
+     "0.40"
+    ]
+   ],
+   "simple_paths": 9,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "path_forks": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "ref_routes": 8,
+   "ref_route_lengths": [
+    3,
+    4,
+    4,
+    5,
+    6,
+    6,
+    7,
+    7
+   ],
+   "graded_decisions": 24,
+   "methods_per_node": {
+    "M_overlap": 1,
+    "M_balance_full": 1,
+    "M_trim": 1,
+    "V_negctrl": 1,
+    "A_effect": 2,
+    "A_sensitivity": 1
+   },
+   "nodes_with_methods": 6,
+   "nodes_multi_method": 1,
+   "phases": {
+    "define": 1,
+    "measure": 5,
+    "improve": 2,
+    "analyze": 2,
+    "control": 1
+   },
+   "group": "X6 unseen (c42, c43)"
+  },
+  {
+   "case": "adb_c43",
+   "title": "A rapid test against the laboratory reference method",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "nodes": 8,
+   "edges": 9,
+   "guarded_edges": 4,
+   "forks": 3,
+   "graded_forks": 3,
+   "terminals": 3,
+   "fork_outdeg": [
+    3,
+    2,
+    2
+   ],
+   "methods": [
+    "diagnostic.accuracy_corrected",
+    "diagnostic.accuracy_naive",
+    "diagnostic.predictive_values",
+    "diagnostic.verification_pattern"
+   ],
+   "families": [
+    "diagnostic"
+   ],
+   "guard_fields": [
+    "accuracy.sensLower",
+    "accuracy.specLower",
+    "verify.complete",
+    "verify.minStratumVerified"
+   ],
+   "guard_atoms": [
+    [
+     "accuracy.sensLower",
+     ">=",
+     "0.80"
+    ],
+    [
+     "accuracy.specLower",
+     ">=",
+     "0.85"
+    ],
+    [
+     "verify.complete",
+     "==",
+     "1"
+    ],
+    [
+     "verify.minStratumVerified",
+     ">=",
+     "30"
+    ]
+   ],
+   "simple_paths": 5,
+   "cyclic": false,
+   "path_lengths": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "path_forks": [
+    1,
+    2,
+    2,
+    2,
+    2
+   ],
+   "ref_routes": 5,
+   "ref_route_lengths": [
+    3,
+    4,
+    4,
+    5,
+    5
+   ],
+   "graded_decisions": 15,
+   "methods_per_node": {
+    "M_verify": 2,
+    "A_table": 1,
+    "A_corrected": 1,
+    "A_predictive": 1
+   },
+   "nodes_with_methods": 4,
+   "nodes_multi_method": 1,
+   "phases": {
+    "define": 1,
+    "measure": 2,
+    "analyze": 2,
+    "improve": 2,
+    "control": 1
+   },
+   "group": "X6 unseen (c42, c43)"
+  }
+ ],
+ "groups": {
+  "industrial (97-task corpus)": {
+   "cases": 15,
+   "nodes": 175,
+   "edges": 208,
+   "guarded_edges": 70,
+   "forks": 67,
+   "graded_forks": 66,
+   "terminals": 37,
+   "simple_paths": 106,
+   "any_cyclic": false,
+   "ref_routes": 82,
+   "seeds": 97,
+   "graded_decisions": 300,
+   "distinct_methods": 30,
+   "methods": [
+    "anova.equal_variances",
+    "anova.oneway",
+    "anova.sov",
+    "anova.welch",
+    "basic.correlation",
+    "basic.normality",
+    "basic.one_sample_t",
+    "basic.two_proportions",
+    "basic.two_sample_t",
+    "capability.binomial",
+    "capability.nonnormal",
+    "capability.normal",
+    "control_chart.imr",
+    "control_chart.laney_p",
+    "control_chart.p",
+    "control_chart.xbar_r",
+    "control_chart.xbar_s",
+    "doe.factorial_analysis",
+    "doe.rsm_analysis",
+    "doe.rsm_canonical",
+    "doe.rsm_optimizer",
+    "msa.attribute_agreement",
+    "msa.gage_rr_crossed",
+    "nonparametric.kruskal_wallis",
+    "nonparametric.runs_test",
+    "power.two_proportions",
+    "quality.fmea_rpn",
+    "quality.pareto",
+    "regression.ols",
+    "tables.chisquare_assoc"
+   ],
+   "distinct_families": 11,
+   "distinct_guard_fields": 30,
+   "distinct_guard_atoms": 34,
+   "guard_atom_case_counts": [
+    [
+     [
+      "imr.outOfControl",
+      "==",
+      "0"
+     ],
+     9
+    ],
+    [
+     [
+      "msa.pctSV",
+      "<=",
+      "0.30"
+     ],
+     8
+    ],
+    [
+     [
+      "normality.pValue",
+      ">=",
+      "0.05"
+     ],
+     8
+    ],
+    [
+     [
+      "cap.ppk",
+      ">=",
+      "1.33"
+     ],
+     7
+    ],
+    [
+     [
+      "msa.ndc",
+      ">=",
+      "5"
+     ],
+     5
+    ],
+    [
+     [
+      "agree.kappaMin",
+      ">=",
+      "0.60"
+     ],
+     3
+    ],
+    [
+     [
+      "pchart.outOfControl",
+      "==",
+      "0"
+     ],
+     3
+    ],
+    [
+     [
+      "screen.modelPValue",
+      "<",
+      "0.05"
+     ],
+     3
+    ],
+    [
+     [
+      "cap.cpk",
+      ">=",
+      "1.33"
+     ],
+     2
+    ],
+    [
+     [
+      "confirm.pValue",
+      "<",
+      "0.05"
+     ],
+     2
+    ],
+    [
+     [
+      "cap.avgP",
+      "<=",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "chart.varyingN",
+      "==",
+      "0"
+     ],
+     1
+    ],
+    [
+     [
+      "cap.avgP",
+      "<=",
+      "0.0015"
+     ],
+     1
+    ],
+    [
+     [
+      "machine.pValue",
+      "<",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "scope.topCategoryPct",
+      ">=",
+      "50"
+     ],
+     1
+    ],
+    [
+     [
+      "sustain.varyingN",
+      "==",
+      "0"
+     ],
+     1
+    ],
+    [
+     [
+      "cap.avgP",
+      "<=",
+      "0.02"
+     ],
+     1
+    ],
+    [
+     [
+      "cap.cp",
+      ">=",
+      "1.33"
+     ],
+     1
+    ],
+    [
+     [
+      "sustain.pointSize",
+      ">=",
+      "2"
+     ],
+     1
+    ],
+    [
+     [
+      "xbar.outOfControl",
+      "==",
+      "0"
+     ],
+     1
+    ],
+    [
+     [
+      "xbar.rangeOutOfControl",
+      "==",
+      "0"
+     ],
+     1
+    ],
+    [
+     [
+      "cap.cpk",
+      "<",
+      "cap2.cpk"
+     ],
+     1
+    ],
+    [
+     [
+      "chart.outOfControl",
+      "==",
+      "0"
+     ],
+     1
+    ],
+    [
+     [
+      "chart.sOutOfControl",
+      "==",
+      "0"
+     ],
+     1
+    ],
+    [
+     [
+      "kruskal.pValue",
+      "<",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "recipes.factorPValue",
+      "<",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "variances.pValue",
+      ">=",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "after.avgP",
+      "<=",
+      "0.0025"
+     ],
+     1
+    ],
+    [
+     [
+      "effect.pValue",
+      "<",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "factors.modelPValue",
+      "<",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "pchart.centerLine",
+      "<=",
+      "0.0025"
+     ],
+     1
+    ],
+    [
+     [
+      "pchart.outOfControl",
+      ">",
+      "0"
+     ],
+     1
+    ],
+    [
+     [
+      "opt.predictedResponse",
+      ">=",
+      "55"
+     ],
+     1
+    ],
+    [
+     [
+      "rsm.lackOfFitPValue",
+      ">=",
+      "0.05"
+     ],
+     1
+    ]
+   ],
+   "guard_atoms_single_case": 24,
+   "fork_outdeg_mean": 2.044776119402985,
+   "fork_outdeg_max": 3,
+   "fork_outdeg_hist": {
+    "2": 64,
+    "3": 3
+   },
+   "ref_route_len_hist": {
+    "3": 10,
+    "4": 8,
+    "5": 13,
+    "6": 16,
+    "7": 7,
+    "8": 15,
+    "9": 11,
+    "10": 2
+   },
+   "ref_route_len_mean": 6.2317073170731705,
+   "forks_per_path_mean": 3.5283018867924527,
+   "forks_per_path_max": 6,
+   "methods_per_node_hist": {
+    "1": 116,
+    "2": 6
+   },
+   "methods_per_node_mean": 1.0491803278688525
+  },
+  "life-science pilot (c40, c41)": {
+   "cases": 2,
+   "nodes": 23,
+   "edges": 27,
+   "guarded_edges": 12,
+   "forks": 10,
+   "graded_forks": 10,
+   "terminals": 8,
+   "simple_paths": 16,
+   "any_cyclic": false,
+   "ref_routes": 14,
+   "seeds": 16,
+   "graded_decisions": 46,
+   "distinct_methods": 14,
+   "methods": [
+    "design.identifiability",
+    "expression.batch_assessment",
+    "expression.de_blocked",
+    "expression.de_simple",
+    "expression.enrichment",
+    "expression.validation_concordance",
+    "gwas.association_adjusted",
+    "gwas.association_trend",
+    "gwas.effect_estimate",
+    "gwas.replication",
+    "gwas.sample_qc",
+    "gwas.snp_qc",
+    "gwas.stratification",
+    "qc.sample_qc"
+   ],
+   "distinct_families": 4,
+   "distinct_guard_fields": 10,
+   "distinct_guard_atoms": 10,
+   "guard_atom_case_counts": [
+    [
+     [
+      "confirm.concordance",
+      ">=",
+      "0.75"
+     ],
+     1
+    ],
+    [
+     [
+      "de.nSignificant",
+      ">=",
+      "1"
+     ],
+     1
+    ],
+    [
+     [
+      "design.batchCount",
+      "==",
+      "1"
+     ],
+     1
+    ],
+    [
+     [
+      "design.confounded",
+      "==",
+      "0"
+     ],
+     1
+    ],
+    [
+     [
+      "qc.minReplicates",
+      ">=",
+      "3"
+     ],
+     1
+    ],
+    [
+     [
+      "assoc.nSignificant",
+      ">=",
+      "1"
+     ],
+     1
+    ],
+    [
+     [
+      "qc.sampleFailFraction",
+      "<=",
+      "0.10"
+     ],
+     1
+    ],
+    [
+     [
+      "replic.nReplicated",
+      ">=",
+      "1"
+     ],
+     1
+    ],
+    [
+     [
+      "strat.pc1PValue",
+      ">=",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "strat.separated",
+      "==",
+      "0"
+     ],
+     1
+    ]
+   ],
+   "guard_atoms_single_case": 10,
+   "fork_outdeg_mean": 2.2,
+   "fork_outdeg_max": 3,
+   "fork_outdeg_hist": {
+    "2": 8,
+    "3": 2
+   },
+   "ref_route_len_hist": {
+    "3": 2,
+    "4": 1,
+    "5": 3,
+    "6": 3,
+    "7": 3,
+    "8": 2
+   },
+   "ref_route_len_mean": 5.714285714285714,
+   "forks_per_path_mean": 3.125,
+   "forks_per_path_max": 4,
+   "methods_per_node_hist": {
+    "1": 8,
+    "2": 4,
+    "3": 1
+   },
+   "methods_per_node_mean": 1.4615384615384615
+  },
+  "X6 unseen (c42, c43)": {
+   "cases": 2,
+   "nodes": 19,
+   "edges": 22,
+   "guarded_edges": 10,
+   "forks": 8,
+   "graded_forks": 8,
+   "terminals": 7,
+   "simple_paths": 14,
+   "any_cyclic": false,
+   "ref_routes": 13,
+   "seeds": 16,
+   "graded_decisions": 39,
+   "distinct_methods": 10,
+   "methods": [
+    "causal.e_value",
+    "causal.iptw_balance",
+    "causal.negative_control",
+    "causal.overlap_diagnostic",
+    "causal.trimmed_balance",
+    "causal.weighted_effect",
+    "diagnostic.accuracy_corrected",
+    "diagnostic.accuracy_naive",
+    "diagnostic.predictive_values",
+    "diagnostic.verification_pattern"
+   ],
+   "distinct_families": 2,
+   "distinct_guard_fields": 9,
+   "distinct_guard_atoms": 10,
+   "guard_atom_case_counts": [
+    [
+     [
+      "balance.maxAbsSmd",
+      "<",
+      "0.10"
+     ],
+     1
+    ],
+    [
+     [
+      "balance.worstVarianceRatio",
+      "<=",
+      "2.0"
+     ],
+     1
+    ],
+    [
+     [
+      "effect.pValue",
+      "<",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "negctrl.controlPValue",
+      ">=",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "overlap.fractionOutside",
+      "<=",
+      "0.05"
+     ],
+     1
+    ],
+    [
+     [
+      "overlap.fractionOutside",
+      "<=",
+      "0.40"
+     ],
+     1
+    ],
+    [
+     [
+      "accuracy.sensLower",
+      ">=",
+      "0.80"
+     ],
+     1
+    ],
+    [
+     [
+      "accuracy.specLower",
+      ">=",
+      "0.85"
+     ],
+     1
+    ],
+    [
+     [
+      "verify.complete",
+      "==",
+      "1"
+     ],
+     1
+    ],
+    [
+     [
+      "verify.minStratumVerified",
+      ">=",
+      "30"
+     ],
+     1
+    ]
+   ],
+   "guard_atoms_single_case": 10,
+   "fork_outdeg_mean": 2.25,
+   "fork_outdeg_max": 3,
+   "fork_outdeg_hist": {
+    "2": 6,
+    "3": 2
+   },
+   "ref_route_len_hist": {
+    "3": 2,
+    "4": 4,
+    "5": 3,
+    "6": 2,
+    "7": 2
+   },
+   "ref_route_len_mean": 4.846153846153846,
+   "forks_per_path_mean": 2.5714285714285716,
+   "forks_per_path_max": 4,
+   "methods_per_node_hist": {
+    "1": 8,
+    "2": 2
+   },
+   "methods_per_node_mean": 1.2
+  }
+ },
+ "taxonomy": {
+  "methods": 74,
+  "families": 18,
+  "by_family": {
+   "anova": 4,
+   "basic_test": 8,
+   "capability": 5,
+   "causal": 6,
+   "control_chart": 11,
+   "design": 1,
+   "diagnostic": 4,
+   "doe": 6,
+   "expression": 5,
+   "gwas": 7,
+   "meta": 1,
+   "msa": 2,
+   "nonparametric": 5,
+   "power": 1,
+   "qc": 1,
+   "quality_tools": 2,
+   "regression": 3,
+   "tables": 2
+  }
+ },
+ "extrapolation": {
+  "note": "ILLUSTRATION, not a measurement. Assumes a tree of d forks per route, each with b outgoing branches and no merging. b and d are this corpus's own measured values (industrial group); 2x/3x d stands for a project that chains two or three times as many guarded checks. Real DMAIC graphs merge (several branches rejoin Control), so the measured simple-path counts in the table above are far below b^d for the same d.",
+  "table": [
+   [
+    2.044776119402985,
+    4,
+    17.481675634819517,
+    [
+     "corpus mean",
+     "corpus mean"
+    ]
+   ],
+   [
+    2.044776119402985,
+    6,
+    73.09279794830196,
+    [
+     "corpus mean",
+     "corpus max"
+    ]
+   ],
+   [
+    2.044776119402985,
+    12,
+    5342.557111911296,
+    [
+     "corpus mean",
+     "2x corpus max"
+    ]
+   ],
+   [
+    2.044776119402985,
+    18,
+    390502.44750819606,
+    [
+     "corpus mean",
+     "3x corpus max"
+    ]
+   ],
+   [
+    3.0,
+    4,
+    81.0,
+    [
+     "corpus max",
+     "corpus mean"
+    ]
+   ],
+   [
+    3.0,
+    6,
+    729.0,
+    [
+     "corpus max",
+     "corpus max"
+    ]
+   ],
+   [
+    3.0,
+    12,
+    531441.0,
+    [
+     "corpus max",
+     "2x corpus max"
+    ]
+   ],
+   [
+    3.0,
+    18,
+    387420489.0,
+    [
+     "corpus max",
+     "3x corpus max"
+    ]
+   ]
+  ]
+ },
+ "rule_code": {
+  "file": "scripts/rebuttal/rule_baseline.py",
+  "file_lines": 661,
+  "file_code_lines": 595,
+  "contestant_code_lines": 382,
+  "named_thresholds": [
+   [
+    "GRR_MAX_PCT_SV",
+    "30.0"
+   ],
+   [
+    "NDC_MIN",
+    "5"
+   ],
+   [
+    "KAPPA_MIN",
+    "0.60"
+   ],
+   [
+    "CAP_MIN",
+    "1.33"
+   ],
+   [
+    "ALPHA",
+    "0.05"
+   ],
+   [
+    "LOF_ALPHA",
+    "0.05"
+   ]
+  ],
+  "phase_word_lists": {
+   "IMPROVE_WORDS": [
+    "after",
+    "since the change",
+    "either side",
+    "before and after",
+    "confirmation",
+    "recommended settings",
+    "new level"
+   ],
+   "CONTROL_WORDS": [
+    "monitoring",
+    "control plan"
+   ]
+  },
+  "data_shapes": [
+   "other",
+   "gage",
+   "agreement",
+   "tally",
+   "fmea",
+   "power",
+   "two_prop",
+   "attribute_record",
+   "two_sample",
+   "groups",
+   "table",
+   "xy",
+   "factorial",
+   "regression",
+   "confirm_mean",
+   "subgroup_record",
+   "individuals_record",
+   "charter"
+  ],
+  "n_data_shapes": 18,
+  "schema_keys_in_shape_recogniser": [
+   "counts",
+   "data",
+   "defectCounts",
+   "events1",
+   "events2",
+   "group1",
+   "group2",
+   "items",
+   "measurements",
+   "mu",
+   "nPerGroup",
+   "p1",
+   "p2",
+   "ratings",
+   "responseColumn",
+   "runs",
+   "sampleSizes",
+   "standard",
+   "subgroupSize",
+   "subgroupSizes",
+   "trials1",
+   "trials2",
+   "x",
+   "y"
+  ],
+  "method_ids_hardcoded": [
+   "anova.equal_variances",
+   "anova.oneway",
+   "basic.normality",
+   "basic.one_sample_t",
+   "basic.two_proportions",
+   "basic.two_sample_t",
+   "capability.binomial",
+   "capability.nonnormal",
+   "capability.normal",
+   "control_chart.imr",
+   "control_chart.p",
+   "control_chart.xbar_r",
+   "control_chart.xbar_s",
+   "doe.factorial_analysis",
+   "doe.rsm_analysis",
+   "doe.rsm_optimizer",
+   "msa.attribute_agreement",
+   "msa.gage_rr_crossed",
+   "nonparametric.kruskal_wallis",
+   "power.two_proportions",
+   "quality.pareto",
+   "regression.ols",
+   "tables.chisquare_assoc"
+  ],
+  "n_method_ids": 23,
+  "toolkit_output_fields_read": [
+   "avgP",
+   "cp",
+   "factorPValue",
+   "flaggedCount",
+   "flaggedRangeCount",
+   "flaggedSCount",
+   "kappaMin",
+   "lackOfFitPValue",
+   "modelPValue",
+   "ndc",
+   "outOfControlCount",
+   "pValue",
+   "percentStudyVariation",
+   "predictedResponse"
+  ],
+  "case_ids_in_contestant": [],
+  "node_keys_in_contestant": [],
+  "inline_numeric_literals": {
+   "30.0": 1,
+   "4": 2,
+   "30": 1,
+   "5": 1,
+   "0.60": 1,
+   "1.33": 1,
+   "0.05": 3,
+   "1.0": 2,
+   "1": 23,
+   "2": 2,
+   "0": 13,
+   "8": 1,
+   "3": 1
+  },
+  "gate_calls": 7
+ },
+ "transfer_inventory": {
+  "per_case": {
+   "adb_c40": {
+    "batches": 6,
+    "data_batches": 5,
+    "distinct_top_level_schemas": 4,
+    "new_methods": 7,
+    "methods": [
+     "design.identifiability",
+     "expression.batch_assessment",
+     "expression.de_blocked",
+     "expression.de_simple",
+     "expression.enrichment",
+     "expression.validation_concordance",
+     "qc.sample_qc"
+    ],
+    "rule_shapes_matching": 0,
+    "toolkit_new_function_loc_in_package": 382,
+    "forks": 5,
+    "guard_atoms": 5,
+    "guard_atom_list": [
+     [
+      "confirm.concordance",
+      ">=",
+      "0.75"
+     ],
+     [
+      "de.nSignificant",
+      ">=",
+      "1"
+     ],
+     [
+      "design.batchCount",
+      "==",
+      "1"
+     ],
+     [
+      "design.confounded",
+      "==",
+      "0"
+     ],
+     [
+      "qc.minReplicates",
+      ">=",
+      "3"
+     ]
+    ],
+    "guard_atoms_with_an_industrial_threshold_value": 0,
+    "steward_gates_needing_a_declared_value": [
+     "design_identifiable",
+     "replicates_sufficient",
+     "validation_concordant"
+    ],
+    "structured_rules_in_define_batch": [
+     "qcRules",
+     "validationRule",
+     "qcRules"
+    ],
+    "loc_estimate_decision_code": [
+     112,
+     182
+    ]
+   },
+   "adb_c41": {
+    "batches": 3,
+    "data_batches": 2,
+    "distinct_top_level_schemas": 2,
+    "new_methods": 7,
+    "methods": [
+     "gwas.association_adjusted",
+     "gwas.association_trend",
+     "gwas.effect_estimate",
+     "gwas.replication",
+     "gwas.sample_qc",
+     "gwas.snp_qc",
+     "gwas.stratification"
+    ],
+    "rule_shapes_matching": 0,
+    "toolkit_new_function_loc_in_package": 382,
+    "forks": 5,
+    "guard_atoms": 5,
+    "guard_atom_list": [
+     [
+      "assoc.nSignificant",
+      ">=",
+      "1"
+     ],
+     [
+      "qc.sampleFailFraction",
+      "<=",
+      "0.10"
+     ],
+     [
+      "replic.nReplicated",
+      ">=",
+      "1"
+     ],
+     [
+      "strat.pc1PValue",
+      ">=",
+      "0.05"
+     ],
+     [
+      "strat.separated",
+      "==",
+      "0"
+     ]
+    ],
+    "guard_atoms_with_an_industrial_threshold_value": 1,
+    "steward_gates_needing_a_declared_value": [],
+    "structured_rules_in_define_batch": [
+     "participants",
+     "qcRules",
+     "replicationCohort",
+     "replicationRule",
+     "qcRules"
+    ],
+    "loc_estimate_decision_code": [
+     84,
+     154
+    ]
+   },
+   "adb_c42": {
+    "batches": 4,
+    "data_batches": 3,
+    "distinct_top_level_schemas": 1,
+    "new_methods": 6,
+    "methods": [
+     "causal.e_value",
+     "causal.iptw_balance",
+     "causal.negative_control",
+     "causal.overlap_diagnostic",
+     "causal.trimmed_balance",
+     "causal.weighted_effect"
+    ],
+    "rule_shapes_matching": 0,
+    "toolkit_new_function_loc_in_package": 189,
+    "forks": 5,
+    "guard_atoms": 6,
+    "guard_atom_list": [
+     [
+      "balance.maxAbsSmd",
+      "<",
+      "0.10"
+     ],
+     [
+      "balance.worstVarianceRatio",
+      "<=",
+      "2.0"
+     ],
+     [
+      "effect.pValue",
+      "<",
+      "0.05"
+     ],
+     [
+      "negctrl.controlPValue",
+      ">=",
+      "0.05"
+     ],
+     [
+      "overlap.fractionOutside",
+      "<=",
+      "0.05"
+     ],
+     [
+      "overlap.fractionOutside",
+      "<=",
+      "0.40"
+     ]
+    ],
+    "guard_atoms_with_an_industrial_threshold_value": 3,
+    "steward_gates_needing_a_declared_value": [
+     "control_outcome_null",
+     "weighted_balance_smd"
+    ],
+    "structured_rules_in_define_batch": [
+     "analysisRules",
+     "analysisRules"
+    ],
+    "loc_estimate_decision_code": [
+     84,
+     154
+    ]
+   },
+   "adb_c43": {
+    "batches": 3,
+    "data_batches": 2,
+    "distinct_top_level_schemas": 1,
+    "new_methods": 4,
+    "methods": [
+     "diagnostic.accuracy_corrected",
+     "diagnostic.accuracy_naive",
+     "diagnostic.predictive_values",
+     "diagnostic.verification_pattern"
+    ],
+    "rule_shapes_matching": 0,
+    "toolkit_new_function_loc_in_package": 189,
+    "forks": 3,
+    "guard_atoms": 4,
+    "guard_atom_list": [
+     [
+      "accuracy.sensLower",
+      ">=",
+      "0.80"
+     ],
+     [
+      "accuracy.specLower",
+      ">=",
+      "0.85"
+     ],
+     [
+      "verify.complete",
+      "==",
+      "1"
+     ],
+     [
+      "verify.minStratumVerified",
+      ">=",
+      "30"
+     ]
+    ],
+    "guard_atoms_with_an_industrial_threshold_value": 1,
+    "steward_gates_needing_a_declared_value": [
+     "verification_estimable"
+    ],
+    "structured_rules_in_define_batch": [
+     "studyRules",
+     "studyRules"
+    ],
+    "loc_estimate_decision_code": [
+     56,
+     126
+    ]
+   }
+  },
+  "loc_per_shape_or_method_industrial": 9.317073170731707,
+  "note": "ESTIMATE by analogy: the industrial contestant spends 9.3 code lines per data shape or method id it handles (382 lines / (18 shapes + 23 method ids)). Lower bound = that ratio x (new data (non-brief) batches + new methods); upper bound adds 70 lines for a new phase driver, since these cases do not follow the gauge -> chart -> capability -> analyse -> confirm sequence the driver hard-codes. Excludes the statistics themselves (counted separately as the package's own new toolkit lines)."
+ }
+}

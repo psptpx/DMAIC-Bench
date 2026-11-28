@@ -75,3 +75,50 @@ At the time of this 23 October verification, arXiv had acknowledged receipt;
 the preprint was subsequently announced as [arXiv:2610.32305](https://arxiv.org/abs/2610.32305). Code licensing
 remains AGPL-3.0-only; the generated corpus and paper retain their separate
 CC BY 4.0 scopes.
+
+## Rebuttal source release, 28 November 2026
+
+The release integrates the November instruction controls, rule probes,
+deterministic baseline, X6 and X7 implementations, and completed reflection
+review. The original 97 industrial tasks have identical generated data,
+reference-result dictionaries and reference routes in the development and
+public exports, checked task by task with the pinned scientific dependencies.
+The retained rule-probe summary JSON is reproduced exactly from the released
+items, responses and numerical verdict extract.
+
+The Study-2 rescoring reproduces the design-weighted estimates of 17%, 55%
+and 50% on NO-GO and 90%, 100% and 75% on GO. The separate equally weighted
+paired analysis reproduces 20 pairs across 10 cases. It keeps both sides of
+each pair together under the same case draws. The reflection-review script
+reproduces all four rows of the manuscript's blinded-assessment table,
+including its case-bootstrap intervals. It also reproduces the follow-up
+completion/prompt totals and the 34.4% combined-token difference.
+
+Validation used Python 3.12.11, NumPy 2.1.3, SciPy 1.14.1,
+statsmodels 0.14.4, pandas 2.2.3 and pytest 7.4.4:
+
+- The full root run reported 1,814 passed, 27 skipped and four failures.
+  Three export issues were corrected and passed on focused rerun: JSON
+  Unicode transport, portable paths, and checking integrated X7 task hashes
+  against the integrated freeze rather than an earlier domain-only freeze.
+  The remaining historical contract-fixture regression is the inherited
+  failure documented above; its fixture has not been regenerated.
+- The full Harbor run reported 606 passed, 24 skipped and three failures.
+  Two test assumptions were corrected: canonical method IDs are distinct
+  from dotted aliases, and optional X7 probe seeds are checked only when
+  those cases are discovered. The oracle subprocess also needed the pinned
+  environment first on PATH. All four focused checks passed on rerun.
+- The final combined public-corpus, English-source, vocabulary, optional-case
+  and public-image checks reported 27 passed and 4 skipped.
+- The wheel built successfully with the X7 data resources and source-licence
+  texts. The eight X7 cases were checked from an isolated unpacking of that
+  wheel, independently of the development checkout.
+- Changed documentation links resolve, and the Git whitespace check passes.
+
+These results do not claim a completely passing full suite. No model API
+calls or new model experiments were performed for this source export.
+The source/export manifest is `output/rebuttal/RELEASE_MANIFEST.json`.
+Full raw industrial/control archives and terminal recordings remain separate
+inputs, as explained in [the rebuttal release guide](REBUTTAL_RELEASE.md).
+Third-party public datasets retain their source terms; see
+[data notices](THIRD_PARTY_DATA.md).

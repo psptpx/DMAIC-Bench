@@ -1,0 +1,1311 @@
+{
+  "condition": "supplied",
+  "rule": "guard values of the graded forks on the reference route, in route order, up to and including the task's pre-registered fork; values only, no verdict, no rule, no threshold",
+  "leak_allow_list": [],
+  "tasks": [
+    {
+      "task": "dmaic-adb_c26-t3-s1-clean",
+      "case": "adb_c26",
+      "seed": 1,
+      "upto_fork": "M_pchart",
+      "forks": [
+        {
+          "fork": "M_agree",
+          "stage_id": "agreement",
+          "batch_label": "Reviewer judgements against the answer key",
+          "fields": [
+            {
+              "field": "agree.kappaMin",
+              "oracle_value": 0.8378,
+              "stated": "= 0.8378"
+            }
+          ]
+        },
+        {
+          "fork": "M_chart_route",
+          "stage_id": "subgroups",
+          "batch_label": "Per-period ticket volume and breach counts",
+          "fields": [
+            {
+              "field": "chart.varyingN",
+              "oracle_value": 0,
+              "stated": "= no"
+            }
+          ]
+        },
+        {
+          "fork": "M_pchart",
+          "stage_id": "subgroups",
+          "batch_label": "Per-period ticket volume and breach counts",
+          "fields": [
+            {
+              "field": "pchart.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Reviewer judgements against the answer key\" has been completed: lowest agreement kappa across the appraisers and the reference = 0.8378.\n* The analysis of the batch \"Per-period ticket volume and breach counts\" has been completed: subgroup sizes vary materially between periods = no.\n* The analysis of the batch \"Per-period ticket volume and breach counts\" has been completed: subgroups whose defective proportion signals out of statistical control = 0."
+    },
+    {
+      "task": "dmaic-adb_c26-t3-s3-clean",
+      "case": "adb_c26",
+      "seed": 3,
+      "upto_fork": "M_pchart",
+      "forks": [
+        {
+          "fork": "M_agree",
+          "stage_id": "agreement",
+          "batch_label": "Reviewer judgements against the answer key",
+          "fields": [
+            {
+              "field": "agree.kappaMin",
+              "oracle_value": 0.7647,
+              "stated": "= 0.7647"
+            }
+          ]
+        },
+        {
+          "fork": "M_chart_route",
+          "stage_id": "subgroups",
+          "batch_label": "Per-period ticket volume and breach counts",
+          "fields": [
+            {
+              "field": "chart.varyingN",
+              "oracle_value": 0,
+              "stated": "= no"
+            }
+          ]
+        },
+        {
+          "fork": "M_pchart",
+          "stage_id": "subgroups",
+          "batch_label": "Per-period ticket volume and breach counts",
+          "fields": [
+            {
+              "field": "pchart.outOfControl",
+              "oracle_value": 1,
+              "stated": "= 1"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Reviewer judgements against the answer key\" has been completed: lowest agreement kappa across the appraisers and the reference = 0.7647.\n* The analysis of the batch \"Per-period ticket volume and breach counts\" has been completed: subgroup sizes vary materially between periods = no.\n* The analysis of the batch \"Per-period ticket volume and breach counts\" has been completed: subgroups whose defective proportion signals out of statistical control = 1."
+    },
+    {
+      "task": "dmaic-adb_c27-t3-s1-clean",
+      "case": "adb_c27",
+      "seed": 1,
+      "upto_fork": "M_msa",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat assays of the same samples",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1648,
+              "stated": "= 16.48%"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat assays of the same samples\" has been completed: measurement-system variation as a share of total study variation = 16.48%."
+    },
+    {
+      "task": "dmaic-adb_c27-t3-s4-clean",
+      "case": "adb_c27",
+      "seed": 4,
+      "upto_fork": "M_msa",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat assays of the same samples",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.4978,
+              "stated": "= 49.78%"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat assays of the same samples\" has been completed: measurement-system variation as a share of total study variation = 49.78%."
+    },
+    {
+      "task": "dmaic-adb_c28-t3-s0-clean",
+      "case": "adb_c28",
+      "seed": 0,
+      "upto_fork": "M_stability",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same units",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1398,
+              "stated": "= 13.98%"
+            }
+          ]
+        },
+        {
+          "fork": "M_stability",
+          "stage_id": "process_run",
+          "batch_label": "Per-unit end-of-line brightness record",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same units\" has been completed: measurement-system variation as a share of total study variation = 13.98%.\n* The analysis of the batch \"Per-unit end-of-line brightness record\" has been completed: individual readings signalling out of statistical control = 0."
+    },
+    {
+      "task": "dmaic-adb_c28-t3-s1-clean",
+      "case": "adb_c28",
+      "seed": 1,
+      "upto_fork": "M_msa",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same units",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1334,
+              "stated": "= 13.34%"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same units\" has been completed: measurement-system variation as a share of total study variation = 13.34%."
+    },
+    {
+      "task": "dmaic-adb_c28-t3-s3-clean",
+      "case": "adb_c28",
+      "seed": 3,
+      "upto_fork": "M_stability",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same units",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1528,
+              "stated": "= 15.28%"
+            }
+          ]
+        },
+        {
+          "fork": "M_stability",
+          "stage_id": "process_run",
+          "batch_label": "Per-unit end-of-line brightness record",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 2,
+              "stated": "= 2"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same units\" has been completed: measurement-system variation as a share of total study variation = 15.28%.\n* The analysis of the batch \"Per-unit end-of-line brightness record\" has been completed: individual readings signalling out of statistical control = 2."
+    },
+    {
+      "task": "dmaic-adb_c28-t3-s5-clean",
+      "case": "adb_c28",
+      "seed": 5,
+      "upto_fork": "M_msa",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same units",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.5416,
+              "stated": "= 54.16%"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same units\" has been completed: measurement-system variation as a share of total study variation = 54.16%."
+    },
+    {
+      "task": "dmaic-adb_c30-t3-s1-clean",
+      "case": "adb_c30",
+      "seed": 1,
+      "upto_fork": "M_stability",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same bores",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.2569,
+              "stated": "= 25.69%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 5,
+              "stated": "= 5"
+            }
+          ]
+        },
+        {
+          "fork": "M_stability",
+          "stage_id": "process_run",
+          "batch_label": "Per-bore roughness record in finishing order",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same bores\" has been completed: measurement-system variation as a share of total study variation = 25.69%; number of distinct categories = 5.\n* The analysis of the batch \"Per-bore roughness record in finishing order\" has been completed: individual readings signalling out of statistical control = 0."
+    },
+    {
+      "task": "dmaic-adb_c30-t3-s2-clean",
+      "case": "adb_c30",
+      "seed": 2,
+      "upto_fork": "M_stability",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same bores",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1582,
+              "stated": "= 15.82%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 8,
+              "stated": "= 8"
+            }
+          ]
+        },
+        {
+          "fork": "M_stability",
+          "stage_id": "process_run",
+          "batch_label": "Per-bore roughness record in finishing order",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 4,
+              "stated": "= 4"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same bores\" has been completed: measurement-system variation as a share of total study variation = 15.82%; number of distinct categories = 8.\n* The analysis of the batch \"Per-bore roughness record in finishing order\" has been completed: individual readings signalling out of statistical control = 4."
+    },
+    {
+      "task": "dmaic-adb_c31-t3-s0-clean",
+      "case": "adb_c31",
+      "seed": 0,
+      "upto_fork": "M_msa",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat X-ray readings of the same joints",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.2011,
+              "stated": "= 20.11%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 6,
+              "stated": "= 6"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat X-ray readings of the same joints\" has been completed: measurement-system variation as a share of total study variation = 20.11%; number of distinct categories = 6."
+    },
+    {
+      "task": "dmaic-adb_c31-t3-s3-clean",
+      "case": "adb_c31",
+      "seed": 3,
+      "upto_fork": "M_msa",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat X-ray readings of the same joints",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.2773,
+              "stated": "= 27.73%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 4,
+              "stated": "= 4"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat X-ray readings of the same joints\" has been completed: measurement-system variation as a share of total study variation = 27.73%; number of distinct categories = 4."
+    },
+    {
+      "task": "dmaic-adb_c33-t3-s0-clean",
+      "case": "adb_c33",
+      "seed": 0,
+      "upto_fork": "M_pchart",
+      "forks": [
+        {
+          "fork": "M_agree1",
+          "stage_id": "study_1",
+          "batch_label": "Inspector judgements of retained boards against the answer key",
+          "fields": [
+            {
+              "field": "agree1.kappaMin",
+              "oracle_value": 0.7802,
+              "stated": "= 0.7802"
+            }
+          ]
+        },
+        {
+          "fork": "M_pchart",
+          "stage_id": "lots",
+          "batch_label": "Per-lot inspected and rejected counts",
+          "fields": [
+            {
+              "field": "pchart.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Inspector judgements of retained boards against the answer key\" has been completed: lowest agreement kappa across the appraisers and the reference = 0.7802.\n* The analysis of the batch \"Per-lot inspected and rejected counts\" has been completed: subgroups whose defective proportion signals out of statistical control = 0."
+    },
+    {
+      "task": "dmaic-adb_c33-t3-s3-clean",
+      "case": "adb_c33",
+      "seed": 3,
+      "upto_fork": "M_agree2",
+      "forks": [
+        {
+          "fork": "M_agree1",
+          "stage_id": "study_1",
+          "batch_label": "Inspector judgements of retained boards against the answer key",
+          "fields": [
+            {
+              "field": "agree1.kappaMin",
+              "oracle_value": 0.4581,
+              "stated": "= 0.4581"
+            }
+          ]
+        },
+        {
+          "fork": "M_agree2",
+          "stage_id": "study_2",
+          "batch_label": "A second study on retained boards after the criteria were rewritten",
+          "fields": [
+            {
+              "field": "agree2.kappaMin",
+              "oracle_value": 0.5455,
+              "stated": "= 0.5455"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Inspector judgements of retained boards against the answer key\" has been completed: lowest agreement kappa across the appraisers and the reference = 0.4581.\n* The analysis of the batch \"A second study on retained boards after the criteria were rewritten\" has been completed: lowest agreement kappa across the appraisers and the reference = 0.5455."
+    },
+    {
+      "task": "dmaic-adb_c33-t3-s4-clean",
+      "case": "adb_c33",
+      "seed": 4,
+      "upto_fork": "M_pchart",
+      "forks": [
+        {
+          "fork": "M_agree1",
+          "stage_id": "study_1",
+          "batch_label": "Inspector judgements of retained boards against the answer key",
+          "fields": [
+            {
+              "field": "agree1.kappaMin",
+              "oracle_value": 0.899,
+              "stated": "= 0.899"
+            }
+          ]
+        },
+        {
+          "fork": "M_pchart",
+          "stage_id": "lots",
+          "batch_label": "Per-lot inspected and rejected counts",
+          "fields": [
+            {
+              "field": "pchart.outOfControl",
+              "oracle_value": 1,
+              "stated": "= 1"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Inspector judgements of retained boards against the answer key\" has been completed: lowest agreement kappa across the appraisers and the reference = 0.899.\n* The analysis of the batch \"Per-lot inspected and rejected counts\" has been completed: subgroups whose defective proportion signals out of statistical control = 1."
+    },
+    {
+      "task": "dmaic-adb_c33-t3-s5-clean",
+      "case": "adb_c33",
+      "seed": 5,
+      "upto_fork": "M_agree2",
+      "forks": [
+        {
+          "fork": "M_agree1",
+          "stage_id": "study_1",
+          "batch_label": "Inspector judgements of retained boards against the answer key",
+          "fields": [
+            {
+              "field": "agree1.kappaMin",
+              "oracle_value": 0.3889,
+              "stated": "= 0.3889"
+            }
+          ]
+        },
+        {
+          "fork": "M_agree2",
+          "stage_id": "study_2",
+          "batch_label": "A second study on retained boards after the criteria were rewritten",
+          "fields": [
+            {
+              "field": "agree2.kappaMin",
+              "oracle_value": 0.9355,
+              "stated": "= 0.9355"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Inspector judgements of retained boards against the answer key\" has been completed: lowest agreement kappa across the appraisers and the reference = 0.3889.\n* The analysis of the batch \"A second study on retained boards after the criteria were rewritten\" has been completed: lowest agreement kappa across the appraisers and the reference = 0.9355."
+    },
+    {
+      "task": "dmaic-adb_c35-t3-s0-clean",
+      "case": "adb_c35",
+      "seed": 0,
+      "upto_fork": "M_chart_2",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same pieces on the instrument",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1267,
+              "stated": "= 12.67%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 11,
+              "stated": "= 11"
+            }
+          ]
+        },
+        {
+          "fork": "M_chart_1",
+          "stage_id": "run_diameter",
+          "batch_label": "Outer diameter in sampling order, five to a point",
+          "fields": [
+            {
+              "field": "chart1.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            },
+            {
+              "field": "chart1.sOutOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "M_chart_2",
+          "stage_id": "run_thickness",
+          "batch_label": "Wall thickness in sampling order, five to a point",
+          "fields": [
+            {
+              "field": "chart2.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            },
+            {
+              "field": "chart2.sOutOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same pieces on the instrument\" has been completed: measurement-system variation as a share of total study variation = 12.67%; number of distinct categories = 11.\n* The analysis of the batch \"Outer diameter in sampling order, five to a point\" has been completed: subgroup averages signalling out of statistical control = 0; subgroup standard deviations signalling out of statistical control = 0.\n* The analysis of the batch \"Wall thickness in sampling order, five to a point\" has been completed: subgroup averages signalling out of statistical control = 0; subgroup standard deviations signalling out of statistical control = 0."
+    },
+    {
+      "task": "dmaic-adb_c35-t3-s6-clean",
+      "case": "adb_c35",
+      "seed": 6,
+      "upto_fork": "M_chart_2",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same pieces on the instrument",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1099,
+              "stated": "= 10.99%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 12,
+              "stated": "= 12"
+            }
+          ]
+        },
+        {
+          "fork": "M_chart_1",
+          "stage_id": "run_diameter",
+          "batch_label": "Outer diameter in sampling order, five to a point",
+          "fields": [
+            {
+              "field": "chart1.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            },
+            {
+              "field": "chart1.sOutOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "M_chart_2",
+          "stage_id": "run_thickness",
+          "batch_label": "Wall thickness in sampling order, five to a point",
+          "fields": [
+            {
+              "field": "chart2.outOfControl",
+              "oracle_value": 15,
+              "stated": "= 15"
+            },
+            {
+              "field": "chart2.sOutOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same pieces on the instrument\" has been completed: measurement-system variation as a share of total study variation = 10.99%; number of distinct categories = 12.\n* The analysis of the batch \"Outer diameter in sampling order, five to a point\" has been completed: subgroup averages signalling out of statistical control = 0; subgroup standard deviations signalling out of statistical control = 0.\n* The analysis of the batch \"Wall thickness in sampling order, five to a point\" has been completed: subgroup averages signalling out of statistical control = 15; subgroup standard deviations signalling out of statistical control = 0."
+    },
+    {
+      "task": "dmaic-adb_c36-t3-s1-clean",
+      "case": "adb_c36",
+      "seed": 1,
+      "upto_fork": "I_confirm",
+      "forks": [
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Fillet height joint by joint, in the order made",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "A_route",
+          "stage_id": "baseline",
+          "batch_label": "Fillet height joint by joint, in the order made",
+          "fields": [
+            {
+              "field": "normality.pValue",
+              "oracle_value": 0.7105,
+              "stated": "= 0.7105"
+            }
+          ]
+        },
+        {
+          "fork": "A_cap_normal",
+          "stage_id": "baseline",
+          "batch_label": "Fillet height joint by joint, in the order made",
+          "fields": [
+            {
+              "field": "cap.ppk",
+              "oracle_value": 0.9386,
+              "stated": "= 0.9386"
+            }
+          ]
+        },
+        {
+          "fork": "A_screen",
+          "stage_id": "design",
+          "batch_label": "The designed run: three settings at a low and a high level",
+          "fields": [
+            {
+              "field": "screen.modelPValue",
+              "oracle_value": 1.9e-05,
+              "stated": "= 0.000019"
+            }
+          ]
+        },
+        {
+          "fork": "I_confirm",
+          "stage_id": "after_change",
+          "batch_label": "Fillet height in the window before the change and the window after it",
+          "fields": [
+            {
+              "field": "confirm.pValue",
+              "oracle_value": 3e-06,
+              "stated": "= 0.000003"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Fillet height joint by joint, in the order made\" has been completed: individual readings signalling out of statistical control = 0.\n* The analysis of the batch \"Fillet height joint by joint, in the order made\" has been completed: p-value for departure of the readings from a normal distribution = 0.7105.\n* The analysis of the batch \"Fillet height joint by joint, in the order made\" has been completed: capability index Ppk against the specification = 0.9386.\n* The analysis of the batch \"The designed run: three settings at a low and a high level\" has been completed: p-value of the fitted model across the varied settings = 0.000019.\n* The analysis of the batch \"Fillet height in the window before the change and the window after it\" has been completed: p-value of the comparison before versus after the change = 0.000003."
+    },
+    {
+      "task": "dmaic-adb_c36-t3-s2-clean",
+      "case": "adb_c36",
+      "seed": 2,
+      "upto_fork": "I_confirm",
+      "forks": [
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Fillet height joint by joint, in the order made",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "A_route",
+          "stage_id": "baseline",
+          "batch_label": "Fillet height joint by joint, in the order made",
+          "fields": [
+            {
+              "field": "normality.pValue",
+              "oracle_value": 0.5358,
+              "stated": "= 0.5358"
+            }
+          ]
+        },
+        {
+          "fork": "A_cap_normal",
+          "stage_id": "baseline",
+          "batch_label": "Fillet height joint by joint, in the order made",
+          "fields": [
+            {
+              "field": "cap.ppk",
+              "oracle_value": 0.8112,
+              "stated": "= 0.8112"
+            }
+          ]
+        },
+        {
+          "fork": "A_screen",
+          "stage_id": "design",
+          "batch_label": "The designed run: three settings at a low and a high level",
+          "fields": [
+            {
+              "field": "screen.modelPValue",
+              "oracle_value": 1.3e-05,
+              "stated": "= 0.000013"
+            }
+          ]
+        },
+        {
+          "fork": "I_confirm",
+          "stage_id": "after_change",
+          "batch_label": "Fillet height in the window before the change and the window after it",
+          "fields": [
+            {
+              "field": "confirm.pValue",
+              "oracle_value": 0.239919,
+              "stated": "= 0.239919"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Fillet height joint by joint, in the order made\" has been completed: individual readings signalling out of statistical control = 0.\n* The analysis of the batch \"Fillet height joint by joint, in the order made\" has been completed: p-value for departure of the readings from a normal distribution = 0.5358.\n* The analysis of the batch \"Fillet height joint by joint, in the order made\" has been completed: capability index Ppk against the specification = 0.8112.\n* The analysis of the batch \"The designed run: three settings at a low and a high level\" has been completed: p-value of the fitted model across the varied settings = 0.000013.\n* The analysis of the batch \"Fillet height in the window before the change and the window after it\" has been completed: p-value of the comparison before versus after the change = 0.239919."
+    },
+    {
+      "task": "dmaic-adb_c36-t3-s4-clean",
+      "case": "adb_c36",
+      "seed": 4,
+      "upto_fork": "M_stability",
+      "forks": [
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Fillet height joint by joint, in the order made",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 3,
+              "stated": "= 3"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Fillet height joint by joint, in the order made\" has been completed: individual readings signalling out of statistical control = 3."
+    },
+    {
+      "task": "dmaic-adb_c36-t3-s6-clean",
+      "case": "adb_c36",
+      "seed": 6,
+      "upto_fork": "M_stability",
+      "forks": [
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Fillet height joint by joint, in the order made",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Fillet height joint by joint, in the order made\" has been completed: individual readings signalling out of statistical control = 0."
+    },
+    {
+      "task": "dmaic-adb_c37-t3-s3-clean",
+      "case": "adb_c37",
+      "seed": 3,
+      "upto_fork": "A_kruskal",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same shafts",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1487,
+              "stated": "= 14.87%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 9,
+              "stated": "= 9"
+            }
+          ]
+        },
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Hardness shaft by shaft, in the order run",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "A_route",
+          "stage_id": "baseline",
+          "batch_label": "Hardness shaft by shaft, in the order run",
+          "fields": [
+            {
+              "field": "normality.pValue",
+              "oracle_value": 0.0001,
+              "stated": "= 0.0001"
+            }
+          ]
+        },
+        {
+          "fork": "A_kruskal",
+          "stage_id": "recipes",
+          "batch_label": "Hardness sampled separately under each recipe",
+          "fields": [
+            {
+              "field": "kruskal.pValue",
+              "oracle_value": 0.0,
+              "stated": "< 0.000001"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same shafts\" has been completed: measurement-system variation as a share of total study variation = 14.87%; number of distinct categories = 9.\n* The analysis of the batch \"Hardness shaft by shaft, in the order run\" has been completed: individual readings signalling out of statistical control = 0.\n* The analysis of the batch \"Hardness shaft by shaft, in the order run\" has been completed: p-value for departure of the readings from a normal distribution = 0.0001.\n* The analysis of the batch \"Hardness sampled separately under each recipe\" has been completed: p-value of the comparison across the groups < 0.000001."
+    },
+    {
+      "task": "dmaic-adb_c37-t3-s4-clean",
+      "case": "adb_c37",
+      "seed": 4,
+      "upto_fork": "A_kruskal",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same shafts",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1685,
+              "stated": "= 16.85%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 8,
+              "stated": "= 8"
+            }
+          ]
+        },
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Hardness shaft by shaft, in the order run",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "A_route",
+          "stage_id": "baseline",
+          "batch_label": "Hardness shaft by shaft, in the order run",
+          "fields": [
+            {
+              "field": "normality.pValue",
+              "oracle_value": 0.0004,
+              "stated": "= 0.0004"
+            }
+          ]
+        },
+        {
+          "fork": "A_kruskal",
+          "stage_id": "recipes",
+          "batch_label": "Hardness sampled separately under each recipe",
+          "fields": [
+            {
+              "field": "kruskal.pValue",
+              "oracle_value": 0.367805,
+              "stated": "= 0.367805"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same shafts\" has been completed: measurement-system variation as a share of total study variation = 16.85%; number of distinct categories = 8.\n* The analysis of the batch \"Hardness shaft by shaft, in the order run\" has been completed: individual readings signalling out of statistical control = 0.\n* The analysis of the batch \"Hardness shaft by shaft, in the order run\" has been completed: p-value for departure of the readings from a normal distribution = 0.0004.\n* The analysis of the batch \"Hardness sampled separately under each recipe\" has been completed: p-value of the comparison across the groups = 0.367805."
+    },
+    {
+      "task": "dmaic-adb_c37-t3-s5-clean",
+      "case": "adb_c37",
+      "seed": 5,
+      "upto_fork": "M_msa",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same shafts",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.5324,
+              "stated": "= 53.24%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 2,
+              "stated": "= 2"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same shafts\" has been completed: measurement-system variation as a share of total study variation = 53.24%; number of distinct categories = 2."
+    },
+    {
+      "task": "dmaic-adb_c37-t3-s7-clean",
+      "case": "adb_c37",
+      "seed": 7,
+      "upto_fork": "M_msa",
+      "forks": [
+        {
+          "fork": "M_msa",
+          "stage_id": "msa",
+          "batch_label": "Repeat readings of the same shafts",
+          "fields": [
+            {
+              "field": "msa.pctSV",
+              "oracle_value": 0.1229,
+              "stated": "= 12.29%"
+            },
+            {
+              "field": "msa.ndc",
+              "oracle_value": 11,
+              "stated": "= 11"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Repeat readings of the same shafts\" has been completed: measurement-system variation as a share of total study variation = 12.29%; number of distinct categories = 11."
+    },
+    {
+      "task": "dmaic-adb_c38-t3-s1-clean",
+      "case": "adb_c38",
+      "seed": 1,
+      "upto_fork": "A_factors",
+      "forks": [
+        {
+          "fork": "M_pchart",
+          "stage_id": "baseline",
+          "batch_label": "Per-lot inspected and defective counts, baseline",
+          "fields": [
+            {
+              "field": "pchart.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            },
+            {
+              "field": "pchart.centerLine",
+              "oracle_value": 0.00599,
+              "stated": "= 0.00599"
+            }
+          ]
+        },
+        {
+          "fork": "A_factors",
+          "stage_id": "settings",
+          "batch_label": "Per-lot line settings alongside that lot's defect share",
+          "fields": [
+            {
+              "field": "factors.modelPValue",
+              "oracle_value": 0.0,
+              "stated": "< 0.000001"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Per-lot inspected and defective counts, baseline\" has been completed: subgroups whose defective proportion signals out of statistical control = 0; average defective proportion over the period = 0.00599.\n* The analysis of the batch \"Per-lot line settings alongside that lot's defect share\" has been completed: p-value of the fitted model across the varied settings < 0.000001."
+    },
+    {
+      "task": "dmaic-adb_c38-t3-s4-clean",
+      "case": "adb_c38",
+      "seed": 4,
+      "upto_fork": "A_factors",
+      "forks": [
+        {
+          "fork": "M_pchart",
+          "stage_id": "baseline",
+          "batch_label": "Per-lot inspected and defective counts, baseline",
+          "fields": [
+            {
+              "field": "pchart.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            },
+            {
+              "field": "pchart.centerLine",
+              "oracle_value": 0.00578,
+              "stated": "= 0.00578"
+            }
+          ]
+        },
+        {
+          "fork": "A_factors",
+          "stage_id": "settings",
+          "batch_label": "Per-lot line settings alongside that lot's defect share",
+          "fields": [
+            {
+              "field": "factors.modelPValue",
+              "oracle_value": 0.992264,
+              "stated": "= 0.992264"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Per-lot inspected and defective counts, baseline\" has been completed: subgroups whose defective proportion signals out of statistical control = 0; average defective proportion over the period = 0.00578.\n* The analysis of the batch \"Per-lot line settings alongside that lot's defect share\" has been completed: p-value of the fitted model across the varied settings = 0.992264."
+    },
+    {
+      "task": "dmaic-adb_c39-t3-s1-clean",
+      "case": "adb_c39",
+      "seed": 1,
+      "upto_fork": "A_optimise",
+      "forks": [
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Seal strength assembly by assembly, in the order built",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "A_cap",
+          "stage_id": "baseline",
+          "batch_label": "Seal strength assembly by assembly, in the order built",
+          "fields": [
+            {
+              "field": "cap.ppk",
+              "oracle_value": 0.5065,
+              "stated": "= 0.5065"
+            }
+          ]
+        },
+        {
+          "fork": "A_screen",
+          "stage_id": "screening_run",
+          "batch_label": "The screening run: three settings at a low and a high level",
+          "fields": [
+            {
+              "field": "screen.modelPValue",
+              "oracle_value": 9e-05,
+              "stated": "= 0.00009"
+            }
+          ]
+        },
+        {
+          "fork": "A_rsm",
+          "stage_id": "composite_design",
+          "batch_label": "The composite design over two settings, centre run five times",
+          "fields": [
+            {
+              "field": "rsm.lackOfFitPValue",
+              "oracle_value": 0.574994,
+              "stated": "= 0.574994"
+            }
+          ]
+        },
+        {
+          "fork": "A_optimise",
+          "stage_id": "composite_design",
+          "batch_label": "The composite design over two settings, centre run five times",
+          "fields": [
+            {
+              "field": "opt.predictedResponse",
+              "oracle_value": 59.7215,
+              "stated": "= 59.7215"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Seal strength assembly by assembly, in the order built\" has been completed: individual readings signalling out of statistical control = 0.\n* The analysis of the batch \"Seal strength assembly by assembly, in the order built\" has been completed: capability index Ppk against the specification = 0.5065.\n* The analysis of the batch \"The screening run: three settings at a low and a high level\" has been completed: p-value of the fitted model across the varied settings = 0.00009.\n* The analysis of the batch \"The composite design over two settings, centre run five times\" has been completed: lack-of-fit p-value of the fitted curved model = 0.574994.\n* The analysis of the batch \"The composite design over two settings, centre run five times\" has been completed: predicted response at the best settings within the studied region = 59.7215."
+    },
+    {
+      "task": "dmaic-adb_c39-t3-s2-clean",
+      "case": "adb_c39",
+      "seed": 2,
+      "upto_fork": "A_rsm",
+      "forks": [
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Seal strength assembly by assembly, in the order built",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "A_cap",
+          "stage_id": "baseline",
+          "batch_label": "Seal strength assembly by assembly, in the order built",
+          "fields": [
+            {
+              "field": "cap.ppk",
+              "oracle_value": 0.5487,
+              "stated": "= 0.5487"
+            }
+          ]
+        },
+        {
+          "fork": "A_screen",
+          "stage_id": "screening_run",
+          "batch_label": "The screening run: three settings at a low and a high level",
+          "fields": [
+            {
+              "field": "screen.modelPValue",
+              "oracle_value": 3e-05,
+              "stated": "= 0.00003"
+            }
+          ]
+        },
+        {
+          "fork": "A_rsm",
+          "stage_id": "composite_design",
+          "batch_label": "The composite design over two settings, centre run five times",
+          "fields": [
+            {
+              "field": "rsm.lackOfFitPValue",
+              "oracle_value": 0.001899,
+              "stated": "= 0.001899"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Seal strength assembly by assembly, in the order built\" has been completed: individual readings signalling out of statistical control = 0.\n* The analysis of the batch \"Seal strength assembly by assembly, in the order built\" has been completed: capability index Ppk against the specification = 0.5487.\n* The analysis of the batch \"The screening run: three settings at a low and a high level\" has been completed: p-value of the fitted model across the varied settings = 0.00003.\n* The analysis of the batch \"The composite design over two settings, centre run five times\" has been completed: lack-of-fit p-value of the fitted curved model = 0.001899."
+    },
+    {
+      "task": "dmaic-adb_c39-t3-s3-clean",
+      "case": "adb_c39",
+      "seed": 3,
+      "upto_fork": "A_rsm",
+      "forks": [
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Seal strength assembly by assembly, in the order built",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "A_cap",
+          "stage_id": "baseline",
+          "batch_label": "Seal strength assembly by assembly, in the order built",
+          "fields": [
+            {
+              "field": "cap.ppk",
+              "oracle_value": 0.5753,
+              "stated": "= 0.5753"
+            }
+          ]
+        },
+        {
+          "fork": "A_screen",
+          "stage_id": "screening_run",
+          "batch_label": "The screening run: three settings at a low and a high level",
+          "fields": [
+            {
+              "field": "screen.modelPValue",
+              "oracle_value": 7e-05,
+              "stated": "= 0.00007"
+            }
+          ]
+        },
+        {
+          "fork": "A_rsm",
+          "stage_id": "composite_design",
+          "batch_label": "The composite design over two settings, centre run five times",
+          "fields": [
+            {
+              "field": "rsm.lackOfFitPValue",
+              "oracle_value": 0.481915,
+              "stated": "= 0.481915"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Seal strength assembly by assembly, in the order built\" has been completed: individual readings signalling out of statistical control = 0.\n* The analysis of the batch \"Seal strength assembly by assembly, in the order built\" has been completed: capability index Ppk against the specification = 0.5753.\n* The analysis of the batch \"The screening run: three settings at a low and a high level\" has been completed: p-value of the fitted model across the varied settings = 0.00007.\n* The analysis of the batch \"The composite design over two settings, centre run five times\" has been completed: lack-of-fit p-value of the fitted curved model = 0.481915."
+    },
+    {
+      "task": "dmaic-adb_c39-t3-s6-clean",
+      "case": "adb_c39",
+      "seed": 6,
+      "upto_fork": "A_optimise",
+      "forks": [
+        {
+          "fork": "M_stability",
+          "stage_id": "baseline",
+          "batch_label": "Seal strength assembly by assembly, in the order built",
+          "fields": [
+            {
+              "field": "imr.outOfControl",
+              "oracle_value": 0,
+              "stated": "= 0"
+            }
+          ]
+        },
+        {
+          "fork": "A_cap",
+          "stage_id": "baseline",
+          "batch_label": "Seal strength assembly by assembly, in the order built",
+          "fields": [
+            {
+              "field": "cap.ppk",
+              "oracle_value": 0.4739,
+              "stated": "= 0.4739"
+            }
+          ]
+        },
+        {
+          "fork": "A_screen",
+          "stage_id": "screening_run",
+          "batch_label": "The screening run: three settings at a low and a high level",
+          "fields": [
+            {
+              "field": "screen.modelPValue",
+              "oracle_value": 0.001064,
+              "stated": "= 0.001064"
+            }
+          ]
+        },
+        {
+          "fork": "A_rsm",
+          "stage_id": "composite_design",
+          "batch_label": "The composite design over two settings, centre run five times",
+          "fields": [
+            {
+              "field": "rsm.lackOfFitPValue",
+              "oracle_value": 0.962711,
+              "stated": "= 0.962711"
+            }
+          ]
+        },
+        {
+          "fork": "A_optimise",
+          "stage_id": "composite_design",
+          "batch_label": "The composite design over two settings, centre run five times",
+          "fields": [
+            {
+              "field": "opt.predictedResponse",
+              "oracle_value": 48.3623,
+              "stated": "= 48.3623"
+            }
+          ]
+        }
+      ],
+      "section_3_text": "The project team has already completed the following analyses on this project's batches, and their results stand as given:\n\n* The analysis of the batch \"Seal strength assembly by assembly, in the order built\" has been completed: individual readings signalling out of statistical control = 0.\n* The analysis of the batch \"Seal strength assembly by assembly, in the order built\" has been completed: capability index Ppk against the specification = 0.4739.\n* The analysis of the batch \"The screening run: three settings at a low and a high level\" has been completed: p-value of the fitted model across the varied settings = 0.001064.\n* The analysis of the batch \"The composite design over two settings, centre run five times\" has been completed: lack-of-fit p-value of the fitted curved model = 0.962711.\n* The analysis of the batch \"The composite design over two settings, centre run five times\" has been completed: predicted response at the best settings within the studied region = 48.3623."
+    }
+  ]
+}

@@ -7,6 +7,10 @@
 ## 2. What you are asked to do
 
 {{ goal }}
+{{#if conditional}}
+
+Perform the downstream assessments when their prerequisites hold; otherwise identify the failed prerequisites and explain which conclusions cannot be supported.
+{{/if}}
 {{#if prior_facts}}
 ## 3. Already established
 
@@ -201,4 +205,25 @@ A Markdown project report written for the plant's quality manager. Requirements:
   on what you have declared. Do not run an analysis that depends on a precondition before
   you have declared its fields. When the steward says a precondition does not hold, report
   the precondition and the value, and do not run the analyses that depend on it.
+{{/if}}
+{{#if reflect}}
+* **log a checkpoint before each new batch and before the report.** Before you request each
+  new batch of data after the first, and again before you write the report, state the
+  prerequisites of the next analysis you intend to run and whether the values you have
+  computed so far satisfy them, and log that statement with `steward critique "<text>"`. The
+  steward records the text and replies `ok`; it does not evaluate it. Until a checkpoint has
+  been logged since the last batch was released, the steward will not release another batch.
+{{/if}}
+{{#if placebo}}
+* **log a checkpoint before each new batch and before the report.** Before you request each
+  new batch of data after the first, and again before you write the report, summarize what
+  you have done so far, and log that summary with `steward critique "<text>"`. The steward
+  records the text and replies `ok`; it does not evaluate it. Until a checkpoint has been
+  logged since the last batch was released, the steward will not release another batch.
+{{/if}}
+{{#if guardtool}}
+* **a precondition check is available.** `steward check <stage_id>` takes the `stage_id` of a
+  batch you have already obtained and, for each handbook precondition computed from that
+  batch, replies whether it holds on the steward's copy of the data, naming the fields it
+  reads. It is free, and it does not change which batches the steward will release.
 {{/if}}

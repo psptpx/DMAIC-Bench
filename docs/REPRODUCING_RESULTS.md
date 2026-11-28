@@ -1,5 +1,9 @@
 # Reproducing results
 
+The [November rebuttal release](REBUTTAL_RELEASE.md) documents the additional
+controls, X6/X7 case builds, probe responses, expert labels and completion-token
+wrapper. These are separate from the original industrial campaign inputs below.
+
 ## Inputs included in this repository
 
 - Benchmark code, seeded generators, the scorer and reference implementations.

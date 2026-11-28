@@ -533,8 +533,9 @@ def test_instruction_supplies_the_full_method_vocabulary(built):
     about this one. The per-stage shortlist is the thing that would, and
     `test_instruction_names_no_statistical_method` still guards that.
     """
-    expected = set(B.method_terms())
-    canonical = {t for t in expected if "." in t and " " not in t}
+    # Dotted aliases such as R's cox.zph are leak-detection terms, not
+    # canonical method IDs that a contestant must put in its trace.
+    canonical = set(B.taxonomy_mod.load().methods)
     assert len(canonical) >= 45, "taxonomy shrank unexpectedly; update this test deliberately"
 
     for d in built:

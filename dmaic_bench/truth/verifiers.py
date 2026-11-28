@@ -2444,3 +2444,36 @@ def convention_windows(method_id: str, field: str, payload, expected: float, tol
 from dmaic_bench.truth.omics import OMICS_IMPLS as _OMICS_IMPLS  # noqa: E402
 
 REFERENCE_IMPLS.update(_OMICS_IMPLS)
+
+# X6 unseen cross-domain cases (observational epidemiology; pre-registered 2026-11-07).
+from dmaic_bench.truth.causal import CAUSAL_IMPLS as _CAUSAL_IMPLS  # noqa: E402
+
+REFERENCE_IMPLS.update(_CAUSAL_IMPLS)
+from dmaic_bench.truth.diagnostic import DIAGNOSTIC_IMPLS as _DIAGNOSTIC_IMPLS  # noqa: E402
+
+REFERENCE_IMPLS.update(_DIAGNOSTIC_IMPLS)
+
+# X7 cross-domain case, medicine (real public survival data; pre-registered 2026-11-08).
+from dmaic_bench.truth.survival import SURVIVAL_IMPLS as _SURVIVAL_IMPLS  # noqa: E402
+
+REFERENCE_IMPLS.update(_SURVIVAL_IMPLS)
+
+# X7 unseen cross-domain case: pharma / evidence synthesis (pre-registered 2026-11-08).
+from dmaic_bench.truth.pharma_meta import PHARMA_META_IMPLS as _PHARMA_META_IMPLS  # noqa: E402
+
+REFERENCE_IMPLS.update(_PHARMA_META_IMPLS)
+
+# X7 unseen cross-domain cases (climate/weather/hydrology; pre-registered 2026-11-08).
+from dmaic_bench.truth.climate import CLIMATE_IMPLS as _CLIMATE_IMPLS  # noqa: E402
+
+REFERENCE_IMPLS.update(_CLIMATE_IMPLS)
+
+# X7 finance / econometrics cross-domain cases (adb_c50-adb_c52; real public data, built 2026-11-08).
+from dmaic_bench.truth.finance import FINANCE_IMPLS as _FINANCE_IMPLS  # noqa: E402
+
+REFERENCE_IMPLS.update(_FINANCE_IMPLS)
+
+# X7 cross-domain case adb_c54 (online experiments and measurement; pre-registered 2026-11-08).
+from dmaic_bench.truth.measurement import MEASUREMENT_IMPLS as _MEASUREMENT_IMPLS  # noqa: E402
+
+REFERENCE_IMPLS.update(_MEASUREMENT_IMPLS)

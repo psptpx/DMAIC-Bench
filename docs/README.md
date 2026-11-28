@@ -26,6 +26,13 @@ One line per file. The measured corpus is v2 (`adb_c25` to `adb_c39`, 15 cases, 
 
 ## Results
 
+The [November rebuttal release](REBUTTAL_RELEASE.md) indexes the additional
+experiments, code, frozen records and reproduction commands. The cross-domain
+specifications are `x6_unseen_cases_prereg_2026-11-07.md` and
+`x7_integrated_prereg_2026-11-08.md`; the individual X7 domain specifications
+and their hashes preserve the earlier freezes. See [third-party data
+notices](THIRD_PARTY_DATA.md) for the public source snapshots.
+
 | file | what it is |
 |---|---|
 | [`RESULT_RESTRAINT.md`](RESULT_RESTRAINT.md), [`result_restraint.json`](result_restraint.json) | the 13-system restraint-gap analysis; written by `scripts/restraint_analysis.py`, which also writes `paper/iclr/numbers.tex` |

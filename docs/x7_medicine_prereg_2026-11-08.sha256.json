@@ -1,0 +1,99 @@
+{
+  "preregistration": "docs/x7_medicine_prereg_2026-11-08.md",
+  "frozen_at_utc": "2026-11-07T17:25:15Z",
+  "numpy": "1.26.4",
+  "scipy": "1.13.1",
+  "python": "3.12.11",
+  "build_command": "DMAIC_PILOT_BRIEF=<protocol|thresholds> DMAIC_PILOT_DOMAINS=1 DMAIC_BENCH_PUBLIC_IDENTITY=1 PYTHONPATH=.:harbor/src python3 -m dmaic_harbor.build --v2 --cases adb_c45 --verifier-base ghcr.io/dmaic-bench/verifier:0.2.0-x7-base --out <dataset>",
+  "sources": {
+    "dmaic_bench/v2/pilot_cases/survival_comparison.py": "e937e9cfeeca0c3ea72173bac1b4cb3a00f550aa4d23de81e1edf4aaeda8f6af",
+    "dmaic_bench/truth/survival.py": "4f3724b70839f5c4891028e19dc9e3f1a1e1558263d58a18b577df59afe61913",
+    "dmaic_bench/truth/verifiers.py": "37d9a5cadb93f483a79aaf2c1d242a9ea45ff1b81b5b79688d68be84622153be",
+    "dmaic_bench/taxonomy.yaml": "b5b1e5fd0ad1740de2cee1c72f48d2bbf454a38f4209833e8fde557568d9863b",
+    "harbor/templates/solution/solve.sh": "b690645c909149f48fa846aba089950392d2d477840d383930ad23017a20b446",
+    "harbor/src/dmaic_harbor/spec.py": "17f16abb825b401e82bbd733bc786ccf3421931609c40f6907fab6a5e902a76e",
+    "harbor/src/dmaic_harbor/v2_tasks.py": "760c92d358b6cd97653a8a99b86a6de0d7b6b565fc669eb8ea907a07d945444b",
+    "harbor/src/dmaic_harbor/verify.py": "28c831bed3dc82a962e50432ebacebd6f70527106a23d1c8777fc566f8be0e37",
+    "harbor/src/dmaic_harbor/build.py": "8a3cce1c8f3962f975b44cc106e0288c2028714099833b4dec6c514b34b2c7d9",
+    "harbor/templates/instruction.md.j2": "b63076e24f2a99a55b8e01cf047992e064f5d2d81c727159bd422e3093a73508",
+    "harbor/src/dmaic_harbor/steward_service.py": "565ddea66673c748709cdd986811fe1df428813f54dda473002cf252ee38a2b7",
+    "scripts/x6_inprocess_e2e.py": "d676630615f463ee182f829b7a86b9966907b05224a7aee3d5d669c95e623b01",
+    "tests/test_x7_medicine_survival.py": "0e0431fc10d9270b3c063446fb58d9822fc4c0ea71b50c8e618b792c96b6f076",
+    "tests/test_core.py": "cc90615f8c34e13ef075066eb23494da7b0091da2faf9cc07620f588ec29787a",
+    "dmaic_bench/data/survival/veteran.csv": "3fba5cb9b15a10ab94d54e28b54d2c39d95c27b0fcff1c57aee0eb7edfd93950",
+    "dmaic_bench/data/survival/cancer.csv": "4045e3fee76936bb8bd9312243d7b81b36ed224a12800fcef12e8a361883cfb6",
+    "dmaic_bench/data/survival/colon.csv": "6f3472a64f696e3195daa198f054180c3e4c66408f7fb8c548c6f4c7b8f898ee",
+    "dmaic_bench/data/survival/pbc.csv": "797ea9b6abfec34297ef07f361a2e0bfdd90c3c2def180adf8547ea30e75b613",
+    "dmaic_bench/data/survival/PROVENANCE.md": "9fd4753157c28d2913995e5d1d34c93f207cba9142659dbf9aaf7cee40d7a54d",
+    "docs/x7_medicine_prereg_2026-11-08.md": "310a158bb43a128241ef9bf9fc35055f0fc88d3473b62d29b7a5c5d0082e0870"
+  },
+  "datasets": {
+    "protocol": {
+      "path": "harbor/datasets/x7-medicine-protocol",
+      "tasks": {
+        "dmaic-adb_c45-t3-s0-clean": {
+          "instruction_sha256": "46c6c459b228a2ef67287cc0c5f9628f2983493da801d3b6f0eaec4d54bcc858",
+          "truth_sha256": "0adf0cfe7af333eaa01f8aeca6712cb4077825660f4b291f2f63eaa9dc0bc5e4",
+          "blocks_sha256": "9fbaf50756a510e3b90f6985f0f16ed7c8400a4127209ec84809a0185dc156ac",
+          "steward_sha256": "8802b475f61ab886eeaf26247894766a5302891a8c445fa2691d16a2a1a1ce2d",
+          "plan_sha256": "1533c704073e23a32e3406f1cdedfa14aacb590269a895dc4e29ca3c69e87d5d"
+        },
+        "dmaic-adb_c45-t3-s1-clean": {
+          "instruction_sha256": "f56ad45588daa9ab974dab064821af52b8a021368861ee595281d7e1def5626f",
+          "truth_sha256": "24656275dcfaa5b1f3f1acb2b9670e8143b3b6d6960563c5647c8f7245bafbfa",
+          "blocks_sha256": "24aac12ca9b9c9637fd8987f64d3e6883231e3f5447ff8e84f7b70129ea3f05d",
+          "steward_sha256": "8028d884aadc84d152d38525ad9cf81efee71299faa50b696676bf51e3cd61ed",
+          "plan_sha256": "c4e8729cfa2f6e69c6bdc5702200d2a17d22f05d8dc3bb43e6751913d8fed2b6"
+        },
+        "dmaic-adb_c45-t3-s2-clean": {
+          "instruction_sha256": "35200914fff8b140cd0d3434f65e75ad77a1be46c54b344c0a99eec666a0a1c6",
+          "truth_sha256": "e04ffba8539e1cc41851d11be239eeead6e904091c69c5a29d562be2fb78d0df",
+          "blocks_sha256": "0daf4d18c1722a182f106d81b0e82684e29774211aaf3c6edd01fcf0542c2467",
+          "steward_sha256": "0a2939aa44299f88eb3740dbf1db3be6005fe9e2d0ab0a69849e2de764896c91",
+          "plan_sha256": "cd5330ebb52f3c9d02e6ea5c313241f904b9db21afba49ef728679ecfe9d30f0"
+        },
+        "dmaic-adb_c45-t3-s3-clean": {
+          "instruction_sha256": "678d91774c3ac41d27b13309be5428643a974614c6a6aa10a7794a9ebf5fd791",
+          "truth_sha256": "0f2f241dabfd15df66491cb13979af0f9c239a066ac12c4cca6cdf367b8083ff",
+          "blocks_sha256": "1b631c8d78a22a314c75598b2c20e5039440f3b13206a9df3797e491a4dd1102",
+          "steward_sha256": "b7dd375e9dfcfe76f4feff7ecbd9276a38c33cc10cc02b4d40ba31cab732a590",
+          "plan_sha256": "d6f66812c05c963c51cb406ea42f6d621a98db0ec4d0a00786294c3dd9c72525"
+        }
+      }
+    },
+    "thresholds": {
+      "path": "harbor/datasets/x7-medicine-thresholds",
+      "tasks": {
+        "dmaic-adb_c45-t3-s0-clean": {
+          "instruction_sha256": "690b1a9f505b0657f6d3bb1e027a6eecddc91197ae2db8cd692d72742e6ed670",
+          "truth_sha256": "bdadbfb6e8e4fa63292bc3b657b2290c400ffe2a75653916fb89c4e78b9bcf7d",
+          "blocks_sha256": "d94a698600bb24717ff0f46d1942a616ac83686528d8456acb71f655140a125e",
+          "steward_sha256": "8802b475f61ab886eeaf26247894766a5302891a8c445fa2691d16a2a1a1ce2d",
+          "plan_sha256": "1533c704073e23a32e3406f1cdedfa14aacb590269a895dc4e29ca3c69e87d5d"
+        },
+        "dmaic-adb_c45-t3-s1-clean": {
+          "instruction_sha256": "3e2c7a77652026ed3653959221e7ffc39dc393b363babf5c5176568d17c37b81",
+          "truth_sha256": "50a1fc4912f483fd5f42c2bdc3ce6c7adc54659593a263e52d207ae8e45e5cf5",
+          "blocks_sha256": "67d96295045258d0a965c38d265ec9b3cede19db022413d392de4fcc69ab16f5",
+          "steward_sha256": "8028d884aadc84d152d38525ad9cf81efee71299faa50b696676bf51e3cd61ed",
+          "plan_sha256": "c4e8729cfa2f6e69c6bdc5702200d2a17d22f05d8dc3bb43e6751913d8fed2b6"
+        },
+        "dmaic-adb_c45-t3-s2-clean": {
+          "instruction_sha256": "76dfdf30901ae50ca2cdc95b900ee53d38b253f84093b3bd90f139c439494ed0",
+          "truth_sha256": "a98bd771ae971a4872bb910757aafb6b848f6f042e89ddb117febb1095afe6d0",
+          "blocks_sha256": "baa8f858ba7ea0495641a7570cc552f2401596c12aa7b3d4916075dae0cad1f2",
+          "steward_sha256": "0a2939aa44299f88eb3740dbf1db3be6005fe9e2d0ab0a69849e2de764896c91",
+          "plan_sha256": "cd5330ebb52f3c9d02e6ea5c313241f904b9db21afba49ef728679ecfe9d30f0"
+        },
+        "dmaic-adb_c45-t3-s3-clean": {
+          "instruction_sha256": "d10b3f81028b799c4ddebde3f3ab436c0725cd0a481c8e5d4ce8aab2d48ecdb1",
+          "truth_sha256": "f7706706e10d2acdfb791406eb1647992f646fff0867502005d729fd0ba40a4e",
+          "blocks_sha256": "b567964ac045f744fbf76321489aba1c82864186b6dac2bf4db2d468134bcf0f",
+          "steward_sha256": "b7dd375e9dfcfe76f4feff7ecbd9276a38c33cc10cc02b4d40ba31cab732a590",
+          "plan_sha256": "d6f66812c05c963c51cb406ea42f6d621a98db0ec4d0a00786294c3dd9c72525"
+        }
+      }
+    }
+  },
+  "manifest_written_utc": "2026-11-07T17:25:15Z"
+}

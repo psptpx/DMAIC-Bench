@@ -1,0 +1,37 @@
+{
+  "case_id": "adb_c54",
+  "dataset": "bfi",
+  "description": "25 self-report personality items (Agreeableness/Conscientiousness/Extraversion/Neuroticism/Openness, 5 each) plus gender, education and age, N=2800, from the Synthetic Aperture Personality Assessment (SAPA) project.",
+  "file": "adb_c54_bfi_raw.csv",
+  "sha256": "1f49525de95f76baf1c08d27a69ec80358ca2d0ad4eef75d6db98a9c40d62c26",
+  "rows": 2800,
+  "retrieved_via": "R, data(bfi, package=\"psych\"); write.csv(bfi, ...)",
+  "package": {"name": "psych", "version": "2.6.9", "date": "2026-09-22",
+              "license": "GPL (>= 2)",
+              "cran_url": "https://CRAN.R-project.org/package=psych",
+              "project_url": "https://personality-project.org/r/psych/"},
+  "retrieval_date": "2026-11-07",
+  "license_note": "Shipped as example data in the psych R package (GPL >= 2); redistribution with attribution is permitted. The 25 items originate in the International Personality Item Pool (IPIP), explicitly released to the public domain by Goldberg (1999). No individually identifying information is present (anonymous SAPA web respondents).",
+  "citations": [
+    "Revelle, W. (2026). psych: Procedures for Psychological, Psychometric, and Personality Research. Northwestern University. R package version 2.6.9. https://CRAN.R-project.org/package=psych",
+    "Goldberg, L. R. (1999). A broad-bandwidth, public domain, personality inventory measuring the lower-level facets of several five-factor models. In I. Mervielde, I. Deary, F. De Fruyt, & F. Ostendorf (Eds.), Personality Psychology in Europe, Vol. 7 (pp. 7-28). Tilburg University Press.",
+    "Revelle, W., Wilt, J., & Rosenthal, A. (2010). Individual differences in cognition: New methods for examining the personality-cognition link. In A. Gruszka, G. Matthews, & B. Szymura (Eds.), Handbook of Individual Differences in Cognition (pp. 27-49). Springer."
+  ],
+  "fields_used": {
+    "items": ["A1","A2","A3","A4","A5","C1","C2","C3","C4","C5","E1","E2","E3","E4","E5",
+               "N1","N2","N3","N4","N5","O1","O2","O3","O4","O5"],
+    "group_variables": {
+      "gender": "Males = 1, Females = 2 (as documented by psych::bfi); released to the case as the strings \"male\"/\"female\"",
+      "education": "1=HS, 2=finished HS, 3=some college, 4=college graduate, 5=graduate degree; released to the case as the two-level split \"college_plus\" (education >= 4) vs \"less\" (education 1-3), a standard, documented dichotomization of an ordinal demographic field, not a fabricated grouping"
+    }
+  },
+  "preprocessing": {
+    "reverse_scoring": {
+      "note": "Standard, package-documented negative keying (psych::bfi.Rd example: bfi.keys), applied as recoded = 7 - raw on a 1-6 scale before any statistic is computed. No values are fabricated; this is the scale's own published scoring key.",
+      "items_reverse_keyed": ["A1", "C4", "C5", "E1", "E2", "O2", "O5"]
+    },
+    "missing_data": "Complete-case restriction on the 25 items (and, for the education-grouped seed, on education): rows with any missing item (or missing education, where used) are dropped before any statistic is computed. No imputation.",
+    "no_injected_signal": "No synthetic values, noise, shifts or outliers are added at any stage; every number a seed's blocks or oracle results contain is computed from the stored CSV by the documented steps above."
+  },
+  "memorization_caveat": "The bfi dataset ships with a very widely used R package and may appear, in whole or in part, in language-model pretraining corpora (e.g. via package vignettes, Stack Overflow/CrossValidated threads, or course materials that quote its items or its usual alpha/CFA numbers for the five subscales). It was preferred over the even more famous Holzinger & Swineford (1939) 9-variable dataset specifically because it is less commonly used for CFA/measurement-invariance walkthroughs than HS1939, but it is not obscure, and a system could in principle recite textbook reliability/fit figures for the standard 5-item subscales without analysing the data at all. The seeds mitigate this by using several NON-standard item subsets (4-item trims, an 8-item two-construct pool) and TWO different, non-default grouping variables (gender and a derived education split) whose exact numbers are unlikely to be memorized verbatim."
+}
